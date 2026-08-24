@@ -48,9 +48,9 @@ export default function ProjectModal({ project, onClose }) {
 
           <div className="rounded-2xl overflow-hidden bg-gray-100 border border-gray-200">
             <img
-              src={project.coverImage || project.visual}
+              src={project.coverImage || project.visual || project.image}
               alt={project.title}
-              className="w-full h-auto object-cover max-h-[450px]"
+              className="w-full h-auto object-contain max-h-[70vh] mx-auto"
             />
           </div>
 

@@ -3,11 +3,13 @@ import { webProjects } from "../../data/webProjects";
 import { graphics } from "../../data/graphics";
 import { reels } from "../../data/reels";
 import ReelModal from "./ReelModal";
+import ProjectModal from "./ProjectModal";
 import CleanReelCard from "./CleanReelCard";
 import WebBrowserCard from "./WebBrowserCard";
 
 export default function PortfolioGrid({ activeCategory }) {
   const [selectedReel, setSelectedReel] = useState(null);
+  const [selectedGraphic, setSelectedGraphic] = useState(null);
 
   const showWeb = activeCategory === "ALL" || activeCategory === "WEB PROJECTS";
   const showGraphics = activeCategory === "ALL" || activeCategory === "GRAPHICS";
@@ -16,8 +18,9 @@ export default function PortfolioGrid({ activeCategory }) {
   return (
     <div className="w-full font-['Geist',_sans-serif] bg-[#fdf8f8] text-black">
       
-      {/* Interactive Reel Modal Player */}
+      {/* Interactive Reel & Graphic Modals */}
       <ReelModal reel={selectedReel} onClose={() => setSelectedReel(null)} />
+      <ProjectModal project={selectedGraphic} onClose={() => setSelectedGraphic(null)} />
 
       {/* ── 1. WEB PROJECTS SECTION ── */}
       {showWeb && (
@@ -261,16 +264,23 @@ export default function PortfolioGrid({ activeCategory }) {
             {graphics.map((item, i) => (
               <div
                 key={item.id}
+                onClick={() => setSelectedGraphic(item)}
                 className="group flex flex-col cursor-pointer"
               >
-                <div className="overflow-hidden rounded-2xl bg-[#0f1115] mb-5 border border-black/10 shadow-md group-hover:shadow-xl transition-all duration-500 aspect-[4/5] flex items-center justify-center">
+                <div className="relative overflow-hidden rounded-2xl bg-[#0f1115] mb-5 border border-black/10 shadow-md group-hover:shadow-2xl transition-all duration-500 aspect-[4/5] flex items-center justify-center">
                   <img
                     src={item.image}
                     alt={item.title}
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                    className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
                   />
+                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-4">
+                    <span className="bg-white/90 backdrop-blur-md text-black text-xs font-bold uppercase tracking-widest px-5 py-2.5 rounded-full shadow-xl flex items-center gap-2 transform translate-y-3 group-hover:translate-y-0 transition-transform duration-300">
+                      <span className="material-symbols-outlined text-sm">zoom_in</span>
+                      View Full Artwork
+                    </span>
+                  </div>
                 </div>
                 <span className="text-[11px] font-mono text-[#C61407] uppercase tracking-widest block mb-1 font-semibold">
                   {item.categoryLabel}
