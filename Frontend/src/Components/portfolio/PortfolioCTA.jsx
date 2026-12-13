@@ -1,5 +1,5 @@
 import React from "react";
-import { telHref } from "../../seo/business.js";
+import { waHref } from "../../seo/business.js";
 
 export default function PortfolioCTA() {
   return (
@@ -19,11 +19,13 @@ export default function PortfolioCTA() {
 
       <div>
         <a
-          href={telHref()}
+          href={waHref()}
+          target="_blank"
+          rel="noopener noreferrer"
           className="group inline-flex items-center gap-2 border-b-2 border-black pb-1.5 transition-colors hover:border-[#C61407]"
         >
           <span className="text-base md:text-lg font-bold uppercase tracking-wider text-black group-hover:text-[#C61407] transition-colors">
-            Book a Discovery Call
+            Get a free marketing check-up
           </span>
           <span className="material-symbols-outlined text-xl text-black group-hover:text-[#C61407] transition-all duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
             arrow_outward

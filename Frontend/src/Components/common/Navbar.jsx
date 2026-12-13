@@ -1,63 +1,102 @@
-import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState, useEffect, useRef } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLenis } from 'lenis/react';
-import { telHref } from '../../seo/business.js';
+import { ChevronDown } from 'lucide-react';
+import { FaWhatsapp } from 'react-icons/fa';
+import { waHref } from '../../seo/business.js';
+import { CORE_SERVICES } from '../../data/services.js';
 
-import { useLocation } from 'react-router-dom';
-
+/** Menu (audit NAV-01): Home · Services ▾ · Work · About · Blog · Contact. Pricing joins in Phase 4. */
 const navItems = [
   { label: "Home", to: "/" },
-  { label: "About Us", to: "/about-us" },
-  { label: "Portfolio", to: "/portfolio" },
-  { label: "Insights", to: "/insights" },
-  { label: "Courses We Offered", href: "https://bw-skills.vercel.app/" },
-  { label: "Contact Us", to: "/contact-us" },
+  { label: "Services", services: true },
+  { label: "Work", to: "/portfolio" },
+  { label: "About", to: "/about-us" },
+  { label: "Blog", to: "/insights", match: (p) => p === "/insights" || p.startsWith("/blog/") },
+  { label: "Contact", to: "/contact-us" },
 ];
 
-const navLinkClass =
-  "relative group transition-colors duration-200 hover:text-[#C61407]";
+const linkedServices = CORE_SERVICES.filter((s) => s.path);
+const isActive = (item, pathname) =>
+  item.services ? linkedServices.some((s) => s.path === pathname) : item.match ? item.match(pathname) : pathname === item.to;
 
-const NavItem = ({ item, className, onNavigate, showArrow, active }) => {
-  const content = (
-    <>
-      <span className={active ? "text-[#C61407] font-semibold" : ""}>{item.label}</span>
-      {showArrow ? (
-        <svg className={`w-4 h-4 transition-colors ${active ? "text-[#C61407]" : "text-gray-300 group-hover:text-[#C61407]"}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-          <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-        </svg>
-      ) : (
-        <span className={`absolute -bottom-0.5 left-0 h-[1.5px] bg-[#C61407] rounded-full transition-all duration-300 ${active ? "w-full" : "w-0 group-hover:w-full"}`} />
-      )}
-    </>
-  );
+const navLinkClass = "relative group whitespace-nowrap transition-colors duration-200 hover:text-[#C61407]";
 
-  if (item.href) {
-    return (
-      <a
-        href={item.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={className}
-        onClick={onNavigate}
-      >
-        {content}
-      </a>
-    );
-  }
+const Underline = ({ active }) => (
+  <span className={`absolute -bottom-0.5 left-0 h-[1.5px] bg-[#C61407] rounded-full transition-all duration-300 ${active ? "w-full" : "w-0 group-hover:w-full"}`} />
+);
+
+const AuditButton = ({ className, onClick }) => (
+  <a href={waHref()} target="_blank" rel="noopener noreferrer" onClick={onClick} className={className}>
+    <FaWhatsapp className="w-4 h-4" aria-hidden />
+    Get Free Audit
+  </a>
+);
+
+/** Desktop Services dropdown: opens on hover or click, closes on Escape, outside click or choosing a service. */
+const ServicesMenu = ({ active }) => {
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    const onClick = (e) => ref.current && !ref.current.contains(e.target) && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("mousedown", onClick);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("mousedown", onClick);
+    };
+  }, [open]);
 
   return (
-    <Link to={item.to} className={`${className} ${active ? "text-[#C61407]" : ""}`} onClick={onNavigate}>
-      {content}
-    </Link>
+    <div ref={ref} className="relative" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls="services-menu"
+        onClick={() => setOpen((o) => !o)}
+        className={`${navLinkClass} flex items-center gap-1 ${active ? "text-[#C61407] font-semibold" : ""}`}
+      >
+        Services
+        <ChevronDown className={`w-4 h-4 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden />
+        <Underline active={active} />
+      </button>
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            id="services-menu"
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 6 }}
+            transition={{ duration: 0.15 }}
+            className="absolute left-1/2 -translate-x-1/2 top-full pt-4 w-80"
+          >
+            <ul className="rounded-2xl bg-white shadow-[0_12px_48px_rgba(0,0,0,0.14)] border border-gray-100 p-2">
+              {linkedServices.map((s) => (
+                <li key={s.key}>
+                  <Link to={s.path} onClick={() => setOpen(false)} className="block rounded-xl px-4 py-3 hover:bg-[#FDF8F8] group/item">
+                    <span className="block text-[14px] font-semibold text-gray-900 group-hover/item:text-[#C61407]">{s.name}</span>
+                    <span className="block text-xs text-gray-500 mt-0.5">{s.short}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
   );
 };
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const lenis = useLenis();
-  const location = useLocation();
+  const { pathname } = useLocation();
 
   useEffect(() => {
     if (lenis) {
@@ -65,29 +104,26 @@ const Navbar = () => {
         const next = instance.scroll > 20;
         setScrolled((prev) => (prev === next ? prev : next));
       };
-
       lenis.on("scroll", onScroll);
       onScroll(lenis);
-
       return () => lenis.off("scroll", onScroll);
     }
-
     const onWindowScroll = () => {
       const next = window.scrollY > 20;
       setScrolled((prev) => (prev === next ? prev : next));
     };
-
     window.addEventListener("scroll", onWindowScroll, { passive: true });
     onWindowScroll();
-
     return () => window.removeEventListener("scroll", onWindowScroll);
   }, [lenis]);
 
   useEffect(() => {
-    const onResize = () => { if (window.innerWidth >= 768) setOpen(false); };
+    const onResize = () => { if (window.innerWidth >= 1024) setOpen(false); };
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, []);
+
+  const closeMobile = () => { setOpen(false); setServicesOpen(false); };
 
   return (
     <>
@@ -103,9 +139,7 @@ const Navbar = () => {
               backdropFilter: 'blur(20px)',
               WebkitBackdropFilter: 'blur(20px)',
               border: '1px solid rgba(255,255,255,0.4)',
-              boxShadow: scrolled
-                ? '0 8px 40px rgba(0,0,0,0.14)'
-                : '0 4px 24px rgba(0,0,0,0.08)',
+              boxShadow: scrolled ? '0 8px 40px rgba(0,0,0,0.14)' : '0 4px 24px rgba(0,0,0,0.08)',
             }}
           >
             {/* Logo */}
@@ -117,49 +151,37 @@ const Navbar = () => {
               <p className="text-[10px] font-medium text-gray-600 leading-tight">Growth Marketing Agency</p>
             </Link>
 
-            {/* Desktop nav links */}
-            <div className="hidden md:flex items-center gap-7 text-[15px] font-medium text-gray-500">
-              {navItems.map((item) => (
-                <NavItem
-                  key={item.label}
-                  item={item}
-                  className={navLinkClass}
-                  active={item.to ? location.pathname === item.to : false}
-                />
-              ))}
+            {/* Desktop nav (lg and up, so items never wrap on tablets: NAV-04) */}
+            <div className="hidden lg:flex items-center gap-7 text-[15px] font-medium text-gray-500">
+              {navItems.map((item) =>
+                item.services ? (
+                  <ServicesMenu key={item.label} active={isActive(item, pathname)} />
+                ) : (
+                  <Link
+                    key={item.label}
+                    to={item.to}
+                    className={`${navLinkClass} ${isActive(item, pathname) ? "text-[#C61407] font-semibold" : ""}`}
+                  >
+                    {item.label}
+                    <Underline active={isActive(item, pathname)} />
+                  </Link>
+                ),
+              )}
             </div>
 
             {/* Desktop CTA */}
-            <motion.a
-              href={telHref()}
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-              className="hidden md:flex items-center gap-2 bg-[#C61407] text-white px-4 py-1.5 rounded-full text-[13px] font-semibold hover:bg-red-700 transition-colors shadow-sm shadow-red-200"
-            >
-              Book a Discovery Call
-            </motion.a>
+            <AuditButton className="hidden lg:flex items-center gap-2 bg-[#C61407] text-white px-5 py-2 rounded-full text-[13px] font-semibold hover:bg-red-700 transition-colors shadow-sm shadow-red-200" />
 
-            {/* Mobile hamburger */}
+            {/* Mobile hamburger (44 px tap target) */}
             <button
               onClick={() => setOpen(!open)}
-              className="md:hidden flex flex-col justify-center items-center w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors gap-[5px] flex-shrink-0"
-              aria-label="Toggle menu"
+              className="lg:hidden flex flex-col justify-center items-center w-11 h-11 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors gap-[5px] flex-shrink-0"
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
             >
-              <motion.span
-                animate={open ? { rotate: 45, y: 6.5 } : { rotate: 0, y: 0 }}
-                transition={{ duration: 0.25 }}
-                className="block w-4 h-[1.5px] bg-gray-800 rounded-full origin-center"
-              />
-              <motion.span
-                animate={open ? { opacity: 0, scaleX: 0 } : { opacity: 1, scaleX: 1 }}
-                transition={{ duration: 0.2 }}
-                className="block w-4 h-[1.5px] bg-gray-800 rounded-full"
-              />
-              <motion.span
-                animate={open ? { rotate: -45, y: -6.5 } : { rotate: 0, y: 0 }}
-                transition={{ duration: 0.25 }}
-                className="block w-4 h-[1.5px] bg-gray-800 rounded-full origin-center"
-              />
+              <motion.span animate={open ? { rotate: 45, y: 6.5 } : { rotate: 0, y: 0 }} transition={{ duration: 0.25 }} className="block w-4 h-[1.5px] bg-gray-800 rounded-full origin-center" />
+              <motion.span animate={open ? { opacity: 0, scaleX: 0 } : { opacity: 1, scaleX: 1 }} transition={{ duration: 0.2 }} className="block w-4 h-[1.5px] bg-gray-800 rounded-full" />
+              <motion.span animate={open ? { rotate: -45, y: -6.5 } : { rotate: 0, y: 0 }} transition={{ duration: 0.25 }} className="block w-4 h-[1.5px] bg-gray-800 rounded-full origin-center" />
             </button>
           </div>
         </div>
@@ -172,43 +194,55 @@ const Navbar = () => {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -12, scale: 0.97 }}
               transition={{ duration: 0.22, ease: 'easeOut' }}
-              className="md:hidden mx-4 mt-2 rounded-3xl overflow-hidden"
+              className="lg:hidden mx-4 mt-2 rounded-3xl overflow-hidden max-h-[calc(100vh-110px)] overflow-y-auto"
               style={{
-                background: 'rgba(255,255,255,0.96)',
+                background: 'rgba(255,255,255,0.97)',
                 backdropFilter: 'blur(24px)',
                 WebkitBackdropFilter: 'blur(24px)',
                 border: '1px solid rgba(255,255,255,0.5)',
                 boxShadow: '0 12px 48px rgba(0,0,0,0.13)',
               }}
             >
-              <div className="flex flex-col px-6 py-5 gap-1">
-                {navItems.map((item, i) => (
-                  <motion.div
-                    key={item.label}
-                    initial={{ opacity: 0, x: -12 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: i * 0.06, duration: 0.2 }}
-                  >
-                    <NavItem
-                      item={item}
-                      className="flex items-center justify-between py-3 text-[15px] font-medium text-gray-700 hover:text-[#C61407] border-b border-gray-100 last:border-0 transition-colors group"
-                      onNavigate={() => setOpen(false)}
-                      showArrow
-                      active={item.to ? location.pathname === item.to : false}
-                    />
-                  </motion.div>
-                ))}
-
-                {/* Mobile CTA */}
-                <motion.a
-                  href={telHref()}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.28, duration: 0.2 }}
+              <div className="flex flex-col px-6 py-5">
+                {navItems.map((item) =>
+                  item.services ? (
+                    <div key={item.label} className="border-b border-gray-100">
+                      <button
+                        type="button"
+                        onClick={() => setServicesOpen((o) => !o)}
+                        aria-expanded={servicesOpen}
+                        className={`w-full flex items-center justify-between py-3 min-h-[44px] text-[15px] font-medium ${isActive(item, pathname) ? "text-[#C61407]" : "text-gray-700"}`}
+                      >
+                        Services
+                        <ChevronDown className={`w-4 h-4 transition-transform ${servicesOpen ? "rotate-180" : ""}`} aria-hidden />
+                      </button>
+                      {servicesOpen && (
+                        <ul className="pb-3 pl-3 flex flex-col">
+                          {linkedServices.map((s) => (
+                            <li key={s.key}>
+                              <Link to={s.path} onClick={closeMobile} className={`block py-2.5 text-[14px] ${pathname === s.path ? "text-[#C61407] font-semibold" : "text-gray-600"}`}>
+                                {s.name}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  ) : (
+                    <Link
+                      key={item.label}
+                      to={item.to}
+                      onClick={closeMobile}
+                      className={`flex items-center py-3 min-h-[44px] text-[15px] font-medium border-b border-gray-100 last:border-0 transition-colors ${isActive(item, pathname) ? "text-[#C61407]" : "text-gray-700 hover:text-[#C61407]"}`}
+                    >
+                      {item.label}
+                    </Link>
+                  ),
+                )}
+                <AuditButton
+                  onClick={closeMobile}
                   className="mt-4 flex items-center justify-center gap-2 bg-[#C61407] text-white px-5 py-3 rounded-2xl text-[14px] font-semibold hover:bg-red-700 transition-colors shadow-md shadow-red-200/60 w-full"
-                >
-                   Book a Discovery Call
-                </motion.a>
+                />
               </div>
             </motion.div>
           )}
@@ -222,8 +256,8 @@ const Navbar = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setOpen(false)}
-            className="fixed inset-0 z-40 md:hidden"
+            onClick={closeMobile}
+            className="fixed inset-0 z-40 lg:hidden"
           />
         )}
       </AnimatePresence>

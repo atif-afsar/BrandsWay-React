@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaTwitter, FaLinkedin, FaInstagram, FaFacebook } from 'react-icons/fa';
-import { BUSINESS, telHref } from '../../seo/business.js';
+import { BUSINESS, telHref, waHref, addressLine, mapsLink, HOURS_DISPLAY, COURSES_URL } from '../../seo/business.js';
+import { CORE_SERVICES, EXTRA_SERVICES } from '../../data/services.js';
 
 const FooterLink = ({ href, children }) => (
   <li>
@@ -10,9 +11,15 @@ const FooterLink = ({ href, children }) => (
       whileHover={{ x: 4, color: "#C61407" }}
       className="text-gray-400 text-sm transition-colors duration-300 inline-block py-1"
     >
-      <Link to={href} className="text-gray-400 hover:text-[#C61407] transition-colors">
-        {children}
-      </Link>
+      {/^https?:/.test(href) ? (
+        <a href={href} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-[#C61407] transition-colors">
+          {children}
+        </a>
+      ) : (
+        <Link to={href} className="text-gray-400 hover:text-[#C61407] transition-colors">
+          {children}
+        </Link>
+      )}
     </motion.div>
   </li>
 );
@@ -70,26 +77,21 @@ const FooterSection = ({ title, links }) => {
 };
 
 const Footer = () => {
-  const services = [
-    { name: "Digital Marketing · Aligarh", href: "/digital-marketing-agency-aligarh" },
-    { name: "SEO Company · Aligarh", href: "/seo-company-aligarh" },
-    { name: "Web Development · Aligarh", href: "/website-development-company-aligarh" },
-    { name: "Social Media Marketing", href: "/social-media-marketing-aligarh" },
-    { name: "Google Ads", href: "/google-ads-agency-aligarh" },
-    { name: "Branding Agency", href: "/branding-agency-aligarh" },
-    { name: "PR Agency · Aligarh", href: "/pr-agency-aligarh" },
-  ];
+  // The 5 core services + add-ons (audit NAV-05). Unbuilt pages (path: null) are skipped.
+  const services = [...CORE_SERVICES, ...EXTRA_SERVICES]
+    .filter((sv) => sv.path)
+    .map((sv) => ({ name: sv.name, href: sv.path }));
 
   const company = [
     { name: "About Us", href: "/about-us" },
-    { name: "Portfolio", href: "/portfolio" },
-    { name: "Insights", href: "/insights" },
+    { name: "Our Work", href: "/portfolio" },
+    { name: "Blog", href: "/insights" },
     { name: "Contact Us", href: "/contact-us" },
   ];
 
   const resources = [
-    { name: "Growth Blogs", href: "/insights" },
-    { name: "Terms & Condition", href: "/terms-and-condition" },
+    { name: "BrandsWay Skills (courses)", href: COURSES_URL },
+    { name: "Terms & Conditions", href: "/terms-and-condition" },
     { name: "Privacy Policy", href: "/privacy-policy" },
   ];
 
@@ -104,19 +106,25 @@ const Footer = () => {
           <div className="sm:col-span-2 lg:col-span-5 flex flex-col gap-4 pb-6 sm:pb-0 border-b border-white/5 sm:border-none">
             <img src="/logo/brandsway.png" alt="The BrandsWay logo" loading="lazy" width="96" height="96" sizes="96px" className="h-24 w-24" />
             <p className="text-gray-400 text-sm leading-relaxed max-w-sm">
-             We architect growth at scale — transforming ambitious brands into market leaders through precision strategy and pixel-perfect execution.
+              Social media, SEO, ads, branding and automation for businesses in Aligarh.
             </p>
-            <p className="text-gray-400 text-sm">
-              <a href={telHref()} className="hover:text-[#C61407] transition-colors font-medium">
-                {BUSINESS.telephoneDisplay}
+            <address className="not-italic text-gray-400 text-sm leading-relaxed space-y-1">
+              <a href={mapsLink()} target="_blank" rel="noopener noreferrer" className="block hover:text-[#C61407] transition-colors">
+                {addressLine()}
               </a>
-            </p>
+              <span className="block">{HOURS_DISPLAY}</span>
+              <span className="block">
+                <a href={telHref()} className="hover:text-[#C61407] transition-colors font-medium">{BUSINESS.telephoneDisplay}</a>
+                {" · "}
+                <a href={waHref()} target="_blank" rel="noopener noreferrer" className="hover:text-[#C61407] transition-colors font-medium">WhatsApp</a>
+              </span>
+            </address>
 
             {/* Socials */}
             <div className="flex gap-3 mt-2">
               {[
                 { name: 'Instagram', icon: FaInstagram, href: 'https://www.instagram.com/thebrandsway/' },
-                { name: 'Twitter', icon: FaTwitter, href: 'https://x.com/BrandsWay00/' },
+                { name: 'X (Twitter)', icon: FaTwitter, href: 'https://x.com/BrandsWay00/' },
                 { name: 'Facebook', icon: FaFacebook, href: 'https://www.facebook.com/Thebrandsway' },
                 { name: 'LinkedIn', icon: FaLinkedin, href: 'https://www.linkedin.com/company/the-brandsway/' },
               ].map((social) => {
@@ -129,6 +137,7 @@ const Footer = () => {
                     rel="noopener noreferrer"
                     whileHover={{ scale: 1.2, y: -4 }}
                     whileTap={{ scale: 0.9 }}
+                    aria-label={`The BrandsWay on ${social.name}`}
                     className="text-gray-400 hover:text-[#C61407] p-2.5 rounded-lg hover:bg-[#C61407]/10 transition-all duration-300"
                   >
                     <Icon size={20} />
@@ -152,10 +161,10 @@ const Footer = () => {
         {/* ── BOTTOM BAR ── */}
         <div className="flex flex-col sm:flex-row justify-between items-center gap-3 sm:gap-6">
           <div className="text-gray-600 text-[10px] uppercase tracking-widest text-center sm:text-left">
-            © 2026 BrandsWay. All rights reserved.
+            © {new Date().getFullYear()} The BrandsWay, Aligarh. All rights reserved.
           </div>
           <div className="text-gray-400 text-xs font-medium italic">
-            Strategy. Precision. <span className="text-[#C61407]">Results.</span>
+            Real enquiries. <span className="text-[#C61407]">Honest reports.</span>
           </div>
         </div>
 

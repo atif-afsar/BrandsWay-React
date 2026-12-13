@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { homePageFaqData } from '../../data/homeFaq';
-import { telHref } from '../../seo/business.js';
+import { waHref } from '../../seo/business.js';
 
 const faqData = homePageFaqData;
 
@@ -126,7 +126,9 @@ const FAQSection = () => {
             Still have questions?
           </motion.p>
           
-          <motion.a href={telHref()}
+          <motion.a href={waHref("Hi BrandsWay, I have a question about your services.")}
+            target="_blank"
+            rel="noopener noreferrer"
             whileHover={{ 
               backgroundColor: "#C61407",
               scale: 1.05,
@@ -135,7 +137,7 @@ const FAQSection = () => {
             whileTap={{ scale: 0.98 }}
             className="px-10 py-5 bg-black text-white text-xs font-bold uppercase tracking-[0.2em] rounded-full shadow-lg shadow-black/5 transition-all"
           >
-            Book Strategy Call
+            Ask us on WhatsApp
           </motion.a>
         </div>
 

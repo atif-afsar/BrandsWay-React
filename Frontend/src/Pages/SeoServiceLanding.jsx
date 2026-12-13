@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { ChevronDown, Phone, MapPin, ArrowRight } from "lucide-react";
 import { SEOHead } from "../seo/SEOHead";
 import { LANDING_PAGES } from "../data/landingPages.data";
-import { BUSINESS, SITE_ORIGIN, telHref, addressLine } from "../seo/business.js";
+import { BUSINESS, SITE_ORIGIN, telHref, waHref, addressLine } from "../seo/business.js";
 import {
   organizationSchema,
   websiteSchema,
@@ -91,11 +91,11 @@ const SeoServiceLanding = () => {
                 to="/contact-us"
                 className="inline-flex items-center gap-2 bg-[#C61407] text-white px-6 py-3 rounded-full font-semibold text-sm hover:bg-red-800 transition-colors shadow-lg shadow-red-200/50"
               >
-                Book a strategy call
+                Get free audit
                 <ArrowRight className="w-4 h-4" aria-hidden />
               </Link>
               <a
-                href={`https://wa.me/${BUSINESS.whatsappE164}`}
+                href={waHref()}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 border-2 border-[#080C12] text-[#080C12] px-6 py-3 rounded-full font-semibold text-sm hover:bg-[#080C12] hover:text-white transition-colors"

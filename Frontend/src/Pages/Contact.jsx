@@ -3,6 +3,7 @@ import ContactForm from "../Components/contact/ContactForm";
 import ContactSidebar from "../Components/contact/ContactSidebar";
 import { SEOHead } from "../seo/SEOHead";
 import { PAGE_META } from "../seo/routesMeta.js";
+import { BUSINESS } from "../seo/business.js";
 import { organizationSchema, websiteSchema, localBusinessSchema, breadcrumbSchema } from "../seo/schemaBuilders.js";
 
 const Contact = () => {
@@ -34,8 +35,8 @@ const Contact = () => {
             Get in <span className="text-[#C61407]">touch.</span>
           </h1>
           <p className="text-gray-500 max-w-xl leading-relaxed">
-            We would love to hear from you. Whether you have a specific project in mind or want to explore the possibilities, we can build something
-            extraordinary together.
+            Tell us about your business and we'll suggest what will bring you more enquiries, free of charge. Fill in the form, or just WhatsApp
+            us on {BUSINESS.telephoneDisplay}.
           </p>
         </div>
 
@@ -48,7 +49,7 @@ const Contact = () => {
           <span>Follow Us</span>
           {[
             { name: "LinkedIn", href: "https://www.linkedin.com/company/the-brandsway/" },
-            { name: "Twitter", href: "https://x.com/BrandsWay00/" },
+            { name: "X (Twitter)", href: "https://x.com/BrandsWay00/" },
             { name: "Instagram", href: "https://www.instagram.com/thebrandsway/" },
             { name: "Facebook", href: "https://www.facebook.com/Thebrandsway" },
           ].map((link) => (

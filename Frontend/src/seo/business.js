@@ -76,5 +76,21 @@ export const mapsEmbedSrc = () =>
 /** Dialable tel: URI */
 export const telHref = () => `tel:${BUSINESS.telephone.replace(/\s/g, "")}`;
 
-/** WhatsApp deep link */
-export const waHref = () => `https://wa.me/${BUSINESS.whatsappE164}`;
+/** Default WhatsApp opener (audit NAV-03). */
+export const WA_DEFAULT_TEXT = "Hi BrandsWay, I want a free marketing check-up";
+
+/** WhatsApp deep link with a pre-filled message. */
+export const waHref = (text = WA_DEFAULT_TEXT) =>
+  `https://wa.me/${BUSINESS.whatsappE164}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
+
+/** Opening hours, shown on the site. Keep in step with BUSINESS.openingHours. */
+export const HOURS_DISPLAY = "Mon–Sat, 10 AM – 7 PM";
+
+/** Google Maps link (opens the app on phones). */
+export const mapsLink = () =>
+  BUSINESS.gbpUrl ||
+  "https://www.google.com/maps/search/?api=1&query=" +
+    encodeURIComponent(`The BrandsWay, Grand Bazaar, Lal Diggi Road, ${BUSINESS.address.addressLocality} ${BUSINESS.address.postalCode}`);
+
+/** BrandsWay Skills (courses). Linked from the footer only, so agency pages stay focused (NAV-02). */
+export const COURSES_URL = "https://bw-skills.vercel.app/";
