@@ -282,7 +282,7 @@ const SeoServiceLanding = () => {
                   <MapPin className="w-4 h-4 text-[#C61407]" aria-hidden />
                   {addressLine()}
                 </span>
-                <a href={telHref()} className="inline-flex items-center gap-2 hover:text-white">
+                <a href={telHref()} className="inline-flex min-h-[44px] items-center gap-2 hover:text-white">
                   <Phone className="w-4 h-4 text-[#C61407]" aria-hidden />
                   {BUSINESS.telephoneDisplay}
                 </a>

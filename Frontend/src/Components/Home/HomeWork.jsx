@@ -52,7 +52,7 @@ export default function HomeWork() {
                   )}
                   <p className="mt-4 text-xs text-[#5B6270]">{c.services.join(" · ")}</p>
                   {href && (
-                    <a href={href} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#0F1115] hover:text-[#C61407]">
+                    <a href={href} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-[#0F1115] hover:text-[#C61407]">
                       {c.instagram ? <Instagram className="h-4 w-4" aria-hidden /> : <Globe className="h-4 w-4" aria-hidden />}
                       {c.instagram ? "See their Instagram" : "Visit their website"}
                     </a>

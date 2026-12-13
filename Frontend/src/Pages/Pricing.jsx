@@ -110,7 +110,7 @@ const Pricing = () => {
               href={waHref(planWa(LITE_PLAN.name))}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-[#C61407] hover:underline"
+              className="inline-flex min-h-[44px] shrink-0 items-center gap-2 text-sm font-semibold text-[#C61407] hover:underline"
             >
               Ask about {LITE_PLAN.name} <ArrowRight className="w-4 h-4" aria-hidden />
             </a>

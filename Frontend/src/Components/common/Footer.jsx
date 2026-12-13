@@ -104,19 +104,19 @@ const Footer = () => {
 
           {/* BRAND COLUMN */}
           <div className="sm:col-span-2 lg:col-span-5 flex flex-col gap-4 pb-6 sm:pb-0 border-b border-white/5 sm:border-none">
-            <img src="/logo/brandsway.png" alt="The BrandsWay logo" loading="lazy" width="96" height="96" sizes="96px" className="h-24 w-24" />
+            <img src="/logo/brandsway.webp" alt="The BrandsWay logo" loading="lazy" width="96" height="96" sizes="96px" className="h-24 w-24" />
             <p className="text-gray-400 text-sm leading-relaxed max-w-sm">
               Social media, SEO, ads, branding and automation for businesses in Aligarh.
             </p>
             <address className="not-italic text-gray-400 text-sm leading-relaxed space-y-1">
-              <a href={mapsLink()} target="_blank" rel="noopener noreferrer" className="block hover:text-[#C61407] transition-colors">
+              <a href={mapsLink()} target="_blank" rel="noopener noreferrer" className="block py-1 hover:text-[#C61407] transition-colors">
                 {addressLine()}
               </a>
               <span className="block">{HOURS_DISPLAY}</span>
               <span className="block">
-                <a href={telHref()} className="hover:text-[#C61407] transition-colors font-medium">{BUSINESS.telephoneDisplay}</a>
+                <a href={telHref()} className="inline-block py-3 hover:text-[#C61407] transition-colors font-medium">{BUSINESS.telephoneDisplay}</a>
                 {" · "}
-                <a href={waHref()} target="_blank" rel="noopener noreferrer" className="hover:text-[#C61407] transition-colors font-medium">WhatsApp</a>
+                <a href={waHref()} target="_blank" rel="noopener noreferrer" className="inline-block py-3 hover:text-[#C61407] transition-colors font-medium">WhatsApp</a>
               </span>
             </address>
 
@@ -138,7 +138,7 @@ const Footer = () => {
                     whileHover={{ scale: 1.2, y: -4 }}
                     whileTap={{ scale: 0.9 }}
                     aria-label={`The BrandsWay on ${social.name}`}
-                    className="text-gray-400 hover:text-[#C61407] p-2.5 rounded-lg hover:bg-[#C61407]/10 transition-all duration-300"
+                    className="text-gray-400 hover:text-[#C61407] p-3 rounded-lg hover:bg-[#C61407]/10 transition-all duration-300"
                   >
                     <Icon size={20} />
                   </motion.a>

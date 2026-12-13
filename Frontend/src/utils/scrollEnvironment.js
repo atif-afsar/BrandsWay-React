@@ -7,5 +7,5 @@ export function isMobileScrollContext() {
 /** Desktop with fine pointer — safe to run Lenis wheel smoothing. */
 export function isDesktopLenisContext() {
   if (typeof window === "undefined") return false;
-  return window.matchMedia("(min-width: 768px) and (pointer: fine)").matches;
+  return window.matchMedia("(min-width: 768px) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches;
 }

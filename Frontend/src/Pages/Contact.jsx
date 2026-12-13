@@ -53,7 +53,7 @@ const Contact = () => {
             { name: "Instagram", href: "https://www.instagram.com/thebrandsway/" },
             { name: "Facebook", href: "https://www.facebook.com/Thebrandsway" },
           ].map((link) => (
-            <a key={link.name} href={link.href} target="_blank" rel="noopener noreferrer" className="text-gray-900 hover:text-[#C61407] transition-colors">
+            <a key={link.name} href={link.href} target="_blank" rel="noopener noreferrer" className="inline-block py-3 text-gray-900 hover:text-[#C61407] transition-colors">
               {link.name}
             </a>
           ))}

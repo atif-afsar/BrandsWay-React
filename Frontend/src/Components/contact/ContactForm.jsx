@@ -124,9 +124,6 @@ const ContactForm = () => {
 
   return (
     <motion.div
-      initial={{ opacity: 0, x: -20 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true }}
       className="bg-white p-8 md:p-10 rounded-3xl shadow-sm border border-gray-100 h-full"
     >
       <form onSubmit={handleSubmit} className="space-y-6">

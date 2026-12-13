@@ -6,23 +6,23 @@ const rawPosts = [
     id: 1,
     category: "Marketing Trends",
     title: "Why Digital Marketing is Essential for Business Growth in 2026",
-    excerpt: "Discover why digital marketing drives unstoppable business growth in 2026. Learn key strategies, stats, and actionable steps to scale your brand.",
+    excerpt: "Why a steady online presence matters for business growth in 2026, and the practical steps to start: search, social, content and simple tracking.",
     date: "Feb 15, 2026",
     readTime: "8 min read",
     image: "/blogs/blog1.webp",
     slug: "why-digital-marketing-essential-business-growth-2026",
     metaTitle: "Digital Marketing Essentials for Business Growth in 2026 | Expert Insights",
-    metaDescription: "Discover why digital marketing drives unstoppable business growth in 2026. Learn key strategies, stats, and actionable steps to scale your brand amid AI advancements and shifting consumer behaviors.",
+    metaDescription: "Why a steady online presence matters for business growth in 2026, and the practical steps to start: search, social, content and simple tracking.",
     author: "BrandsWay Team",
     content: {
       intro: "In 2026, the digital landscape is evolving faster than ever, powered by artificial intelligence, hyper-personalization, and zero-party data. Businesses that ignore digital marketing risk becoming invisible, while those that embrace it experience up to 2.5× higher revenue growth according to industry forecasts. Digital marketing is no longer optional—it's your competitive edge.",
       sections: [
         {
-          title: "The Explosive Rise of Digital Channels in 2026",
+          title: "The Rise of Digital Channels in 2026",
           content: "Global digital ad spend has reached unprecedented levels, with consumers spending over seven hours daily on connected devices. Most buyers now discover brands through search engines and social platforms. Organic search alone drives more than half of total website traffic, outperforming paid ads and social media combined. Without a strong digital presence, businesses risk losing visibility among modern buyers who research online before making decisions."
         },
         {
-          title: "AI and Personalization: Game-Changers for ROI",
+          title: "AI and Personalisation: What Actually Helps",
           content: "Artificial intelligence is transforming marketing performance by making campaigns smarter, faster, and more accurate. Predictive analytics significantly improves targeting efficiency, while hyper-personalized emails generate dramatically higher transaction rates. Behavioral retargeting campaigns, powered by AI insights, can boost conversions dramatically. Brands implementing AI-driven SEO and automation strategies consistently see substantial traffic growth and stronger customer engagement."
         },
         {
@@ -72,13 +72,13 @@ const rawPosts = [
     id: 2,
     category: "Marketing Trends",
     title: "PR vs Advertising: Which Strategy Builds Brand Authority Faster?",
-    excerpt: "PR vs advertising: Uncover which builds lasting brand authority quicker. Real stats, case studies, and strategies to choose the right path for your business dominance.",
+    excerpt: "PR and advertising do different jobs. A plain comparison of cost, speed and trust, and when each one makes sense for a growing brand.",
     date: "Feb 10, 2026",
     readTime: "7 min read",
     image: "/blogs/blog2.webp",
     slug: "pr-vs-advertising-brand-authority",
     metaTitle: "PR vs Advertising: Build Brand Authority Faster in 2026 | Expert Comparison",
-    metaDescription: "PR vs advertising: Uncover which builds lasting brand authority quicker. Real stats, case studies, and strategies to choose the right path for your business dominance.",
+    metaDescription: "PR and advertising do different jobs. A plain comparison of cost, speed and trust, and when each one makes sense for a growing brand.",
     author: "BrandsWay Team",
     content: {
       intro: "Brand authority isn't something you simply purchase—it's something you earn. Yet many brands still rely heavily on advertising for visibility. In 2026, as consumer skepticism toward traditional ads continues to rise, public relations is proving to be one of the fastest ways to establish credibility and trust. Through strategic media placements and storytelling, brands can position themselves as industry leaders rather than just advertisers. To understand which strategy truly builds authority faster, let's compare PR and advertising in depth.",
@@ -88,7 +88,7 @@ const rawPosts = [
           content: "Advertising gives brands control. You pay for placement, control the message, and decide where it appears. PR, on the other hand, relies on relationships, storytelling, and media credibility. When journalists or trusted publications feature your brand, it acts as third-party validation, which audiences perceive as more authentic than promotional content. Earned media often delivers significantly higher trust levels because it's seen as editorial rather than promotional."
         },
         {
-          title: "Speed to Authority: PR's Exponential Advantage",
+          title: "Speed to Authority: Where PR Has the Edge",
           content: "Advertising can generate immediate traffic and visibility, but authority is built through trust, not impressions. PR accelerates authority because it combines credibility, visibility, and search engine value. Media mentions often generate backlinks, which improve SEO rankings and long-term discoverability. For example, brands featured in respected publications often see noticeable increases in trust perception, brand recall, and inbound leads compared to paid campaigns alone."
         },
         {
@@ -137,13 +137,13 @@ const rawPosts = [
     id: 3,
     category: "Marketing Trends",
     title: "10 Proven Lead Generation Strategies That Actually Work",
-    excerpt: "Unlock 10 battle-tested lead generation strategies delivering real results. Backed by stats and agency insights, perfect for scaling businesses in competitive markets.",
+    excerpt: "Ten lead generation methods that work across industries, from search content and retargeting to referrals and WhatsApp follow-ups.",
     date: "Feb 5, 2026",
     readTime: "9 min read",
     image: "/blogs/blog3.webp",
     slug: "10-proven-lead-generation-strategies",
     metaTitle: "10 Proven Lead Generation Strategies for 2026 | High-Conversion Tactics",
-    metaDescription: "Unlock 10 battle-tested lead generation strategies delivering real results. Backed by stats and agency insights, perfect for scaling businesses in competitive markets.",
+    metaDescription: "Ten lead generation methods that work across industries, from search content and retargeting to referrals and WhatsApp follow-ups.",
     author: "BrandsWay Team",
     content: {
       intro: "Leads are not generated by chance—they are engineered through strategic systems. In 2026, businesses that leverage data-driven marketing generate significantly more qualified leads than competitors relying on outdated tactics. Below are ten lead generation strategies that work across industries, with notes on where each one fits.",
@@ -222,13 +222,13 @@ const rawPosts = [
     id: 4,
     category: "Branding",
     title: "How Branding Impacts Customer Trust and Conversion Rates",
-    excerpt: "Explore how strong branding builds customer trust and skyrockets conversions. Stats, examples, and tactics to transform your brand into a revenue machine.",
+    excerpt: "How a clear, consistent brand builds customer trust and makes it easier for people to choose you, with practical steps to get there.",
     date: "Jan 28, 2026",
     readTime: "8 min read",
     image: "/blogs/blog4.webp",
     slug: "how-branding-impacts-customer-trust-conversions",
     metaTitle: "Branding Impact on Trust & Conversions 2026 | Boost Revenue Strategies",
-    metaDescription: "Explore how strong branding builds customer trust and skyrockets conversions. Stats, examples, and tactics to transform your brand into a revenue machine.",
+    metaDescription: "How a clear, consistent brand builds customer trust and makes it easier for people to choose you, with practical steps to get there.",
     author: "BrandsWay Team",
     content: {
       intro: "Branding is far more than a logo or color palette—it's emotional capital. Strong brands command premium pricing, inspire loyalty, and influence customer decisions at a subconscious level. In today's fast-moving digital landscape, trust can be gained or lost in seconds. Understanding how branding affects trust and conversions can unlock measurable revenue growth.",
@@ -291,13 +291,13 @@ const rawPosts = [
     id: 5,
     category: "Marketing Trends",
     title: "Social Media Marketing Trends Businesses Must Follow",
-    excerpt: "Master 2026 social media marketing trends to dominate engagement and sales. Expert breakdowns, stats, and actionable tips for business leaders.",
+    excerpt: "The social media trends worth acting on in 2026, from short video and social shopping to niche communities, and how to use them.",
     date: "Jan 20, 2026",
     readTime: "9 min read",
     image: "/blogs/blog5.webp",
     slug: "social-media-marketing-trends-2026",
     metaTitle: "Top Social Media Marketing Trends 2026 | Must-Follow Strategies",
-    metaDescription: "Master 2026 social media marketing trends to dominate engagement and sales. Expert breakdowns, stats, and actionable tips for business leaders.",
+    metaDescription: "The social media trends worth acting on in 2026, from short video and social shopping to niche communities, and how to use them.",
     author: "BrandsWay Team",
     content: {
       intro: "Social media continues to evolve at an extraordinary pace, reshaping how brands connect with audiences. In 2026, platforms are more intelligent, immersive, and commerce-driven than ever before. Businesses that adapt to these changes are seeing measurable gains in engagement, reach, and revenue, while those that ignore them risk falling behind. Below are the key social media marketing trends every business must understand to stay competitive.",

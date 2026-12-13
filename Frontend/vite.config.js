@@ -20,12 +20,13 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        manualChunks: {
-          // Separate vendor chunks for better caching
-          vendor: ['react', 'react-dom'],
-          router: ['react-router-dom'],
-          ui: ['framer-motion', 'lucide-react', 'react-icons'],
-          styles: ['styled-components']
+        // Long-lived vendor chunks for better caching
+        manualChunks(id) {
+          if (!id.includes('node_modules')) return undefined
+          if (/node_modules[\\/](react|react-dom|scheduler)[\\/]/.test(id)) return 'vendor'
+          if (id.includes('react-router')) return 'router'
+          if (/framer-motion|motion-dom|motion-utils|lucide-react|react-icons/.test(id)) return 'ui'
+          return undefined
         }
       }
     },

@@ -41,7 +41,7 @@ const PrivacyPolicy = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-[#080C12] text-[#EDE9E2] font-['Poppins',_sans-serif] selection:bg-[#C61407] selection:text-white">
+    <div className="min-h-screen bg-[#080C12] text-[#EDE9E2] selection:bg-[#C61407] selection:text-white">
       <SEOHead {...PAGE_META.privacy} />
       {/* Background Grid & Glow */}
       <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
@@ -54,9 +54,6 @@ const PrivacyPolicy = () => {
         {/* Header Section */}
         <header className="mb-24">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
           >
             <div className="flex items-center gap-4 mb-6">
               <span className="h-[1px] w-12 bg-[#C61407]" />
@@ -76,13 +73,9 @@ const PrivacyPolicy = () => {
 
         {/* Policy Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 border-t border-white/5 pt-16">
-          {policies.map((item, index) => (
+          {policies.map((item) => (
             <motion.div
               key={item.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
               className="group"
             >
               <div className="flex items-baseline gap-4 mb-4">
@@ -103,8 +96,6 @@ const PrivacyPolicy = () => {
 
         {/* Rights Section with Dark Card */}
         <motion.div 
-          initial={{ opacity: 0, scale: 0.98 }}
-          whileInView={{ opacity: 1, scale: 1 }}
           className="mt-24 p-12 rounded-3xl bg-gradient-to-br from-white/[0.03] to-transparent border border-white/10 backdrop-blur-xl relative overflow-hidden"
         >
           <div className="absolute top-0 right-0 p-8 opacity-5 text-8xl font-black italic">BrandsWAY</div>
@@ -121,15 +112,12 @@ const PrivacyPolicy = () => {
         <footer className="mt-20 flex flex-col md:flex-row justify-between items-center gap-8 border-t border-white/5 pt-12 text-[10px] text-gray-500 font-bold uppercase tracking-[0.2em]">
           <div>© {new Date().getFullYear()} The BrandsWay, Aligarh</div>
           <div className="flex gap-8">
-            <Link to="/terms-and-condition" className="hover:text-[#C61407] transition-colors">Terms &amp; Conditions</Link>
-            <a href={`mailto:${BUSINESS.email}`} className="hover:text-[#C61407] transition-colors">Email us</a>
+            <Link to="/terms-and-condition" className="inline-block py-3 hover:text-[#C61407] transition-colors">Terms &amp; Conditions</Link>
+            <a href={`mailto:${BUSINESS.email}`} className="inline-block py-3 hover:text-[#C61407] transition-colors">Email us</a>
           </div>
         </footer>
       </div>
 
-      <style jsx>{`
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap');
-      `}</style>
     </div>
   );
 };

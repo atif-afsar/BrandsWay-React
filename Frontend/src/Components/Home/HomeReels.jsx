@@ -31,7 +31,7 @@ function ReelCard({ reel }) {
           href={reel.instagramUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-black/50 text-white hover:bg-black/80"
+          className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full bg-black/50 text-white hover:bg-black/80"
           aria-label={`Watch on Instagram: ${reel.client}`}
         >
           <Instagram className="h-4 w-4" aria-hidden />

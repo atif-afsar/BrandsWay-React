@@ -129,7 +129,7 @@ const Navbar = () => {
   return (
     <>
       <nav
-        className="fixed top-0 left-0 right-0 z-50 font-['Poppins',_sans-serif] transition-all duration-300"
+        className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
         style={{ paddingTop: scrolled ? '12px' : '24px' }}
       >
         <div className="flex justify-center px-4">

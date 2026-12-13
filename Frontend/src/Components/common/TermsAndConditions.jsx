@@ -34,7 +34,7 @@ const TermsAndConditions = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-[#080C12] text-[#EDE9E2] font-['Poppins',_sans-serif] selection:bg-[#C61407] selection:text-white">
+    <div className="min-h-screen bg-[#080C12] text-[#EDE9E2] selection:bg-[#C61407] selection:text-white">
       <SEOHead {...PAGE_META.terms} />
       {/* Background Decorative Elements */}
       <div className="fixed inset-0 pointer-events-none opacity-20">
@@ -45,9 +45,6 @@ const TermsAndConditions = () => {
       <div className="relative z-10 max-w-4xl mx-auto px-6 pt-32 pb-20">
         {/* Header */}
         <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
           className="mb-20 text-center lg:text-left"
         >
           <span className="text-[#C61407] uppercase tracking-[0.3em] text-[10px] font-bold mb-4 block">
@@ -67,10 +64,6 @@ const TermsAndConditions = () => {
           {sections.map((section, index) => (
             <motion.section 
               key={index}
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
               className="group border-l border-white/10 pl-8 hover:border-[#C61407] transition-colors duration-500"
             >
               <h2 className="text-xl font-bold mb-4 group-hover:text-[#C61407] transition-colors">
@@ -85,8 +78,6 @@ const TermsAndConditions = () => {
 
         {/* Footer/Contact */}
         <motion.div 
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
           className="mt-24 p-8 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm text-center"
         >
           <h3 className="text-lg font-bold mb-2">Questions about these terms?</h3>
@@ -100,9 +91,6 @@ const TermsAndConditions = () => {
         </motion.div>
       </div>
 
-      <style jsx>{`
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap');
-      `}</style>
     </div>
   );
 };

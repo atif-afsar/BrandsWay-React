@@ -40,7 +40,7 @@ export default function HomeCta() {
               <span>
                 {addressLine()}
                 <br />
-                <a href={mapsLink()} target="_blank" rel="noopener noreferrer" className="font-semibold text-white underline underline-offset-4">
+                <a href={mapsLink()} target="_blank" rel="noopener noreferrer" className="inline-block py-3 font-semibold text-white underline underline-offset-4">
                   Get directions
                 </a>
               </span>

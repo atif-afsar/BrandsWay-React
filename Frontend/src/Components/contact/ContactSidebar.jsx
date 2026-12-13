@@ -7,9 +7,6 @@ import { BUSINESS, telHref, waHref, addressLines, mapsEmbedSrc, mapsLink, HOURS_
 const ContactSidebar = () => {
   return (
     <motion.div 
-      initial={{ opacity: 0, x: 20 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true }}
       className="space-y-8 h-full flex flex-col"
     >
       {/* Top Details */}
@@ -24,7 +21,7 @@ const ContactSidebar = () => {
               <span key={line} className="block">{line}</span>
             ))}
           </p>
-          <a href={mapsLink()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm font-semibold text-gray-900 hover:text-[#C61407] transition-colors">
+          <a href={mapsLink()} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center gap-1 text-sm font-semibold text-gray-900 hover:text-[#C61407] transition-colors">
             {BUSINESS.gbpUrl ? "Google reviews & directions" : "Get directions"} <ArrowUpRight size={14} aria-hidden />
           </a>
         </div>

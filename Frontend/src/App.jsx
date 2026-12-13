@@ -1,30 +1,21 @@
-import React, { useState } from "react";
+import React from "react";
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
-import { AnimatePresence, LazyMotion, domAnimation } from "framer-motion";
+import { LazyMotion, MotionConfig, domAnimation } from "framer-motion";
 import { LANDING_PAGE_ORDER, LANDING_REDIRECTS } from "./data/landingPages.data";
 import Navbar from "./Components/common/Navbar";
 import Footer from "./Components/common/Footer";
-import BrandsWayLoader from "./Components/common/BrandsWayLoader";
 import ScrollToTop from "./Components/common/ScrollToTop";
 import SmoothScroll from "./Components/common/SmoothScroll";
 import WhatsAppFloat from "./Components/common/WhatsAppFloat";
 import TermsAndConditions from "./Components/common/TermsAndConditions";
 import PrivacyPolicy from "./Components/common/PrivacyPolicy";
-import { IS_PRERENDER, BOOTED_FROM_PRERENDER } from "./utils/prerender";
 import { Home, About, Portfolio, Insights, BlogDetail, Contact, Pricing, SeoServiceLanding, NotFound } from "./routes/pages";
 
 const App = () => {
-  // Prerendered HTML is already on screen, so the intro loader would only hide real content.
-  const [loading, setLoading] = useState(!IS_PRERENDER && !BOOTED_FROM_PRERENDER);
-
+  // No intro loader (audit UI-03): every page is prerendered, so content is visible immediately.
   return (
     <div className="bg-[#FAF9F6] min-h-screen">
-      <AnimatePresence mode="wait">
-        {loading && <BrandsWayLoader key="loader" onComplete={() => setLoading(false)} />}
-      </AnimatePresence>
-
-      {!loading && (
-        <>
+      <MotionConfig reducedMotion="user">
           <LazyMotion features={domAnimation}>
             <SmoothScroll>
               <Router>
@@ -55,8 +46,7 @@ const App = () => {
               </Router>
             </SmoothScroll>
           </LazyMotion>
-        </>
-      )}
+      </MotionConfig>
     </div>
   );
 };

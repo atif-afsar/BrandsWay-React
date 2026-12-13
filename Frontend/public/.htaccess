@@ -39,6 +39,11 @@ ErrorDocument 404 /404.html
   # Anything else falls through to ErrorDocument 404
 </IfModule>
 
+# Compress text responses (HTML, CSS, JS, JSON, SVG, XML)
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json application/xml image/svg+xml
+</IfModule>
+
 # Browser caching for static assets
 <IfModule mod_expires.c>
   ExpiresActive On
@@ -51,6 +56,8 @@ ErrorDocument 404 /404.html
   ExpiresByType video/mp4 "access plus 1 year"
   ExpiresByType video/webm "access plus 1 year"
   ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/avif "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 year"
   ExpiresByType text/css "access plus 1 month"
   ExpiresByType application/javascript "access plus 1 month"
 </IfModule>

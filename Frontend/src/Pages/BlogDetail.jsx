@@ -194,7 +194,7 @@ const BlogDetail = () => {
           <h2 id="related-posts-heading" className="text-2xl font-bold text-[#0F1115]">
             More from the blog
           </h2>
-          <Link to="/insights" className="inline-flex items-center gap-1 text-sm font-semibold text-[#C61407] hover:underline">
+          <Link to="/insights" className="inline-flex min-h-[44px] items-center gap-1 text-sm font-semibold text-[#C61407] hover:underline">
             <ArrowLeft className="h-4 w-4" aria-hidden /> All posts
           </Link>
         </div>
