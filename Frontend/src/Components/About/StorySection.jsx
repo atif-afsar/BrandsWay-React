@@ -28,22 +28,23 @@ export default function StorySection() {
           {/* Paragraphs */}
           <div className="space-y-6 text-gray-600 text-[15px] md:text-base leading-relaxed font-medium">
             <p>
-              Founded on the principles of strategic storytelling and digital
-              excellence, BrandsWay has evolved from a boutique PR firm into a
-              global digital marketing powerhouse.
+              The BrandsWay is a marketing agency based at Grand Bazaar, Lal
+              Diggi Road, Aligarh. We help schools, coaching institutes,
+              restaurants, clinics and local shops get found online and turn
+              that attention into real enquiries.
             </p>
 
             <p>
-              Our journey is defined by our commitment to building authentic
-              connections between brands and their audiences through
-              data-driven strategies and creative innovation. We don’t just
-              manage reputations; we build legacies.
+              Our small team plans, shoots and runs everything in-house: reels
+              and social media, Google and Meta ads, SEO and Google Business
+              Profile, branding, websites and WhatsApp automation. You talk to
+              the people doing the work, not a call centre.
             </p>
 
             <p>
-              Today, BrandsWay stands at the intersection of traditional media
-              relations and cutting-edge digital growth, helping visionaries
-              navigate the complex modern landscape with clarity and impact.
+              We keep it honest. You get a clear plan, a fixed monthly price and
+              a simple report every month showing what worked, what didn't and
+              what we're changing next.
             </p>
           </div>
         </motion.div>
@@ -60,7 +61,7 @@ export default function StorySection() {
           <div className="rounded-2xl overflow-hidden shadow-xl">
             <img
               src="/about/story.jpg" // replace with your image
-              alt="BrandsWay Team Collaborating on Digital Marketing Strategy"
+              alt="The BrandsWay team at work in Aligarh"
               loading="lazy"
               sizes="(max-width: 768px) 100vw, 50vw"
               className="w-full h-full object-cover"
@@ -75,9 +76,9 @@ export default function StorySection() {
             viewport={{ once: true }}
             className="absolute -bottom-8 left-8 bg-red-600 text-white px-8 py-6 rounded-xl shadow-lg"
           >
-            <h3 className="text-3xl font-semibold leading-none">12+</h3>
+            <h3 className="text-3xl font-semibold leading-none">10+</h3>
             <p className="text-sm mt-2 font-light opacity-90">
-              Years of Excellence
+              Aligarh brands we've worked with
             </p>
           </motion.div>
         </motion.div>

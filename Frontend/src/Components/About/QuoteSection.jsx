@@ -33,7 +33,7 @@ export default function QuoteSection() {
           viewport={{ once: true }}
           className="text-white/50 text-xs font-bold tracking-[0.3em] uppercase mb-6 block"
         >
-          Leadership Message
+          A note from our founder
         </motion.span>
 
         {/* The Quote with Letter Spacing and High-End Typography */}
@@ -44,7 +44,7 @@ export default function QuoteSection() {
           viewport={{ once: true }}
           className="text-2xl md:text-4xl lg:text-5xl font-medium leading-[1.15] tracking-tight italic"
         >
-          “BrandsWay didn’t just manage our PR; they <span className="text-white/60">redefined</span> our global presence. Their approach to radical integrity is a breath of fresh air.”
+          “I started The BrandsWay so businesses in Aligarh could get honest marketing that brings <span className="text-white/60">real enquiries</span>, not just likes. If something isn’t working, we’ll tell you and fix it.”
         </motion.h2>
 
         {/* Profile Section with refined aesthetics */}
@@ -67,7 +67,7 @@ export default function QuoteSection() {
                 {/* Image */}
                 <img
                     src="/about/yasir.png"
-                    alt="Yasir Ali - Founder & CEO of BrandsWay PR & Digital Marketing Agency"
+                    alt="Yasir Ali, founder of The BrandsWay"
                     loading="lazy"
                     sizes="100px"
                     className="relative w-25 h-25 rounded-full object-cover shadow-[0_10px_40px_rgba(0,0,0,0.35)] transition duration-700 group-hover:scale-105"
@@ -79,7 +79,7 @@ export default function QuoteSection() {
             <div className="flex items-center justify-center gap-3">
               <span className="h-[1px] w-4 bg-white/40"></span>
               <p className="text-white/70 text-sm font-light uppercase tracking-widest">
-                Founder & CEO
+                Founder, The BrandsWay
               </p>
               <span className="h-[1px] w-4 bg-white/40"></span>
             </div>

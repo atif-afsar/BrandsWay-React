@@ -84,7 +84,7 @@ const AboutCTA = () => {
           variants={itemVariants}
           className="text-gray-600 text-lg md:text-xl font-normal mb-12 max-w-2xl mx-auto leading-relaxed"
         >
-          We don't just build brands; we build legacies. Partner with us to transform your vision into a global impact.
+          Tell us about your business and we'll suggest a simple plan to get more enquiries with a clear monthly price.
         </motion.p>
 
         {/* Action Buttons */}

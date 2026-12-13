@@ -5,7 +5,7 @@ export const homePageFaqData = [
   {
     question: "What services does The BrandsWay offer in Aligarh?",
     answer:
-      "We offer PR, digital marketing, SEO, Google and Meta ads, website development, social media marketing, branding, content, and performance reporting — built as one growth system rather than disconnected tasks.",
+      "Five core services: social media marketing (reels, posts and page management), SEO and Google Business Profile, Meta and Google ads, branding and design, and AI and WhatsApp automation. We also build websites. Every plan comes with a simple monthly report.",
   },
   {
     question: "Why choose The BrandsWay as a marketing agency in Aligarh?",

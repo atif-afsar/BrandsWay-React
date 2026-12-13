@@ -173,9 +173,9 @@ function HomeLocalGrowthComponent() {
                 <Link to="/branding-agency-aligarh" className="font-semibold text-black underline underline-offset-4 hover:text-[#C61407] transition-colors">
                   branding
                 </Link>{" "}
-                to corporate{" "}
-                <Link to="/pr-agency-aligarh" className="font-semibold text-black underline underline-offset-4 hover:text-[#C61407] transition-colors">
-                  PR campaigns
+                to{" "}
+                <Link to="/social-media-marketing-aligarh" className="font-semibold text-black underline underline-offset-4 hover:text-[#C61407] transition-colors">
+                  social media content
                 </Link>
                 , we keep messaging consistent so customers recognize your brand everywhere.
               </p>

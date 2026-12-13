@@ -23,7 +23,7 @@ const InsightsSection = () => {
           </motion.p>
         </div>
 
-        {/* 2. Featured Case Study - Two Column Layout */}
+        {/* 2. Featured Article - Two Column Layout */}
         <motion.div 
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -52,7 +52,7 @@ const InsightsSection = () => {
             <div className="flex items-center gap-2 px-3 py-1 bg-red-50 rounded-full w-fit mb-5">
               <Star size={12} className="text-[#C61407] fill-[#C61407]" />
               <span className="text-[#C61407] text-[9px] font-bold uppercase tracking-widest">
-                Featured Case Study
+                Featured Article
               </span>
             </div>
 
@@ -63,8 +63,8 @@ const InsightsSection = () => {
 
             {/* Excerpt */}
             <p className="text-gray-600 font-medium text-sm leading-relaxed mb-6">
-              Discover how global brands are pivoting their visual systems to thrive in an era 
-              where the smartphone is the primary interface for customer connection.
+              How brands are adapting their logo, colours and content for customers who
+              find them first on a phone screen.
             </p>
           </motion.div>
         </motion.div>

@@ -70,7 +70,7 @@ const BlogDetail = () => {
       <div className="bg-[#080C12] min-h-screen flex items-center justify-center px-4">
         <SEOHead
           title="Insight Not Found | The BrandsWay"
-          description="This article may have moved. Browse insights from The BrandsWay, a digital marketing and PR agency in Aligarh."
+          description="This article may have moved. Browse the blog from The BrandsWay, a growth marketing agency in Aligarh."
           canonicalPath="/insights"
           noindex
         />
@@ -147,16 +147,9 @@ const BlogDetail = () => {
 
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-6 py-6 border-y border-gray-200/60 text-gray-500 font-medium text-xs sm:text-sm">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-gray-200 overflow-hidden border border-gray-100">
-                  <img
-                    src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(blog.author)}`}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    width={40}
-                    height={40}
-                    className="w-full h-full"
-                  />
+                <div className="w-10 h-10 rounded-full bg-white overflow-hidden border border-gray-200 flex items-center justify-center">
+                  {/* Brand mark, not a cartoon avatar (TRUST-02). Swap in the author's real photo once posts have named authors. */}
+                  <img src="/logo/brandsway.png" alt="" loading="lazy" decoding="async" width={40} height={40} className="w-full h-full object-contain" />
                 </div>
                 <span className="text-gray-900 font-bold">{blog.author}</span>
               </div>

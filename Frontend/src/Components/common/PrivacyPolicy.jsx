@@ -2,38 +2,41 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { SEOHead } from '../../seo/SEOHead';
 import { PAGE_META } from '../../seo/routesMeta.js';
+import { BUSINESS } from '../../seo/business.js';
+import { Link } from 'react-router-dom';
 
 const PrivacyPolicy = () => {
+  // Plain-language policy (TRUST-10). Describes what the site actually does: no analytics or ad trackers are installed.
   const policies = [
     {
       id: "01",
-      category: "Data Collection",
-      title: "Information We Prioritize",
-      content: "We collect only what is essential to build your brand's authority. This includes professional identifiers (name, email, LinkedIn profiles) and strategic data points provided during discovery sessions. We do not engage in mass data harvesting."
+      category: "What we collect",
+      title: "Only what you send us",
+      content: "When you fill in a form, WhatsApp, call or email us, we receive the details you share: usually your name, phone number, email, business name and message. This website doesn't use analytics or advertising trackers."
     },
     {
       id: "02",
-      category: "Usage",
-      title: "Strategic Application",
-      content: "Your data is used exclusively to personalize our performance systems and marketing strategies. It allows us to calibrate our creative output to your specific industry landscape and target audience behaviors."
+      category: "How we use it",
+      title: "To reply and to do the work",
+      content: "We use your details to answer your enquiry, send you a plan or quote, and deliver the services you choose. We only message you about your enquiry or our work together."
     },
     {
       id: "03",
-      category: "Security",
-      title: "The Vault Protocol",
-      content: "BrandsWay employs enterprise-grade encryption for all client assets and communication logs. We treat your pre-launch concepts and strategic intellectual property with the same level of security we apply to our own core systems."
+      category: "Who sees it",
+      title: "Our team, never sold",
+      content: "Your details are seen by The BrandsWay team and stored in the everyday tools we use to run the business, such as email, WhatsApp and our website host. We never sell or rent your information."
     },
     {
       id: "04",
-      category: "Third Parties",
-      title: "Zero-Sale Mandate",
-      content: "We never sell, rent, or trade your data to third-party brokers. Data sharing is limited strictly to essential infrastructure partners (like cloud hosting or CRM tools) required to deliver our specialized services."
+      category: "Other services",
+      title: "Maps and embedded posts",
+      content: "Some pages show a Google Map or Instagram posts. These load from Google or Instagram, and their own privacy policies apply to what they collect."
     },
     {
       id: "05",
-      category: "Rights",
-      title: "Your Authority",
-      content: "As a partner of BrandsWay, you retain full rights over your personal data. You may request a full export of your data or its permanent deletion from our active systems at any time via our legal portal."
+      category: "Your choices",
+      title: "Ask us any time",
+      content: "You can ask us what details we hold about you, ask us to correct them, or ask us to delete them. Just email or WhatsApp us."
     }
   ];
 
@@ -58,16 +61,15 @@ const PrivacyPolicy = () => {
             <div className="flex items-center gap-4 mb-6">
               <span className="h-[1px] w-12 bg-[#C61407]" />
               <span className="text-[#C61407] uppercase tracking-[0.4em] text-[10px] font-black">
-                Privacy Protocol v2.0
+                Updated December 2026
               </span>
             </div>
             <h1 className="text-5xl md:text-7xl font-black tracking-tighter mb-8 italic">
-              Data<span className="inline-block w-3"></span><span className="text-gray-600 font-medium not-italic">Integrity.</span>
+              Privacy<span className="inline-block w-3"></span><span className="text-gray-600 font-medium not-italic">Policy.</span>
             </h1>
             <p className="text-gray-400 text-lg max-w-2xl leading-relaxed font-light">
-              At BrandsWay, we believe privacy is the ultimate luxury. 
-              Our commitment to protecting your digital footprint is as 
-              unwavering as our commitment to your brand's growth.
+              What we collect when you contact The BrandsWay, why we need it,
+              and what you can ask us to do with it.
             </p>
           </motion.div>
         </header>
@@ -107,21 +109,20 @@ const PrivacyPolicy = () => {
         >
           <div className="absolute top-0 right-0 p-8 opacity-5 text-8xl font-black italic">BrandsWAY</div>
           <div className="relative z-10 max-w-xl">
-            <h2 className="text-3xl font-medium mb-6">Compliance & Transparency</h2>
+            <h2 className="text-3xl font-medium mb-6">Questions about your data?</h2>
             <p className="text-gray-400 mb-8 leading-relaxed">
-              Our privacy framework is designed to exceed GDPR, CCPA, and international data 
-              sovereignty standards. We don't just follow the law; we set the benchmark 
-              for ethical data stewardship in the agency space.
+              Email <a href={`mailto:${BUSINESS.email}`} className="text-white underline underline-offset-4">{BUSINESS.email}</a> or
+              call {BUSINESS.telephoneDisplay}. We'll reply within working hours (Mon–Sat, 10 AM – 7 PM).
             </p>
           </div>
         </motion.div>
 
         {/* Footer Note */}
         <footer className="mt-20 flex flex-col md:flex-row justify-between items-center gap-8 border-t border-white/5 pt-12 text-[10px] text-gray-500 font-bold uppercase tracking-[0.2em]">
-          <div>© 2026 BrandsWay Global Holdings</div>
+          <div>© {new Date().getFullYear()} The BrandsWay, Aligarh</div>
           <div className="flex gap-8">
-            <a href="/terms" className="hover:text-[#C61407] transition-colors">Terms of Service</a>
-            <a href="mailto:privacy@brandsway.com" className="hover:text-[#C61407] transition-colors">DPO Contact</a>
+            <Link to="/terms-and-condition" className="hover:text-[#C61407] transition-colors">Terms &amp; Conditions</Link>
+            <a href={`mailto:${BUSINESS.email}`} className="hover:text-[#C61407] transition-colors">Email us</a>
           </div>
         </footer>
       </div>

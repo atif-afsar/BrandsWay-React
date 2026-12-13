@@ -126,14 +126,6 @@ export function localBusinessSchema() {
             url: `${SITE_ORIGIN}/branding-agency-aligarh`,
           },
         },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Public relations (PR)",
-            url: `${SITE_ORIGIN}/pr-agency-aligarh`,
-          },
-        },
       ],
     },
   };

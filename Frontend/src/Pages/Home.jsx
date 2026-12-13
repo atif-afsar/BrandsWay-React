@@ -15,8 +15,6 @@ import Hero from "../Components/Home/Hero";
 import ServicesSection from "../Components/Home/Services";
 import SelectedWorkSection from "../Components/Home/SelectedWorkSection";
 import ReelMarqueeSection from "../Components/Home/ReelMarqueeSection";
-import ResultsSection from "../Components/Home/Results";
-import WhyChooseUs from "../Components/Home/WhyChooseUs";
 import FAQSection from "../Components/Home/FAQs";
 import CTASection from "../Components/Home/CTA";
 import ProcessSection from "../Components/Home/Process";
@@ -71,9 +69,6 @@ const Home = () => {
       <div id="selected-work" ref={selectedWorkRef}>
         <SelectedWorkSection id="selected-work-section" />
       </div>
-      {/* Infinite Reel Marquee Showcase */}
-      <ResultsSection />
-      <WhyChooseUs />
       <HomeLocalTrustGBP />
       <FAQSection />
       <CTASection />

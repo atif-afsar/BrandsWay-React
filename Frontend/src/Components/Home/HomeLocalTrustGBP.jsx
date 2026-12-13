@@ -1,12 +1,12 @@
 import React, { memo } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Phone, Clock, MapPin, MessageCircle, Star } from "lucide-react";
-import { BUSINESS, GBP_ALIGNED_REVIEWS, telHref, waHref, addressLines, mapsEmbedSrc } from "../../seo/business.js";
+import { Phone, Clock, MapPin, MessageCircle, Star, ArrowUpRight } from "lucide-react";
+import { BUSINESS, telHref, waHref, addressLines, mapsEmbedSrc } from "../../seo/business.js";
 
 /**
- * Google Business Profile–supporting block: NAP, hours, map, reviews, WhatsApp + tel CTAs.
- * Visible address + click-to-call patterns improve local trust and user signals.
+ * Visit / call / WhatsApp block: address, hours, map and contact buttons.
+ * Reviews link to the live Google Business Profile once BUSINESS.gbpUrl is set. We never show reviews on the site that aren't real.
  */
 function HomeLocalTrustGBPComponent() {
   const wa = waHref();
@@ -21,7 +21,7 @@ function HomeLocalTrustGBPComponent() {
               Visit, call, or WhatsApp — we serve Aligarh & nearby cities
             </h2>
             <p className="text-gray-600 leading-relaxed mb-8">
-              Consistent NAP (name, address, phone) across your website and Google Business Profile helps local rankings. Use the buttons below for fast contact—the same details we publish in structured data for crawlers.
+              Our team works from Grand Bazaar on Lal Diggi Road. Drop in for a chat about your business, call us, or send a WhatsApp message and we'll reply within working hours.
             </p>
 
             <address className="not-italic rounded-2xl border border-gray-200 p-6 mb-6 bg-[#fafafa]">
@@ -86,31 +86,20 @@ function HomeLocalTrustGBPComponent() {
               />
             </div>
 
-            <div>
-              <h3 className="text-xl font-bold text-[#080C12] mb-4 flex items-center gap-2">
-                <Star className="w-5 h-5 text-[#C61407] fill-[#C61407]" aria-hidden />
-                Customer reviews & local trust signals
-              </h3>
-              <ul className="space-y-4">
-                {GBP_ALIGNED_REVIEWS.map((r) => (
-                  <motion.li
-                    key={r.author}
-                    initial={{ opacity: 0, y: 8 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    className="rounded-xl border border-gray-100 p-4 bg-[#fafafa]"
-                  >
-                    <div className="flex gap-1 mb-2" aria-label={`${r.rating} out of 5 stars`}>
-                      {Array.from({ length: r.rating }).map((_, i) => (
-                        <Star key={i} className="w-4 h-4 text-[#C61407] fill-[#C61407]" aria-hidden />
-                      ))}
-                    </div>
-                    <p className="text-gray-800 text-sm leading-relaxed">{r.text}</p>
-                    <p className="text-xs text-gray-500 mt-2 font-medium">{r.author}</p>
-                  </motion.li>
-                ))}
-              </ul>
-            </div>
+            {BUSINESS.gbpUrl ? (
+              <a
+                href={BUSINESS.gbpUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between gap-4 rounded-2xl border border-gray-200 p-6 bg-[#fafafa] hover:border-[#C61407] transition-colors group"
+              >
+                <span className="flex items-center gap-3 font-bold text-[#080C12]">
+                  <Star className="w-5 h-5 text-[#C61407] fill-[#C61407]" aria-hidden />
+                  Read our reviews on Google
+                </span>
+                <ArrowUpRight className="w-5 h-5 text-gray-400 group-hover:text-[#C61407]" aria-hidden />
+              </a>
+            ) : null}
           </div>
         </div>
       </div>

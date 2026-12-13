@@ -2,28 +2,34 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { SEOHead } from '../../seo/SEOHead';
 import { PAGE_META } from '../../seo/routesMeta.js';
+import { BUSINESS } from '../../seo/business.js';
 
 const TermsAndConditions = () => {
+  // Plain-language terms (TRUST-10). Your signed plan or proposal has the specific details and takes priority.
   const sections = [
     {
-      title: "01. Acceptance of Terms",
-      content: "By accessing and using the BrandsWay platform and services, you acknowledge that you have read, understood, and agree to be bound by these Terms and Conditions. Our services are designed for visionary founders and enterprises seeking strategic growth."
+      title: "01. About these terms",
+      content: "These terms apply when you use thebrandsway.com or work with The BrandsWay, Grand Bazaar, 1st Floor, Lal Diggi Road, Aligarh. The plan or proposal we agree with you sets out the specific work, timelines and price. If it says something different from this page, the plan or proposal applies."
     },
     {
-      title: "02. Scope of Services",
-      content: "BrandsWay provides strategic marketing, performance design, and scalable systems. While we strive for perfection in every creation, specific results depend on market variables and client collaboration. We reserve the right to refine our methodologies to maintain industry-leading standards."
+      title: "02. Our services",
+      content: "We deliver the work described in your plan, such as social media, SEO, ads, branding, websites or automation. Marketing results depend on things outside our control, like your budget, competition and changes by Google, Meta or Instagram. So we don't promise exact numbers, but we report honestly every month on what's working and what we're changing."
     },
     {
-      title: "03. Intellectual Property",
-      content: "Unless otherwise agreed in writing, all preliminary concepts and strategic frameworks remain the intellectual property of BrandsWay. Upon final payment, ownership of the specific final deliverables is transferred to the client, while BrandsWay retains the right to showcase the work for portfolio purposes."
+      title: "03. What we need from you",
+      content: "Good work needs quick feedback, approvals and access to the accounts, photos and information we ask for. If these are delayed, timelines move too. Anything you send us to use (logos, photos, text) should be yours to share."
     },
     {
-      title: "04. Client Obligations",
-      content: "Success is a collaborative effort. Clients agree to provide timely feedback and necessary assets. Delays in communication may result in adjusted timelines. We expect a professional partnership built on mutual respect for the creative process."
+      title: "04. Fees and ad budgets",
+      content: "Our fees are as agreed in your plan. Money spent on Google or Meta ads is your ad budget, separate from our fee, unless your plan says otherwise."
     },
     {
-      title: "05. Limitation of Liability",
-      content: "BrandsWay shall not be liable for any indirect, incidental, or consequential damages resulting from the use of our services. We provide the tools for authority; how you wield them is your ultimate responsibility."
+      title: "05. Who owns the work",
+      content: "Once your invoices are paid, the final designs, videos and content we make for you are yours to use. Early drafts and ideas we didn't use stay with us. We may show finished work in our portfolio; just tell us if you'd rather we didn't."
+    },
+    {
+      title: "06. Limits",
+      content: "We're not responsible for indirect losses, or for decisions made by platforms such as Google, Meta, Instagram or WhatsApp (for example account restrictions or algorithm changes)."
     }
   ];
 
@@ -45,15 +51,14 @@ const TermsAndConditions = () => {
           className="mb-20 text-center lg:text-left"
         >
           <span className="text-[#C61407] uppercase tracking-[0.3em] text-[10px] font-bold mb-4 block">
-            Legal Framework
+            Legal
           </span>
           <h1 className="text-4xl md:text-6xl font-medium font-black tracking-tight mb-6">
             Terms & <span className="text-gray-500">Conditions</span>
           </h1>
           <div className="h-1 w-20 bg-[#C61407] mb-8 mx-auto lg:mx-0" />
           <p className="text-gray-400 text-sm md:text-base max-w-2xl leading-relaxed">
-            Last Updated: March 2026. These terms govern the professional relationship between 
-            BrandsWay and its global partners.
+            Last updated: December 2026. The simple rules for working together, written in plain words.
           </p>
         </motion.div>
 
@@ -84,13 +89,13 @@ const TermsAndConditions = () => {
           whileInView={{ opacity: 1 }}
           className="mt-24 p-8 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm text-center"
         >
-          <h3 className="text-lg font-bold mb-2">Have questions about our terms?</h3>
-          <p className="text-gray-400 text-sm mb-6">Our legal team is available for clarification.</p>
+          <h3 className="text-lg font-bold mb-2">Questions about these terms?</h3>
+          <p className="text-gray-400 text-sm mb-6">Email or WhatsApp us and we'll explain anything you're unsure about.</p>
           <a 
-            href="mailto:legal@brandsway.com" 
+            href={`mailto:${BUSINESS.email}`} 
             className="inline-block px-8 py-3 bg-[#C61407] text-white rounded-full font-medium text-xs uppercase tracking-widest hover:bg-red-800 transition-all active:scale-95 shadow-lg shadow-red-900/20"
           >
-            Contact Legal
+            Email us
           </a>
         </motion.div>
       </div>

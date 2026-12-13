@@ -59,8 +59,8 @@ const AboutHero = ({ onLearnStoryClick }) => {
             transition={{ delay: 0.3, duration: 0.8 }}
             className="text-white/70 text-base md:text-lg max-w-xl leading-relaxed font-normal"
           >
-            Strategic PR and digital marketing for brands that aim to 
-            <span className="text-white"> lead, disrupt, and define </span> the future.
+            Social media, SEO, ads, branding and automation for businesses in Aligarh,
+            <span className="text-white"> explained plainly and reported honestly.</span>
           </motion.p>
 
           {/* CTA Button - High-end Glassmorphism + Interaction */}

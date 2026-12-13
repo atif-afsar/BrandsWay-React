@@ -18,6 +18,7 @@ export const BUSINESS = {
   /** Public display format (GBP / site copy) */
   telephoneDisplay: "073029 88037",
   whatsappE164: "917302988037",
+  email: "brandswaying@gmail.com",
   address: {
     streetAddress: "Grand Bazaar, 1st Floor, Lal Diggi Road",
     addressLocality: "Aligarh",
@@ -49,27 +50,6 @@ export const BUSINESS = {
    */
   gbpUrl: "",
 };
-
-/**
- * Representative client reviews for Review + ItemList JSON-LD (align with live GBP where possible).
- */
-export const GBP_ALIGNED_REVIEWS = [
-  {
-    author: "Local retail brand, Aligarh",
-    rating: 5,
-    text: "Clear reporting, faster website, and campaigns that actually brought walk-ins. The team understands how buyers search in Aligarh.",
-  },
-  {
-    author: "Education services, Uttar Pradesh",
-    rating: 5,
-    text: "Strong creative and disciplined ad accounts. We finally had one partner who could connect SEO, landing pages, and paid search.",
-  },
-  {
-    author: "Healthcare clinic, Aligarh",
-    rating: 5,
-    text: "Professional on calls and WhatsApp, timelines were realistic, and our local discovery improved within the first quarter.",
-  },
-];
 
 export const DEFAULT_OG_IMAGE = BUSINESS.image;
 

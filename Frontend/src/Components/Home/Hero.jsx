@@ -2,57 +2,33 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 
-const Hero = ({ onSeeImpactClick }) => {
-  const avatars = [
-    "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=250&h=250&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=250&h=250&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=250&h=250&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=250&h=250&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=250&h=250&auto=format&fit=crop"
-  ];
+/** Facts a visitor can check: where we are and when we're open (replaces the stock-photo face stack, TRUST-01). */
+const LocalProof = () => (
+  <div className="flex flex-col gap-1.5 text-xs text-gray-600 leading-snug">
+    <p>
+      <span className="font-bold text-black">Office:</span> Grand Bazaar, 1st Floor, Lal Diggi Road, Aligarh
+    </p>
+    <p>
+      <span className="font-bold text-black">Open:</span> Mon–Sat, 10 AM – 7 PM
+    </p>
+  </div>
+);
 
+// Verifiable facts only (TRUST-06). Add client counts or a Google rating here once confirmed.
+const facts = [
+  { value: "5", label: "Core services" },
+  { value: "Aligarh", label: "Local team" },
+  { value: "Monthly", label: "Clear reports" },
+];
+
+const Hero = ({ onSeeImpactClick }) => {
+  // Only what we actually offer (audit B3). The homepage rebuild in Phase 5 replaces this marquee.
   const platforms = [
-    "Web Development", "Mobile App Development", "Graphic Design", "Digital Marketing", "SEO Optimization",
-    "Cloud Services", "UI/UX Design", "Content Creation", "Social Media Strategy", "Email Marketing",
+    "Social Media Marketing", "SEO & Local SEO", "Meta & Google Ads", "Branding & Design",
+    "AI & WhatsApp Automation", "Reels & Content", "Website Development",
   ];
 
   const marqueeItems = [...platforms, ...platforms];
-
-  const AvatarRow = ({ size = 'md' }) => {
-    const dim = size === 'sm' ? 'w-9 h-9' : 'w-11 h-11';
-    return (
-      <div className="flex items-center gap-4">
-        <div className="flex -space-x-2.5">
-          {avatars.map((url, i) => (
-            <motion.img
-              key={i}
-              src={url}
-              alt={`Happy Client and Founder ${i + 1} - BrandsWay Digital Marketing`}
-              fetchPriority="high"
-              sizes="(max-width: 768px) 36px, 44px"
-              whileHover={{ y: -4, scale: 1.1, zIndex: 10 }}
-              className={`${dim} rounded-full border-2 border-white object-cover shadow-md relative`}
-            />
-          ))}
-          <div className={`${dim} rounded-full border-2 border-white bg-black flex items-center justify-center text-[9px] text-white font-black shadow-md`}>
-            50+
-          </div>
-        </div>
-        <div>
-          <div className="flex gap-0.5 mb-1">
-            {[...Array(5)].map((_, i) => (
-              <svg key={i} className="w-3.5 h-3.5 text-[#C61407]" fill="currentColor" viewBox="0 0 20 20">
-                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-              </svg>
-            ))}
-          </div>
-          <p className="text-xs text-gray-500 leading-tight">
-            Trusted by <span className="font-bold text-black">50+ Founders</span>
-          </p>
-        </div>
-      </div>
-    );
-  };
 
   return (
     <section className="relative min-h-screen w-full flex flex-col font-['Poppins',_sans-serif] overflow-hidden">
@@ -150,7 +126,6 @@ const Hero = ({ onSeeImpactClick }) => {
           className="flex flex-wrap gap-3"
         >
           <Link to={"/contact-us"} className="flex items-center gap-2 bg-[#C61407] text-white px-5 py-3 rounded-full font-semibold text-sm hover:bg-red-800 transition-all shadow-lg shadow-red-200/60 active:scale-95">
-            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" className="w-5 h-5 rounded-full bg-white/20" alt="BrandsWay Proposal Expert Avatar" />
             Request Proposal
           </Link>
           <button onClick={onSeeImpactClick} className="px-6 py-3 rounded-full border-2 border-gray-900 text-gray-900 font-semibold text-sm hover:bg-gray-900 hover:text-white transition-all active:scale-95">
@@ -164,7 +139,7 @@ const Hero = ({ onSeeImpactClick }) => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.7 }}
         >
-          <AvatarRow size="sm" />
+          <LocalProof />
         </motion.div>
 
         {/* Stats */}
@@ -174,11 +149,7 @@ const Hero = ({ onSeeImpactClick }) => {
           transition={{ delay: 0.85 }}
           className="flex items-center gap-6 pt-5 border-t border-gray-200"
         >
-          {[
-            { value: "50+", label: "Projects" },
-            { value: "98%", label: "Satisfaction" },
-            { value: "5★", label: "Rating" },
-          ].map((stat, i) => (
+          {facts.map((stat, i) => (
             <React.Fragment key={stat.label}>
               {i > 0 && <div className="w-px h-8 bg-gray-200" />}
               <div>
@@ -223,7 +194,7 @@ const Hero = ({ onSeeImpactClick }) => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6 }}
             >
-              <AvatarRow />
+              <LocalProof />
             </motion.div>
 
             {/* Stats */}
@@ -233,11 +204,7 @@ const Hero = ({ onSeeImpactClick }) => {
               transition={{ delay: 0.8 }}
               className="flex items-center gap-8 pt-6 border-t border-gray-200"
             >
-              {[
-                { value: "50+", label: "Projects" },
-                { value: "98%", label: "Satisfaction" },
-                { value: "5★", label: "Rating" },
-              ].map((stat, i) => (
+              {facts.map((stat, i) => (
                 <React.Fragment key={stat.label}>
                   {i > 0 && <div className="w-px h-10 bg-gray-200" />}
                   <div>
@@ -286,7 +253,7 @@ const Hero = ({ onSeeImpactClick }) => {
               transition={{ delay: 0.5 }}
               className="text-sm text-gray-500 uppercase tracking-widest font-medium"
             >
-              — Trusted by startups, creators & enterprises worldwide
+              — For schools, coaching institutes & local brands in Aligarh
             </motion.p>
 
             {/* Buttons */}
@@ -297,7 +264,6 @@ const Hero = ({ onSeeImpactClick }) => {
               className="flex flex-wrap gap-3"
             >
               <Link to={"/contact-us"} className="flex items-center gap-2 bg-[#C61407] text-white px-6 py-3 rounded-full font-semibold text-sm hover:bg-red-800 transition-all shadow-lg shadow-red-200/60 active:scale-95">
-                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" className="w-5 h-5 rounded-full bg-white/20" alt="" />
                 Request Proposal
               </Link>
               <button onClick={onSeeImpactClick} className="px-7 py-3 rounded-full border-2 border-gray-900 text-gray-900 font-semibold text-sm hover:bg-gray-900 hover:text-white transition-all active:scale-95">

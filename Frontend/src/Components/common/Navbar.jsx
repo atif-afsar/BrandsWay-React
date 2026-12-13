@@ -114,7 +114,7 @@ const Navbar = () => {
                 <span className="text-black">The Brands</span>
                 <span className="text-[#C61407]">Way</span>
               </div>
-              <p className="text-[10px] font-medium text-gray-600 leading-tight">PR & Marketing Agency</p>
+              <p className="text-[10px] font-medium text-gray-600 leading-tight">Growth Marketing Agency</p>
             </Link>
 
             {/* Desktop nav links */}
@@ -136,13 +136,6 @@ const Navbar = () => {
               whileTap={{ scale: 0.97 }}
               className="hidden md:flex items-center gap-2 bg-[#C61407] text-white px-4 py-1.5 rounded-full text-[13px] font-semibold hover:bg-red-700 transition-colors shadow-sm shadow-red-200"
             >
-              <img
-                src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix"
-                className="w-5 h-5 rounded-full bg-white/20"
-                alt="BrandsWay Discovery Call Avatar"
-                fetchPriority="high"
-                sizes="20px"
-              />
               Book a Discovery Call
             </motion.a>
 
@@ -214,13 +207,6 @@ const Navbar = () => {
                   transition={{ delay: 0.28, duration: 0.2 }}
                   className="mt-4 flex items-center justify-center gap-2 bg-[#C61407] text-white px-5 py-3 rounded-2xl text-[14px] font-semibold hover:bg-red-700 transition-colors shadow-md shadow-red-200/60 w-full"
                 >
-                  <img
-                    src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix"
-                    className="w-6 h-6 rounded-full bg-white/20"
-                    alt="avatar"
-                    fetchPriority="high"
-                    sizes="24px"
-                  />
                    Book a Discovery Call
                 </motion.a>
               </div>

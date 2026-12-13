@@ -5,7 +5,6 @@ import {
   ArrowUpRight,
   BarChart3,
   Globe,
-  Megaphone,
   Palette,
   Search,
   Share2,
@@ -56,12 +55,6 @@ const services = [
     desc: "Identity systems and messaging that make you recognizable everywhere customers look.",
     path: "/branding-agency-aligarh",
   },
-  {
-    icon: Megaphone,
-    title: "Public Relations",
-    desc: "Editorial angles and media outreach that earn attention beyond paid placements.",
-    path: "/pr-agency-aligarh",
-  },
 ];
 
 function AboutExpertiseSectionComponent() {
@@ -95,9 +88,9 @@ function AboutExpertiseSectionComponent() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="text-gray-500 max-w-md text-lg font-normal leading-relaxed mx-auto md:mx-0"
           >
-            The BrandsWay is a PR and digital marketing agency in {BUSINESS.address.addressLocality},{" "}
-            {BUSINESS.address.addressRegion}. We combine search, paid media, web, and storytelling so
-            local businesses show up with clarity—and prove what worked.
+            The BrandsWay is a growth marketing agency in {BUSINESS.address.addressLocality},{" "}
+            {BUSINESS.address.addressRegion}. We combine social media, search, ads and design so
+            local businesses show up clearly, and we show you what worked.
           </motion.p>
         </header>
 
