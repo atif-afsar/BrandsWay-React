@@ -44,7 +44,7 @@ const Pricing = () => {
 
   return (
     <>
-      <SEOHead {...PAGE_META.pricing} jsonLd={[graphLd]} />
+      <SEOHead {...PAGE_META.pricing} ogImage="/og/pricing.jpg" jsonLd={[graphLd]} />
       <main className="bg-[#FAF9F6] pt-28 pb-20">
         <header className="max-w-5xl mx-auto px-6 mb-14 text-center">
           <p className="text-[10px] font-black uppercase tracking-[0.35em] text-[#C61407] mb-4">Plans & pricing</p>

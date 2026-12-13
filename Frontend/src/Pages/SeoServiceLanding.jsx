@@ -79,7 +79,7 @@ const SeoServiceLanding = () => {
 
   return (
     <div className="bg-[#FAF9F6] min-h-screen">
-      <SEOHead title={page.metaTitle} description={page.metaDescription} canonicalPath={page.path} ogType="website" jsonLd={graphLd ? [graphLd] : []} />
+      <SEOHead title={page.metaTitle} description={page.metaDescription} canonicalPath={page.path} ogType="website" ogImage={`/og${page.path}.jpg`} jsonLd={graphLd ? [graphLd] : []} />
 
       <main className="pt-28 pb-20">
         <nav className="max-w-5xl mx-auto px-6 mb-10" aria-label="Breadcrumb">

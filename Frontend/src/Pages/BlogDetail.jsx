@@ -1,18 +1,14 @@
-import React, { useState, useMemo } from "react";
-import { useParams, useNavigate, Link } from "react-router-dom";
-import { motion, useScroll, useSpring } from "framer-motion";
-import { ArrowLeft, Clock, ChevronDown } from "lucide-react";
+import React, { useMemo } from "react";
+import { useParams, Link } from "react-router-dom";
+import { ArrowLeft, ArrowRight, Clock, MessageCircle } from "lucide-react";
 import { blogPosts } from "../utils/blogData";
+import { BLOG_AUTHOR, BLOG_CTA } from "../data/blogMeta";
+import { LANDING_PAGES } from "../data/landingPages.data";
 import { SEOHead } from "../seo/SEOHead";
-import { SITE_ORIGIN } from "../seo/business.js";
-import {
-  organizationSchema,
-  websiteSchema,
-  localBusinessSchema,
-  breadcrumbSchema,
-  faqPageSchema,
-  articleSchema,
-} from "../seo/schemaBuilders.js";
+import { SITE_ORIGIN, waHref } from "../seo/business.js";
+import { organizationSchema, websiteSchema, localBusinessSchema, breadcrumbSchema, faqPageSchema, articleSchema } from "../seo/schemaBuilders.js";
+import FaqList from "../Components/common/FaqList";
+import NotFound from "./NotFound";
 
 /** "Feb 15, 2026" → "2026-02-15" (local date, no timezone shift). */
 const isoDate = (value) => {
@@ -24,35 +20,24 @@ const isoDate = (value) => {
 
 const BlogDetail = () => {
   const { slug } = useParams();
-  const navigate = useNavigate();
-  const [expandedFaq, setExpandedFaq] = useState(null);
-
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 100,
-    damping: 30,
-    restDelta: 0.001,
-  });
-
   const blog = blogPosts.find((post) => post.slug === slug);
   const canonicalPath = `/blog/${slug}`;
   const canonicalUrl = `${SITE_ORIGIN}${canonicalPath}`;
 
   const graphLd = useMemo(() => {
     if (!blog) return null;
-    const absImage = blog.image?.startsWith("http") ? blog.image : `${SITE_ORIGIN}${blog.image}`;
     const faqs = blog.content?.faq || [];
     const graph = [
       organizationSchema(),
       websiteSchema(),
       localBusinessSchema(),
       articleSchema({
-        headline: blog.metaTitle || blog.title,
+        headline: blog.title,
         description: blog.metaDescription || blog.excerpt,
         url: canonicalUrl,
-        image: absImage,
-        datePublished: blog.datePublished || isoDate(blog.date),
-        dateModified: blog.dateModified || blog.datePublished || isoDate(blog.date),
+        image: blog.image,
+        datePublished: isoDate(blog.date),
+        dateModified: isoDate(blog.updated) || isoDate(blog.date),
         authorName: blog.author,
       }),
       breadcrumbSchema([
@@ -63,272 +48,169 @@ const BlogDetail = () => {
     ];
     if (faqs.length) graph.push(faqPageSchema(faqs));
     return { "@context": "https://schema.org", "@graph": graph };
-  }, [blog, canonicalUrl, canonicalPath, slug]);
+  }, [blog, canonicalUrl, canonicalPath]);
 
-  if (!blog) {
-    return (
-      <div className="bg-[#080C12] min-h-screen flex items-center justify-center px-4">
-        <SEOHead
-          title="Insight Not Found | The BrandsWay"
-          description="This article may have moved. Browse the blog from The BrandsWay, a growth marketing agency in Aligarh."
-          canonicalPath="/insights"
-          noindex
-        />
-        <div className="text-center">
-          <h1 className="text-3xl font-bold text-white">Insight Not Found</h1>
-          <button
-            type="button"
-            onClick={() => navigate("/insights")}
-            className="mt-6 px-6 py-3 bg-[#C61407] text-white rounded-full font-bold hover:bg-red-700 transition-all"
-          >
-            Return to Journal
-          </button>
-        </div>
-      </div>
-    );
-  }
+  if (!blog) return <NotFound />;
 
-  const pageTitle = blog.metaTitle || `${blog.title} | The BrandsWay Insights`;
-  const pageDesc = blog.metaDescription || blog.excerpt;
+  const services = (blog.services || []).map((p) => ({ path: p, page: LANDING_PAGES[p] })).filter((s) => s.page);
+  const related = blogPosts.filter((p) => p.slug !== blog.slug).slice(0, 3);
 
   return (
-    <div className="bg-[#FAF9F6] min-h-screen selection:bg-[#C61407] selection:text-white overflow-x-hidden">
+    <main className="bg-[#FDF8F8] pt-32 pb-20">
       <SEOHead
-        title={pageTitle}
-        description={pageDesc}
+        title={blog.metaTitle || `${blog.title} | The BrandsWay`}
+        description={blog.metaDescription || blog.excerpt}
         canonicalPath={canonicalPath}
         ogType="article"
-        ogImage={blog.image?.startsWith("http") ? blog.image : blog.image}
+        ogImage={blog.image}
         jsonLd={graphLd ? [graphLd] : []}
       />
 
-      <motion.div
-        className="fixed top-0 left-0 right-0 h-1 bg-[#C61407] z-50 origin-left"
-        style={{ scaleX }}
-        aria-hidden
-      />
+      <nav className="mx-auto mb-8 max-w-3xl px-5 sm:px-6" aria-label="Breadcrumb">
+        <ol className="flex flex-wrap items-center gap-2 text-xs text-[#5B6270]">
+          <li>
+            <Link to="/" className="hover:text-[#C61407]">
+              Home
+            </Link>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li>
+            <Link to="/insights" className="hover:text-[#C61407]">
+              Blog
+            </Link>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li className="line-clamp-1 font-medium text-[#0F1115]">{blog.title}</li>
+        </ol>
+      </nav>
 
-      <main className="pt-32 pb-20">
-        <nav className="max-w-4xl mx-auto px-6 mb-8" aria-label="Breadcrumb">
-          <ol className="flex flex-wrap items-center gap-2 text-xs text-gray-500">
-            <li>
-              <Link to="/" className="hover:text-[#C61407]">
-                Home
-              </Link>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li>
-              <Link to="/insights" className="hover:text-[#C61407]">
-                Insights
-              </Link>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li className="text-gray-800 font-medium line-clamp-1">{blog.title}</li>
-          </ol>
-        </nav>
-
-        <div className="max-w-4xl mx-auto px-6 mb-8">
-          <button
-            type="button"
-            onClick={() => navigate("/insights")}
-            className="flex items-center gap-2 text-[#C61407] font-semibold hover:gap-3 transition-all text-sm"
-          >
-            <ArrowLeft size={18} aria-hidden />
-            Back to Insights
-          </button>
-        </div>
-
-        <header className="max-w-4xl mx-auto px-6 mb-12 sm:mb-20 text-center sm:text-left">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
-            <span className="inline-block py-1 px-3 rounded-full bg-[#C61407]/10 text-[#C61407] text-[10px] font-black uppercase tracking-[0.3em] mb-6">
-              {blog.category}
+      <header className="mx-auto mb-10 max-w-3xl px-5 sm:px-6">
+        <p className="mb-4 text-[11px] font-bold uppercase tracking-[0.25em] text-[#C61407]">{blog.category}</p>
+        <h1 className="font-['Syne',_sans-serif] text-3xl font-bold leading-[1.12] tracking-tight text-[#0F1115] sm:text-5xl">{blog.title}</h1>
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 border-y border-[#E9E0E0] py-4 text-sm text-[#5B6270]">
+          <span className="flex items-center gap-3">
+            <img src={BLOG_AUTHOR.photo} alt="" width="36" height="36" className="h-9 w-9 rounded-full bg-white object-cover object-top" />
+            <span className="font-semibold text-[#0F1115]">{blog.author}</span>
+          </span>
+          <span className="flex items-center gap-1.5">
+            <Clock className="h-4 w-4 text-[#C61407]" aria-hidden />
+            {blog.readTime}
+          </span>
+          <span>
+            Published <time dateTime={isoDate(blog.date)}>{blog.date}</time>
+          </span>
+          {blog.updated && (
+            <span>
+              Updated <time dateTime={isoDate(blog.updated)}>{blog.updated}</time>
             </span>
-            <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold text-[#080C12] tracking-tighter leading-[1.05] mb-8">{blog.title}</h1>
+          )}
+        </div>
+      </header>
 
-            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-6 py-6 border-y border-gray-200/60 text-gray-500 font-medium text-xs sm:text-sm">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-white overflow-hidden border border-gray-200 flex items-center justify-center">
-                  {/* Brand mark, not a cartoon avatar (TRUST-02). Swap in the author's real photo once posts have named authors. */}
-                  <img src="/logo/brandsway.png" alt="" loading="lazy" decoding="async" width={40} height={40} className="w-full h-full object-contain" />
-                </div>
-                <span className="text-gray-900 font-bold">{blog.author}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Clock size={16} className="text-[#C61407]" aria-hidden />
-                <span>{blog.readTime} Reading</span>
-              </div>
-              <div className="hidden sm:block text-gray-300">|</div>
-              <div>{blog.date}</div>
-            </div>
-          </motion.div>
-        </header>
+      <figure className="mx-auto mb-12 max-w-5xl px-5 sm:px-6">
+        <img
+          src={blog.image}
+          alt=""
+          fetchPriority="high"
+          decoding="async"
+          width={1200}
+          height={630}
+          className="aspect-[1200/630] w-full rounded-3xl object-cover shadow-xl shadow-black/5"
+        />
+      </figure>
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.98 }}
-          animate={{ opacity: 1, scale: 1 }}
-          className="max-w-6xl mx-auto px-4 mb-16 sm:mb-24"
-        >
-          <div className="aspect-[21/9] rounded-2xl sm:rounded-[2rem] overflow-hidden shadow-2xl shadow-gray-200">
-            <img
-              src={blog.image}
-              alt={blog.title}
-              fetchPriority="high"
-              decoding="async"
-              width={1200}
-              height={514}
-              sizes="(max-width: 768px) 100vw, 100vw"
-              className="w-full h-full object-cover hover:scale-105 transition-transform duration-[2s]"
-            />
-          </div>
-        </motion.div>
-
-        <article className="max-w-3xl mx-auto px-6 relative">
-          <div className="mb-12">
-            <p className="text-xl sm:text-2xl text-gray-800 leading-relaxed font-serif italic">{blog.content.intro}</p>
-          </div>
-
-          <div className="prose prose-lg prose-red max-w-none">
-            {blog.content.sections.map((section, index) => (
-              <motion.div
-                key={section.title}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                className="mb-16"
-              >
-                <h2 className="text-3xl sm:text-4xl font-bold text-[#080C12] mb-6 tracking-tight">{section.title}</h2>
-                <div className="text-gray-600 leading-[1.8] text-lg font-light whitespace-pre-line">{section.content}</div>
-              </motion.div>
-            ))}
-          </div>
-        </article>
-
-        {blog.content.faq && blog.content.faq.length > 0 && (
-          <section className="max-w-3xl mx-auto px-6 mt-20 mb-20" aria-labelledby="blog-faq-heading">
-            <h2 id="blog-faq-heading" className="text-2xl font-bold text-[#080C12] mb-10 flex items-center gap-4">
-              Deep Dive FAQ <span className="h-[1px] flex-grow bg-gray-200" />
-            </h2>
-            <div className="space-y-4">
-              {blog.content.faq.map((faq, index) => (
-                <div
-                  key={faq.question}
-                  className={`border transition-all duration-300 rounded-2xl ${
-                    expandedFaq === index ? "border-[#C61407] bg-white shadow-xl shadow-red-900/5" : "border-gray-200 bg-gray-50/50"
-                  }`}
-                >
-                  <button
-                    type="button"
-                    onClick={() => setExpandedFaq(expandedFaq === index ? null : index)}
-                    className="w-full px-6 py-5 flex items-center justify-between text-left gap-3"
-                    aria-expanded={expandedFaq === index}
-                    aria-controls={`blog-faq-${index}`}
-                    id={`blog-faq-btn-${index}`}
-                  >
-                    <span className="font-bold text-gray-900">{faq.question}</span>
-                    <ChevronDown
-                      size={20}
-                      className={`text-[#C61407] shrink-0 transition-transform duration-300 ${expandedFaq === index ? "rotate-180" : ""}`}
-                      aria-hidden
-                    />
-                  </button>
-                  {expandedFaq === index && (
-                    <motion.div
-                      id={`blog-faq-${index}`}
-                      role="region"
-                      aria-labelledby={`blog-faq-btn-${index}`}
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: "auto" }}
-                      className="px-6 pb-6 text-gray-600 leading-relaxed"
-                    >
-                      {faq.answer}
-                    </motion.div>
-                  )}
-                </div>
-              ))}
-            </div>
+      <article className="mx-auto max-w-3xl px-5 sm:px-6">
+        <p className="mb-12 text-xl leading-relaxed text-[#0F1115]">{blog.content.intro}</p>
+        {blog.content.sections.map((section) => (
+          <section key={section.title} className="mb-12">
+            <h2 className="mb-4 text-2xl font-bold tracking-tight text-[#0F1115] sm:text-3xl">{section.title}</h2>
+            <div className="whitespace-pre-line text-lg leading-[1.8] text-[#5B6270]">{section.content}</div>
           </section>
-        )}
+        ))}
+      </article>
 
-        <section className="max-w-3xl mx-auto px-6 mt-12" aria-labelledby="internal-services-heading">
-          <h2 id="internal-services-heading" className="sr-only">
-            Related marketing services in Aligarh
+      {services.length > 0 && (
+        <section className="mx-auto mt-4 max-w-3xl px-5 sm:px-6" aria-labelledby="blog-services-heading">
+          <h2 id="blog-services-heading" className="mb-4 text-xl font-bold text-[#0F1115]">
+            Need help with this?
           </h2>
-          <p className="text-sm text-gray-500 leading-relaxed">
-            Planning execution next? Explore our{" "}
-            <Link to="/seo-company-aligarh" className="text-[#C61407] font-semibold hover:underline">
-              SEO company in Aligarh
-            </Link>
-            ,{" "}
-            <Link to="/performance-marketing-agency-aligarh" className="text-[#C61407] font-semibold hover:underline">
-              performance marketing
-            </Link>
-            ,{" "}
-            <Link to="/social-media-marketing-aligarh" className="text-[#C61407] font-semibold hover:underline">
-              social media marketing
-            </Link>
-            , and{" "}
-            <Link to="/digital-marketing-agency-aligarh" className="text-[#C61407] font-semibold hover:underline">
-              full-funnel digital marketing
-            </Link>{" "}
-            pages — each includes FAQs and conversion-focused detail.
-          </p>
+          <ul className="grid gap-4 sm:grid-cols-2">
+            {services.map(({ path, page }) => (
+              <li key={path}>
+                <Link to={path} className="group flex h-full flex-col rounded-2xl border border-[#E9E0E0] bg-white p-5 hover:border-[#C61407]">
+                  <span className="font-bold text-[#0F1115]">{page.serviceName} in Aligarh</span>
+                  <span className="mt-1 flex-1 text-sm text-[#5B6270]">{page.pricing.from ? `Plans from ${page.pricing.from}/month` : "Quoted per project"}</span>
+                  <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-[#C61407]">
+                    See the service <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
+      )}
 
-        <section className="max-w-5xl mx-auto px-6 py-20">
-          <div className="bg-[#080C12] rounded-[2rem] p-8 sm:p-16 relative overflow-hidden text-center sm:text-left">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-[#C61407]/20 blur-[100px] -mr-32 -mt-32 rounded-full" />
-            <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-10">
-              <div className="lg:max-w-xl">
-                <h3 className="text-3xl sm:text-5xl font-bold text-white mb-6 leading-tight">
-                  Ready to build <span className="text-[#C61407]">Authority?</span>
-                </h3>
-                <p className="text-gray-400 text-lg">{blog.content.cta}</p>
-              </div>
-              <Link to="/contact-us" className="relative z-10">
-                <span className="inline-block px-10 py-5 bg-[#C61407] text-white font-black uppercase tracking-widest rounded-full hover:scale-105 active:scale-95 transition-all shadow-xl shadow-red-900/20 whitespace-nowrap">
-                  Get Started
-                </span>
+      {blog.content.faq?.length > 0 && (
+        <section className="mx-auto mt-16 max-w-3xl px-5 sm:px-6" aria-labelledby="blog-faq-heading">
+          <h2 id="blog-faq-heading" className="mb-6 text-2xl font-bold text-[#0F1115]">
+            Frequently asked questions
+          </h2>
+          <FaqList faqs={blog.content.faq} />
+        </section>
+      )}
+
+      <aside className="mx-auto mt-16 max-w-3xl px-5 sm:px-6" aria-label="About the author">
+        <div className="flex flex-col gap-5 rounded-3xl border border-[#E9E0E0] bg-white p-6 sm:flex-row sm:items-center">
+          <img src={BLOG_AUTHOR.photo} alt={BLOG_AUTHOR.name} width="80" height="80" loading="lazy" className="h-20 w-20 shrink-0 rounded-full bg-[#FDF8F8] object-cover object-top" />
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#5B6270]">Written by</p>
+            <p className="text-lg font-bold text-[#0F1115]">{BLOG_AUTHOR.name}</p>
+            <p className="text-sm text-[#5B6270]">{BLOG_AUTHOR.role}</p>
+            <p className="mt-2 text-sm leading-relaxed text-[#5B6270]">{BLOG_AUTHOR.bio}</p>
+          </div>
+        </div>
+      </aside>
+
+      <section className="mx-auto mt-12 max-w-5xl px-5 sm:px-6">
+        <div className="flex flex-col gap-6 rounded-[2rem] bg-[#0F1115] p-8 text-white sm:p-12 md:flex-row md:items-center md:justify-between">
+          <div>
+            <h2 className="font-['Syne',_sans-serif] text-3xl font-bold">Get a free marketing check-up</h2>
+            <p className="mt-3 max-w-xl text-gray-400">{BLOG_CTA}</p>
+          </div>
+          <a
+            href={waHref()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-full bg-[#25D366] px-7 py-3 text-sm font-bold text-[#0b3d1f] hover:brightness-95"
+          >
+            <MessageCircle className="h-4 w-4" aria-hidden />
+            WhatsApp us
+          </a>
+        </div>
+      </section>
+
+      <section className="mx-auto mt-20 max-w-7xl px-5 sm:px-6" aria-labelledby="related-posts-heading">
+        <div className="mb-8 flex items-center justify-between">
+          <h2 id="related-posts-heading" className="text-2xl font-bold text-[#0F1115]">
+            More from the blog
+          </h2>
+          <Link to="/insights" className="inline-flex items-center gap-1 text-sm font-semibold text-[#C61407] hover:underline">
+            <ArrowLeft className="h-4 w-4" aria-hidden /> All posts
+          </Link>
+        </div>
+        <ul className="grid gap-6 md:grid-cols-3">
+          {related.map((post) => (
+            <li key={post.slug}>
+              <Link to={`/blog/${post.slug}`} className="group block">
+                <img src={post.image} alt="" loading="lazy" decoding="async" className="mb-4 aspect-[1200/630] w-full rounded-2xl object-cover" />
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#C61407]">{post.category}</p>
+                <h3 className="mt-1 font-bold text-[#0F1115] group-hover:text-[#C61407]">{post.title}</h3>
               </Link>
-            </div>
-          </div>
-        </section>
-
-        <section className="max-w-7xl mx-auto px-6 py-20 border-t border-gray-200">
-          <div className="flex items-center justify-between mb-12">
-            <h2 className="text-3xl font-bold text-[#080C12]">Further Reading</h2>
-            <Link to="/insights" className="text-[#C61407] font-bold text-xs uppercase tracking-[0.2em] border-b-2 border-[#C61407] pb-1">
-              View All
-            </Link>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-            {blogPosts
-              .filter((post) => post.id !== blog.id)
-              .slice(0, 3)
-              .map((post) => (
-                <article key={post.id} className="group cursor-pointer">
-                  <Link to={`/blog/${post.slug}`} className="block">
-                    <div className="aspect-[16/10] rounded-2xl overflow-hidden mb-6">
-                      <img
-                        src={post.image}
-                        alt={post.title}
-                        loading="lazy"
-                        decoding="async"
-                        width={640}
-                        height={400}
-                        sizes="(max-width: 768px) 100vw, 33vw"
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                      />
-                    </div>
-                    <span className="text-[#C61407] text-[10px] font-black uppercase tracking-widest mb-3 block">{post.category}</span>
-                    <h3 className="text-xl font-bold group-hover:text-[#C61407] transition-colors mb-3">{post.title}</h3>
-                    <p className="text-gray-500 text-sm line-clamp-2 font-light leading-relaxed">{post.excerpt}</p>
-                  </Link>
-                </article>
-              ))}
-          </div>
-        </section>
-      </main>
-    </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </main>
   );
 };
 

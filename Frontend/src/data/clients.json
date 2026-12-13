@@ -28,11 +28,11 @@
     ],
     "websiteImage": null,
     "gallery": [
-      "/portfolio/graphics/barkaas-iffa-mandi.jpg",
-      "/portfolio/graphics/barkaas-saudi-champagne.jpg",
-      "/portfolio/graphics/barkaas-mango-sunrise.jpg",
-      "/portfolio/graphics/barkaas-shorba.jpg",
-      "/portfolio/graphics/barkaas-rauge-fizz.jpg"
+      "/portfolio/graphics/barkaas-iffa-mandi.webp",
+      "/portfolio/graphics/barkaas-saudi-champagne.webp",
+      "/portfolio/graphics/barkaas-mango-sunrise.webp",
+      "/portfolio/graphics/barkaas-shorba.webp",
+      "/portfolio/graphics/barkaas-rauge-fizz.webp"
     ],
     "results": [],
     "testimonial": {
@@ -59,10 +59,10 @@
     ],
     "summary": "School website plus admissions-season creatives for Islamic Mission School.",
     "reels": [],
-    "websiteImage": "/portfolio/websites/ims.jpg",
+    "websiteImage": "/portfolio/websites/ims.webp",
     "gallery": [
-      "/portfolio/graphics/ims-big-dreams.jpg",
-      "/portfolio/graphics/ims-sharp-mind.jpg"
+      "/portfolio/graphics/ims-big-dreams.webp",
+      "/portfolio/graphics/ims-sharp-mind.webp"
     ],
     "results": [],
     "testimonial": {
@@ -90,7 +90,7 @@
     "reels": [],
     "websiteImage": null,
     "gallery": [
-      "/portfolio/graphics/gravity-neet.jpg"
+      "/portfolio/graphics/gravity-neet.webp"
     ],
     "results": [],
     "testimonial": {
@@ -116,7 +116,7 @@
     ],
     "summary": "Website and social media for a coaching institute.",
     "reels": [],
-    "websiteImage": "/portfolio/websites/yasirali.jpg",
+    "websiteImage": "/portfolio/websites/yasirali.webp",
     "gallery": [],
     "results": [],
     "testimonial": {
@@ -205,7 +205,7 @@
         "instagramUrl": ""
       }
     ],
-    "websiteImage": "/portfolio/websites/mehdihasan.jpg",
+    "websiteImage": "/portfolio/websites/mehdihasan.webp",
     "gallery": [],
     "results": [],
     "testimonial": {
@@ -280,7 +280,7 @@
     ],
     "summary": "A premium e-commerce website for a modern jewellery brand.",
     "reels": [],
-    "websiteImage": "/portfolio/websites/velisqa.jpg",
+    "websiteImage": "/portfolio/websites/velisqa.webp",
     "gallery": [],
     "results": [],
     "testimonial": {

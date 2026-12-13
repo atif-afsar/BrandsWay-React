@@ -1,19 +1,17 @@
-import React, { useRef, useMemo } from "react";
+import React, { useMemo } from "react";
 import AboutHero from "../Components/About/AboutHero";
 import StorySection from "../Components/About/StorySection";
 import CorePrinciples from "../Components/About/CorePrinciples";
+import Industries from "../Components/About/Industries";
+import TeamGrid from "../Components/About/TeamGrid";
 import QuoteSection from "../Components/About/QuoteSection";
-import AboutExpertiseSection from "../Components/About/AboutExpertiseSection";
-import AboutCTA from "../Components/About/AboutCta";
-import useSmoothScrollTo from "../hooks/useSmoothScrollTo";
+import HomeServices from "../Components/Home/HomeServices";
+import HomeCta from "../Components/Home/HomeCta";
 import { SEOHead } from "../seo/SEOHead";
 import { PAGE_META } from "../seo/routesMeta.js";
 import { organizationSchema, websiteSchema, localBusinessSchema, breadcrumbSchema } from "../seo/schemaBuilders.js";
 
 const About = () => {
-  const storySectionRef = useRef(null);
-  const scrollToStory = useSmoothScrollTo();
-
   const graphLd = useMemo(
     () => ({
       "@context": "https://schema.org",
@@ -31,20 +29,17 @@ const About = () => {
   );
 
   return (
-    <div>
-      <SEOHead
-        {...PAGE_META.about}
-        jsonLd={[graphLd]}
-      />
-      <AboutHero onLearnStoryClick={() => scrollToStory(storySectionRef)} />
-      <div ref={storySectionRef}>
-        <StorySection />
-      </div>
-      <CorePrinciples />
+    <main>
+      <SEOHead {...PAGE_META.about} jsonLd={[graphLd]} />
+      <AboutHero />
+      <StorySection />
       <QuoteSection />
-      <AboutExpertiseSection />
-      <AboutCTA />
-    </div>
+      <CorePrinciples />
+      <Industries />
+      <TeamGrid />
+      <HomeServices />
+      <HomeCta />
+    </main>
   );
 };
 

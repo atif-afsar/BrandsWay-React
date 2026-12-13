@@ -1,109 +1,41 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import React from "react";
+import { Link } from "react-router-dom";
+import { MessageCircle } from "lucide-react";
+import { waHref } from "../../seo/business.js";
 
-const AboutHero = ({ onLearnStoryClick }) => {
+/** About hero: plain words, no stock background (TRUST-07, UI-04). */
+export default function AboutHero() {
   return (
-    <section className="relative min-h-screen w-full flex flex-col justify-between overflow-hidden bg-black">
-      
-      {/* Background Layer with Parallax Effect */}
-      <motion.div 
-        initial={{ scale: 1.1 }}
-        animate={{ scale: 1 }}
-        transition={{ duration: 1.5, ease: "easeOut" }}
-        className="absolute inset-0 z-0 hero-bg-attach"
-        style={{
-          backgroundImage: 'url(/about/abouthero.png)',
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-        }}
-      />
-      
-      {/* Premium Gradient Overlays */}
-      <div className="absolute inset-0 z-0 bg-gradient-to-b from-black/60 via-black/20 to-black" />
-      <div className="absolute inset-0 z-0 bg-radial-gradient(circle_at_center,_var(--tw-gradient-stops)) from-transparent via-black/10 to-black/40" />
-
-      {/* Main Content */}
-      <div className="relative z-10 flex-1 flex items-center justify-center max-w-7xl mx-auto w-full px-6 md:px-12">
-        <div className="w-full flex flex-col items-center text-center">
-          
-          {/* Subtle Accent Badge */}
-          <motion.span
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="px-4 py-1.5 mb-6 text-xs font-bold tracking-[0.2em] uppercase text-white/60 border border-white/10 rounded-full bg-white/5 backdrop-blur-sm"
+    <section className="bg-[#FDF8F8] pt-32 pb-16 lg:pt-40 lg:pb-20">
+      <div className="mx-auto max-w-5xl px-5 text-center sm:px-8">
+        <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#E9E0E0] bg-white px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-[#5B6270]">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#C61407]" aria-hidden />
+          About us
+        </p>
+        <h1 className="font-['Syne',_sans-serif] text-4xl font-bold leading-[1.1] tracking-tight text-[#0F1115] sm:text-5xl lg:text-6xl">
+          A local team that does your marketing <span className="text-[#C61407]">properly.</span>
+        </h1>
+        <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-[#5B6270]">
+          Social media, SEO, ads, branding and automation for businesses in Aligarh, explained plainly and reported honestly.
+        </p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <a
+            href={waHref()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#C61407] px-6 py-3 text-sm font-semibold text-white hover:bg-red-800"
           >
-            Our Agency
-          </motion.span>
-
-          {/* Headline - "Impact" highlighted with a subtle glow */}
-          <motion.h1
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-            className="text-5xl md:text-7xl lg:text-8xl font-medium text-white leading-[1.1] tracking-tighter mb-8"
+            <MessageCircle className="h-4 w-4" aria-hidden />
+            Get Free Audit
+          </a>
+          <Link
+            to="/portfolio"
+            className="inline-flex min-h-[48px] items-center rounded-full border-2 border-[#0F1115] px-6 py-3 text-sm font-semibold text-[#0F1115] hover:bg-[#0F1115] hover:text-white"
           >
-            Behind the 
-            <span className="relative inline-block">
-              <span className="inline-block w-3"></span>
-              <span className="relative z-10 text-[#C61407]">Impact</span>
-              {/* <span className="absolute -inset-1 blur-2xl bg-red-600/20 z-0"></span> */}
-            </span>
-          </motion.h1>
-
-          {/* Subheading - Improved readability and line height */}
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.8 }}
-            className="text-white/70 text-base md:text-lg max-w-xl leading-relaxed font-normal"
-          >
-            Social media, SEO, ads, branding and automation for businesses in Aligarh,
-            <span className="text-white"> explained plainly and reported honestly.</span>
-          </motion.p>
-
-          {/* CTA Button - High-end Glassmorphism + Interaction */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5, duration: 0.8 }}
-            className="mt-12 flex flex-col sm:flex-row gap-4"
-          >
-            <motion.button
-              onClick={onLearnStoryClick}
-              whileHover={{ scale: 1.02, backgroundColor: '#C61407' }}
-              whileTap={{ scale: 0.98 }}
-              className="px-10 py-4 bg-[#C61407] text-white font-medium rounded-full shadow-[0_10px_40px_-10px_rgba(198,20,7,0.5)] transition-colors"
-            >
-              Learn Our Story
-            </motion.button>
-            
-            <motion.div
-              whileHover={{ backgroundColor: 'rgba(255,255,255,0.1)' }}
-              className="inline-block rounded-full"
-            >
-              <Link
-                to={"/contact-us"}
-                className="block px-10 py-4 bg-transparent border border-white/20 text-white font-medium rounded-full backdrop-blur-md transition-all"
-              >
-                Contact Us
-              </Link>
-            </motion.div>
-          </motion.div>
+            See Our Work
+          </Link>
         </div>
       </div>
-
-      {/* Scroll Indicator - Minimalist refined */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.2 }}
-        className="relative z-10 flex flex-col items-center pb-12"
-      >
-      </motion.div>
     </section>
   );
-};
-
-export default AboutHero;
+}

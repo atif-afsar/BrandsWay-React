@@ -12,7 +12,7 @@ export const BUSINESS = {
     "The BrandsWay is a growth marketing agency in Aligarh, Uttar Pradesh: social media marketing, SEO & local SEO, Meta and Google ads, branding & design, and AI automation.",
   url: SITE_ORIGIN,
   logo: `${SITE_ORIGIN}/logo/brandsway.png`,
-  image: `${SITE_ORIGIN}/hero/bg2.jpg`,
+  image: `${SITE_ORIGIN}/og/default.jpg`,
   /** E.164 for tel: links and JSON-LD */
   telephone: "+917302988037",
   /** Public display format (GBP / site copy) */

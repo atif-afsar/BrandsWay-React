@@ -9,7 +9,7 @@ export const webProjects = [
     services: ["UI / UX", "E-COMMERCE", "WEB DEVELOPMENT"],
     ctaText: "VISIT WEBSITE ↗",
     url: "https://www.velisqa.com/",
-    visual: "/portfolio/websites/velisqa.jpg",
+    visual: "/portfolio/websites/velisqa.webp",
     isFeatured: true,
     layoutType: "featured-full"
   },
@@ -23,7 +23,7 @@ export const webProjects = [
     services: ["WEB DESIGN", "DEVELOPMENT", "EDUCATION"],
     ctaText: "VISIT WEBSITE ↗",
     url: "https://www.yasiraliclasses.in/",
-    visual: "/portfolio/websites/yasirali.jpg",
+    visual: "/portfolio/websites/yasirali.webp",
     layoutType: "asymmetric-right"
   },
   {
@@ -36,7 +36,7 @@ export const webProjects = [
     services: ["WEB DESIGN", "DEVELOPMENT", "EDUCATION"],
     ctaText: "VISIT WEBSITE ↗",
     url: "https://www.islamicmissionschool.org/",
-    visual: "/portfolio/websites/ims.jpg",
+    visual: "/portfolio/websites/ims.webp",
     layoutType: "asymmetric-left"
   },
   {
@@ -49,7 +49,7 @@ export const webProjects = [
     services: ["E-COMMERCE", "WEB DESIGN", "DEVELOPMENT"],
     ctaText: "VISIT WEBSITE ↗",
     url: "https://mehdihasantailors.com/",
-    visual: "/portfolio/websites/mehdihasan.jpg",
+    visual: "/portfolio/websites/mehdihasan.webp",
     layoutType: "wide-large"
   },
   {
@@ -62,7 +62,7 @@ export const webProjects = [
     services: ["WEB DESIGN", "DEVELOPMENT", "BUSINESS WEBSITE"],
     ctaText: "VISIT WEBSITE ↗",
     url: "https://expertstaxconsultants.com/",
-    visual: "/portfolio/websites/etc.jpg",
+    visual: "/portfolio/websites/etc.webp",
     layoutType: "wide-final"
   }
 ];
