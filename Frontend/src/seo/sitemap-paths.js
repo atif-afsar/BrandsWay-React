@@ -1,6 +1,6 @@
 /**
- * Paths included in sitemap.xml (build script + robots discovery).
- * When adding blog posts, append slugs to BLOG_SLUGS (keep in sync with src/utils/blogData.jsx).
+ * Every indexable route. scripts/prerender.mjs renders each one to static HTML and lists it in sitemap.xml.
+ * When adding a page or blog post, add it here too (blog slugs mirror src/utils/blogData.jsx).
  */
 export const STATIC_SITEMAP_PATHS = [
   "/",
@@ -34,3 +34,18 @@ export const BLOG_SLUGS = [
   "google-ads-small-business-aligarh",
   "social-media-growth-local-brands-aligarh",
 ];
+
+/**
+ * Source files per page, used for a real <lastmod> (latest git change to these paths).
+ * Paths are relative to Frontend/. Service landing pages share "landing".
+ */
+export const SITEMAP_SOURCES = {
+  "/": ["src/Pages/Home.jsx", "src/Components/Home"],
+  "/about-us": ["src/Pages/About.jsx", "src/Components/About"],
+  "/portfolio": ["src/Pages/Portfolio.jsx", "src/Components/portfolio", "src/data/webProjects.js", "src/data/graphics.js", "src/data/reels.js"],
+  "/insights": ["src/Pages/Insights.jsx", "src/Components/Insights", "src/utils/blogData.jsx", "src/utils/localSeoBlogPosts.js"],
+  "/contact-us": ["src/Pages/Contact.jsx", "src/Components/contact"],
+  "/privacy-policy": ["src/Components/common/PrivacyPolicy.jsx"],
+  "/terms-and-condition": ["src/Components/common/TermsAndConditions.jsx"],
+  landing: ["src/data/landingPages.data.js", "src/Pages/SeoServiceLanding.jsx"],
+};

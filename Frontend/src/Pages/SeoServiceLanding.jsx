@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { ChevronDown, Phone, MapPin, ArrowRight } from "lucide-react";
 import { SEOHead } from "../seo/SEOHead";
 import { LANDING_PAGES } from "../data/landingPages.data";
-import { BUSINESS, SITE_ORIGIN, GBP_ALIGNED_REVIEWS, telHref, addressLine } from "../seo/business.js";
+import { BUSINESS, SITE_ORIGIN, telHref, addressLine } from "../seo/business.js";
 import {
   organizationSchema,
   websiteSchema,
@@ -12,7 +12,6 @@ import {
   breadcrumbSchema,
   faqPageSchema,
   serviceSchemaForPage,
-  reviewItemListSchema,
 } from "../seo/schemaBuilders.js";
 
 /**
@@ -53,7 +52,6 @@ const SeoServiceLanding = () => {
           url: canonical,
         }),
         faqPageSchema(page.faqs),
-        reviewItemListSchema(GBP_ALIGNED_REVIEWS),
       ],
     };
   }, [page, canonical]);
@@ -66,7 +64,6 @@ const SeoServiceLanding = () => {
         title={page.metaTitle}
         description={page.metaDescription}
         canonicalPath={page.path}
-        keywords={page.keywords}
         ogType="website"
         jsonLd={graphLd ? [graphLd] : []}
       />

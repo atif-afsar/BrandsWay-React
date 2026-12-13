@@ -32,7 +32,6 @@ const OurWork = () => {
         title="Our Work & Case Studies | The BrandsWay Aligarh"
         description="Explore campaigns and creative work from The BrandsWay — digital marketing, PR, SEO, and social projects for brands in Aligarh and beyond."
         canonicalPath="/our-work"
-        keywords="BrandsWay portfolio, digital marketing case studies Aligarh, PR campaigns Aligarh"
         jsonLd={[graphLd]}
       />
       <WorkHero onLatestCaseStudiesClick={() => scrollToWorkSection(workSectionRef)} />

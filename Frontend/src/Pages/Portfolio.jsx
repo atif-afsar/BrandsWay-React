@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from "react";
 import { SEOHead } from "../seo/SEOHead";
-import { PORTFOLIO_SEO } from "../seo/staticRoutesMeta";
+import { PAGE_META } from "../seo/routesMeta.js";
 import {
   organizationSchema,
   websiteSchema,
@@ -34,10 +34,7 @@ export default function Portfolio() {
   return (
     <div className="bg-[#fdf8f8] min-h-screen font-['Geist',_sans-serif]">
       <SEOHead
-        title={PORTFOLIO_SEO.title}
-        description={PORTFOLIO_SEO.description}
-        canonicalPath="/portfolio"
-        keywords={PORTFOLIO_SEO.keywords}
+        {...PAGE_META.portfolio}
         jsonLd={[jsonLd]}
       />
 

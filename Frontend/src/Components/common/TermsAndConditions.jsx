@@ -1,5 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { SEOHead } from '../../seo/SEOHead';
+import { PAGE_META } from '../../seo/routesMeta.js';
 
 const TermsAndConditions = () => {
   const sections = [
@@ -27,6 +29,7 @@ const TermsAndConditions = () => {
 
   return (
     <div className="min-h-screen bg-[#080C12] text-[#EDE9E2] font-['Poppins',_sans-serif] selection:bg-[#C61407] selection:text-white">
+      <SEOHead {...PAGE_META.terms} />
       {/* Background Decorative Elements */}
       <div className="fixed inset-0 pointer-events-none opacity-20">
         <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-[#C61407] blur-[120px] rounded-full" />

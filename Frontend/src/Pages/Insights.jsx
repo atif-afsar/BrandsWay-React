@@ -1,15 +1,13 @@
-import React, { lazy, Suspense, useMemo } from "react";
+import React, { useMemo } from "react";
 import { Link } from "react-router-dom";
 import InsightsSection from "../Components/Insights/InsightsHero";
-const BlogPage = lazy(() => import("../Components/Insights/Blogs"));
-import useInView from "../hooks/useInView";
+import BlogPage from "../Components/Insights/Blogs";
 import { SEOHead } from "../seo/SEOHead";
+import { PAGE_META } from "../seo/routesMeta.js";
 import { LANDING_PAGE_ORDER, LANDING_PAGES } from "../data/landingPages.data";
 import { organizationSchema, websiteSchema, localBusinessSchema, breadcrumbSchema } from "../seo/schemaBuilders.js";
 
 const Insights = () => {
-  const [blogsTriggerRef, blogsInView] = useInView();
-
   const graphLd = useMemo(
     () => ({
       "@context": "https://schema.org",
@@ -19,7 +17,7 @@ const Insights = () => {
         localBusinessSchema(),
         breadcrumbSchema([
           { name: "Home", url: "/" },
-          { name: "Insights", url: "/insights" },
+          { name: "Blog", url: "/insights" },
         ]),
       ],
     }),
@@ -29,10 +27,7 @@ const Insights = () => {
   return (
     <div>
       <SEOHead
-        title="Marketing Insights & Journal | The BrandsWay Aligarh"
-        description="Read The BrandsWay journal — SEO, PR, paid media, branding, and growth strategy articles for businesses in Aligarh and India."
-        canonicalPath="/insights"
-        keywords="digital marketing blog Aligarh, PR insights, SEO tips, social media strategy"
+        {...PAGE_META.insights}
         jsonLd={[graphLd]}
       />
       <InsightsSection />
@@ -68,14 +63,7 @@ const Insights = () => {
           </nav>
         </div>
       </section>
-
-      <div ref={blogsTriggerRef}>
-        {blogsInView && (
-          <Suspense fallback={<div className="h-64 bg-gray-100 animate-pulse flex items-center justify-center">Loading...</div>}>
-            <BlogPage />
-          </Suspense>
-        )}
-      </div>
+      <BlogPage />
     </div>
   );
 };

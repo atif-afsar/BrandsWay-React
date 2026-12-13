@@ -1,5 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { SEOHead } from '../../seo/SEOHead';
+import { PAGE_META } from '../../seo/routesMeta.js';
 
 const PrivacyPolicy = () => {
   const policies = [
@@ -37,6 +39,7 @@ const PrivacyPolicy = () => {
 
   return (
     <div className="min-h-screen bg-[#080C12] text-[#EDE9E2] font-['Poppins',_sans-serif] selection:bg-[#C61407] selection:text-white">
+      <SEOHead {...PAGE_META.privacy} />
       {/* Background Grid & Glow */}
       <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
         <div className="absolute inset-0 opacity-[0.03]" 

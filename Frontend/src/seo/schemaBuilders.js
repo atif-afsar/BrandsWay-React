@@ -5,6 +5,8 @@ export function jsonLdStringify(graphs) {
   return JSON.stringify(graphs.length === 1 ? graphs[0] : { "@context": "https://schema.org", "@graph": graphs });
 }
 
+const sameAs = () => (BUSINESS.gbpUrl ? [...BUSINESS.sameAs, BUSINESS.gbpUrl] : BUSINESS.sameAs);
+
 export function organizationSchema() {
   return {
     "@type": "Organization",
@@ -23,7 +25,7 @@ export function organizationSchema() {
       postalCode: BUSINESS.address.postalCode,
       addressCountry: BUSINESS.address.addressCountry,
     },
-    sameAs: BUSINESS.sameAs,
+    sameAs: sameAs(),
   };
 }
 
@@ -47,7 +49,8 @@ export function localBusinessSchema() {
     url: BUSINESS.url,
     image: BUSINESS.image,
     telephone: BUSINESS.telephone,
-    priceRange: "$$",
+    priceRange: BUSINESS.priceRange,
+    description: BUSINESS.description,
     address: {
       "@type": "PostalAddress",
       streetAddress: BUSINESS.address.streetAddress,
@@ -68,8 +71,8 @@ export function localBusinessSchema() {
       opens: h.opens,
       closes: h.closes,
     })),
-    sameAs: BUSINESS.sameAs,
-    aggregateRating: BUSINESS.aggregateRating,
+    sameAs: sameAs(),
+    ...(BUSINESS.gbpUrl ? { hasMap: BUSINESS.gbpUrl } : {}),
     parentOrganization: { "@id": `${SITE_ORIGIN}/#organization` },
     hasOfferCatalog: {
       "@type": "OfferCatalog",
@@ -170,36 +173,21 @@ export function serviceSchemaForPage({ name, description, url }) {
   };
 }
 
-export function articleSchema({ headline, description, url, image, datePublished, dateModified }) {
+export function articleSchema({ headline, description, url, image, datePublished, dateModified, authorName }) {
   return {
-    "@type": "Article",
+    "@type": "BlogPosting",
     headline,
     description,
     image: image?.startsWith("http") ? image : `${SITE_ORIGIN}${image}`,
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
-    author: { "@type": "Organization", name: BUSINESS.name, url: SITE_ORIGIN },
+    author:
+      authorName && !/team/i.test(authorName)
+        ? { "@type": "Person", name: authorName, worksFor: { "@id": `${SITE_ORIGIN}/#organization` } }
+        : { "@type": "Organization", name: BUSINESS.name, url: SITE_ORIGIN },
     publisher: { "@id": `${SITE_ORIGIN}/#organization` },
     datePublished: datePublished || "2026-01-01",
     dateModified: dateModified || datePublished || "2026-01-01",
     inLanguage: "en-IN",
-  };
-}
-
-/** ItemList of Review entities — pairs with AggregateRating on LocalBusiness for rich results eligibility. */
-export function reviewItemListSchema(reviews) {
-  return {
-    "@type": "ItemList",
-    itemListElement: reviews.map((r, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      item: {
-        "@type": "Review",
-        author: { "@type": "Person", name: r.author },
-        reviewRating: { "@type": "Rating", ratingValue: String(r.rating), bestRating: "5", worstRating: "1" },
-        reviewBody: r.text,
-        itemReviewed: { "@id": `${SITE_ORIGIN}/#localbusiness` },
-      },
-    })),
   };
 }
 

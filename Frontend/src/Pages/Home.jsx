@@ -1,13 +1,12 @@
-import React, { useRef, lazy, Suspense, useMemo } from "react";
+import React, { useRef, useMemo } from "react";
 import { SEOHead } from "../seo/SEOHead";
-import { HOME_META } from "../seo/homeMeta";
-import { SITE_ORIGIN, GBP_ALIGNED_REVIEWS } from "../seo/business.js";
+import { PAGE_META } from "../seo/routesMeta.js";
+import { SITE_ORIGIN } from "../seo/business.js";
 import {
   organizationSchema,
   websiteSchema,
   localBusinessSchema,
   faqPageSchema,
-  reviewItemListSchema,
   homeWebPageSchema,
   breadcrumbSchema,
 } from "../seo/schemaBuilders.js";
@@ -22,16 +21,13 @@ import FAQSection from "../Components/Home/FAQs";
 import CTASection from "../Components/Home/CTA";
 import ProcessSection from "../Components/Home/Process";
 import ScrollFillSection from "./ScrollFillSection";
-const HomeLocalGrowth = lazy(() => import("../Components/Home/HomeLocalGrowth").then((m) => ({ default: m.HomeLocalGrowth })));
-const HomeLocalTrustGBP = lazy(() => import("../Components/Home/HomeLocalTrustGBP").then((m) => ({ default: m.HomeLocalTrustGBP })));
-import useInView from "../hooks/useInView";
+import { HomeLocalGrowth } from "../Components/Home/HomeLocalGrowth";
+import { HomeLocalTrustGBP } from "../Components/Home/HomeLocalTrustGBP";
 import useSmoothScrollTo from "../hooks/useSmoothScrollTo";
 
 const Home = () => {
   const selectedWorkRef = useRef(null);
   const scrollToSelectedWork = useSmoothScrollTo();
-  const [localSeoRef, localSeoInView] = useInView();
-  const [localTrustRef, localTrustInView] = useInView();
 
   const homeUrl = SITE_ORIGIN + "/";
 
@@ -44,15 +40,14 @@ const Home = () => {
         websiteSchema(),
         localBusinessSchema(),
         homeWebPageSchema({
-          name: HOME_META.title,
-          description: HOME_META.description,
+          name: PAGE_META.home.title,
+          description: PAGE_META.home.description,
           url: homeUrl,
         }),
         breadcrumbSchema([
           { name: "Home", url: "/" },
         ]),
         faqPageSchema(homePageFaqData),
-        reviewItemListSchema(GBP_ALIGNED_REVIEWS),
       ],
     }),
     [homeUrl]
@@ -61,10 +56,9 @@ const Home = () => {
   return (
     <div>
       <SEOHead
-        title={HOME_META.title}
-        description={HOME_META.description}
+        title={PAGE_META.home.title}
+        description={PAGE_META.home.description}
         canonicalPath="/"
-        keywords={HOME_META.keywords}
         jsonLd={[homeJsonLd]}
       />
       <Hero onSeeImpactClick={() => scrollToSelectedWork(selectedWorkRef)} />
@@ -73,26 +67,14 @@ const Home = () => {
       <ReelMarqueeSection />
 
       <ProcessSection />
-      <div ref={localSeoRef}>
-        {localSeoInView && (
-          <Suspense fallback={<div className="h-32 bg-[#fafafa]" aria-hidden />}>
-            <HomeLocalGrowth />
-          </Suspense>
-        )}
-      </div>
+      <HomeLocalGrowth />
       <div id="selected-work" ref={selectedWorkRef}>
         <SelectedWorkSection id="selected-work-section" />
       </div>
       {/* Infinite Reel Marquee Showcase */}
       <ResultsSection />
       <WhyChooseUs />
-      <div ref={localTrustRef}>
-        {localTrustInView && (
-          <Suspense fallback={<div className="h-32 bg-white" aria-hidden />}>
-            <HomeLocalTrustGBP />
-          </Suspense>
-        )}
-      </div>
+      <HomeLocalTrustGBP />
       <FAQSection />
       <CTASection />
     </div>

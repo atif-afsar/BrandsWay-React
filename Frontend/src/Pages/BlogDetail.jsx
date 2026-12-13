@@ -14,6 +14,14 @@ import {
   articleSchema,
 } from "../seo/schemaBuilders.js";
 
+/** "Feb 15, 2026" → "2026-02-15" (local date, no timezone shift). */
+const isoDate = (value) => {
+  const t = Date.parse(value || "");
+  if (Number.isNaN(t)) return null;
+  const d = new Date(t);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+};
+
 const BlogDetail = () => {
   const { slug } = useParams();
   const navigate = useNavigate();
@@ -43,12 +51,13 @@ const BlogDetail = () => {
         description: blog.metaDescription || blog.excerpt,
         url: canonicalUrl,
         image: absImage,
-        datePublished: blog.datePublished || "2026-01-15",
-        dateModified: blog.dateModified || blog.datePublished || "2026-01-15",
+        datePublished: blog.datePublished || isoDate(blog.date),
+        dateModified: blog.dateModified || blog.datePublished || isoDate(blog.date),
+        authorName: blog.author,
       }),
       breadcrumbSchema([
         { name: "Home", url: "/" },
-        { name: "Insights", url: "/insights" },
+        { name: "Blog", url: "/insights" },
         { name: blog.title, url: canonicalPath },
       ]),
     ];
@@ -90,7 +99,6 @@ const BlogDetail = () => {
         canonicalPath={canonicalPath}
         ogType="article"
         ogImage={blog.image?.startsWith("http") ? blog.image : blog.image}
-        keywords={`${blog.category}, digital marketing Aligarh, PR agency Aligarh, The BrandsWay`}
         jsonLd={graphLd ? [graphLd] : []}
       />
 

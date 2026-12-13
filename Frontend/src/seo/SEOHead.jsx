@@ -12,7 +12,6 @@ function SEOHeadComponent({
   canonicalPath,
   ogType = "website",
   ogImage = DEFAULT_OG_IMAGE,
-  keywords,
   noindex = false,
   jsonLd = [],
   /** Optional override for ICBM (defaults to Aligarh office coordinates). */
@@ -26,11 +25,12 @@ function SEOHeadComponent({
     <Helmet prioritizeSeoTags htmlAttributes={{ lang: "en-IN" }}>
       <title>{title}</title>
       <meta name="description" content={description} />
-      {keywords ? <meta name="keywords" content={keywords} /> : null}
       <meta name="geo.region" content="IN-UP" />
       <meta name="geo.placename" content="Aligarh" />
-      <meta name="ICBM" content={icbm} />      <link rel="canonical" href={canonical} />
-      {noindex ? <meta name="robots" content="noindex, nofollow" /> : <meta name="robots" content="index, follow" />}
+      <meta name="ICBM" content={icbm} />
+      {/* No canonical on noindex pages (404, missing posts): pointing them at another URL sends a mixed signal. */}
+      {noindex ? null : <link rel="canonical" href={canonical} />}
+      {noindex ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="index, follow" />}
 
       <meta property="og:type" content={ogType} />
       <meta property="og:url" content={canonical} />

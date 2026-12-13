@@ -9,14 +9,9 @@ const InsightsSection = () => {
         
         {/* 1. Section Header */}
         <div className="mb-12">
-          <motion.h2 
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="text-5xl md:text-6xl font-medium  mt-8 text-[#1a1c2e] tracking-tighter"
-          >
-            Insights<span className="text-[#C61407]">.</span>
-          </motion.h2>
+          <h1 className="text-4xl md:text-6xl font-medium mt-8 text-[#1a1c2e] tracking-tighter max-w-4xl">
+            Marketing tips for Aligarh businesses<span className="text-[#C61407]">.</span>
+          </h1>
           <motion.p 
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -24,8 +19,7 @@ const InsightsSection = () => {
             viewport={{ once: true }}
             className="mt-4 text-gray-600 font-normal text-base md:text-lg max-w-2xl leading-relaxed"
           >
-            Thought leadership and deep dives into the intersection of strategic branding, 
-            digital-first marketing, and future-ready design.
+            Practical guides on social media, SEO, Google ads and growing a local business in Aligarh.
           </motion.p>
         </div>
 

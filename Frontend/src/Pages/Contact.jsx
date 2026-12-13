@@ -2,6 +2,7 @@ import React, { useMemo } from "react";
 import ContactForm from "../Components/contact/ContactForm";
 import ContactSidebar from "../Components/contact/ContactSidebar";
 import { SEOHead } from "../seo/SEOHead";
+import { PAGE_META } from "../seo/routesMeta.js";
 import { organizationSchema, websiteSchema, localBusinessSchema, breadcrumbSchema } from "../seo/schemaBuilders.js";
 
 const Contact = () => {
@@ -24,10 +25,7 @@ const Contact = () => {
   return (
     <>
       <SEOHead
-        title="Contact The BrandsWay | Digital Marketing & PR Agency in Aligarh"
-        description="Talk to The BrandsWay — digital marketing, SEO, Google Ads, websites, and PR in Aligarh. Book a discovery call or message us with your goals."
-        canonicalPath="/contact-us"
-        keywords="contact digital marketing agency Aligarh, PR agency Aligarh contact, SEO company Aligarh"
+        {...PAGE_META.contact}
         jsonLd={[graphLd]}
       />
       <section className="max-w-7xl mx-auto px-6 py-24">

@@ -58,7 +58,7 @@ const Hero = ({ onSeeImpactClick }) => {
     <section className="relative min-h-screen w-full flex flex-col font-['Poppins',_sans-serif] overflow-hidden">
       {/* Primary H1 for SEO — visible headlines below are H2 for accessible hierarchy (single H1 rule). */}
       <h1 className="sr-only">
-        The BrandsWay — digital marketing, PR, SEO, website development, Google Ads, and social media marketing agency in Aligarh, Uttar Pradesh
+        Aligarh's growth marketing agency for schools, coaching institutes &amp; local brands
       </h1>
 
       {/* ── Background layers ── */}

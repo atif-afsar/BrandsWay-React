@@ -42,7 +42,7 @@ const BlogPage = () => {
                 Insight & Strategy
               </span>
             </motion.div>
-            <motion.h1 
+            <motion.h2 
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
@@ -50,7 +50,7 @@ const BlogPage = () => {
             >
               The <br className="hidden md:block" /> 
               Journal<span className="text-[#C61407]">.</span>
-            </motion.h1>
+            </motion.h2>
           </div>
 
           {/* Filter Bar - Responsive Scrollable on Mobile */}

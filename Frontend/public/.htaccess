@@ -1,14 +1,43 @@
+# The BrandsWay: Apache config for GoDaddy hosting.
+# Each page is prerendered to its own HTML file at build time (scripts/prerender.mjs):
+#   /about-us -> about-us.html    /blog/<slug> -> blog/<slug>.html
+# Unknown URLs get 404.html with a real 404 status (audit SEO-04).
+
+ErrorDocument 404 /404.html
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
-  RewriteRule ^index\.html$ - [L]
-  RewriteCond %{REQUEST_FILENAME} !-f
+
+  # ── 301 redirects for old URLs ──
+  RewriteRule ^home/?$ / [R=301,L]
+  RewriteRule ^our-work/?$ /portfolio [R=301,L]
+  RewriteRule ^blog/?$ /insights [R=301,L]
+
+  # Trailing slash -> no slash, so each page has exactly one URL (matches the canonicals)
   RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteCond %{REQUEST_FILENAME} !-l
-  RewriteRule . /index.html [L]
+  RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+  # Direct requests for the .html files redirect to the clean URL, so /about-us.html doesn't duplicate /about-us.
+  # THE_REQUEST is the browser's original request line, so internal rewrites never loop here.
+  RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+  RewriteRule ^ / [R=301,L]
+  RewriteCond %{THE_REQUEST} \s/+([^?\s]+)\.html[\s?] [NC]
+  RewriteCond %1 !^404$
+  RewriteRule ^ /%1 [R=301,L]
+
+  # Real files (assets, images, sitemap) are served as-is
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^ - [L]
+
+  # Clean URL -> prerendered page
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+)$ $1.html [L]
+
+  # Anything else falls through to ErrorDocument 404
 </IfModule>
 
-# Enable Browser Caching for static assets on GoDaddy Apache Server
+# Browser caching for static assets
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresByType image/jpg "access plus 1 year"

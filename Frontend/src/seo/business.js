@@ -9,7 +9,7 @@ export const BUSINESS = {
   alternateName: "BrandsWay",
   legalName: "The BrandsWay",
   description:
-    "The BrandsWay is a digital marketing and PR agency in Aligarh, Uttar Pradesh, helping brands grow with SEO, paid media, social media, websites, and branding.",
+    "The BrandsWay is a growth marketing agency in Aligarh, Uttar Pradesh: social media marketing, SEO & local SEO, Meta and Google ads, branding & design, and AI automation.",
   url: SITE_ORIGIN,
   logo: `${SITE_ORIGIN}/logo/brandsway.png`,
   image: `${SITE_ORIGIN}/hero/bg2.jpg`,
@@ -42,15 +42,12 @@ export const BUSINESS = {
     "https://www.linkedin.com/company/the-brandsway/",
     "https://x.com/BrandsWay00/",
   ],
-  /** Public Google rating snapshot — keep aligned with your live GBP. */
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: "5",
-    bestRating: "5",
-    worstRating: "1",
-    ratingCount: "11",
-    reviewCount: "11",
-  },
+  priceRange: "₹₹",
+  /**
+   * Google Business Profile URL. Add it when available; it is then included in sameAs.
+   * Don't add aggregateRating to schema unless it mirrors the live GBP numbers.
+   */
+  gbpUrl: "",
 };
 
 /**
