@@ -5,17 +5,18 @@ import { SITE_ORIGIN } from "../seo/business.js";
 import { organizationSchema, websiteSchema, localBusinessSchema, faqPageSchema, homeWebPageSchema } from "../seo/schemaBuilders.js";
 import { homePageFaqData } from "../data/homeFaq";
 import Hero from "../Components/Home/Hero";
-import ClientStrip from "../Components/clients/ClientStrip";
+import HomeIntro from "../Components/Home/HomeIntro";
+import LogoWall from "../ui/LogoWall";
 import HomeServices from "../Components/Home/HomeServices";
+import HomeApproach from "../Components/Home/HomeApproach";
 import HomeWork from "../Components/Home/HomeWork";
-import HomeReels from "../Components/Home/HomeReels";
-import HomeJourney from "../Components/Home/HomeJourney";
 import HomeTestimonials from "../Components/Home/HomeTestimonials";
 import HomePricing from "../Components/Home/HomePricing";
 import HomeCta from "../Components/Home/HomeCta";
 import FaqList from "../Components/common/FaqList";
+import { Eyebrow, Heading, Container } from "../ui/kit";
 
-/** Homepage, in the order from audit B5. Sections with no approved data hide themselves. */
+/** Homepage in the reference order (REDESIGN_PLAN §3). Sections with no approved data hide themselves. */
 const Home = () => {
   const homeUrl = SITE_ORIGIN + "/";
   const homeJsonLd = useMemo(
@@ -33,26 +34,27 @@ const Home = () => {
   );
 
   return (
-    <main>
+    <main className="bg-paper">
       <SEOHead {...PAGE_META.home} jsonLd={[homeJsonLd]} />
       <Hero />
-      <div className="border-y border-[#E9E0E0] bg-white">
-        <ClientStrip title="Aligarh brands we work with" />
-      </div>
+      <HomeIntro />
+      <LogoWall className="bg-paper" />
+      <div className="h-6 bg-paper" aria-hidden />
       <HomeServices />
+      <HomeApproach />
       <HomeWork />
-      <HomeReels />
-      <HomeJourney />
       <HomeTestimonials />
       <HomePricing />
-      <section className="bg-white pt-20 lg:pt-28" aria-labelledby="home-faq-heading">
-        <div className="mx-auto max-w-4xl px-5 sm:px-8">
-          <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.25em] text-[#C61407]">FAQ</p>
-          <h2 id="home-faq-heading" className="mb-10 font-['Syne',_sans-serif] text-4xl font-bold tracking-tight text-[#0F1115] md:text-5xl">
-            Questions we hear a lot
-          </h2>
+      <section className="bg-white py-24 lg:py-36" aria-labelledby="home-faq-heading">
+        <Container className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
+          <div>
+            <Eyebrow>FAQ</Eyebrow>
+            <Heading id="home-faq-heading" className="mt-5 text-ink">
+              Good <span className="text-ink/35">questions.</span>
+            </Heading>
+          </div>
           <FaqList faqs={homePageFaqData} />
-        </div>
+        </Container>
       </section>
       <HomeCta />
     </main>

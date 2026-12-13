@@ -1,80 +1,49 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Share2, Search, Target, Palette, Bot, ArrowRight, Code } from "lucide-react";
-import { CORE_SERVICES, EXTRA_SERVICES } from "../../data/services";
-import { LANDING_PAGES } from "../../data/landingPages.data";
+import { ArrowUpRight } from "lucide-react";
+import { Eyebrow, Heading, PillButton, Container } from "../../ui/kit";
+import { CORE_SERVICES } from "../../data/services";
 
-const ICONS = { social: Share2, seo: Search, performance: Target, branding: Palette, automation: Bot };
-
-const LINES = {
-  social: "Reels, posts, shoots and page management that turn followers into enquiries.",
-  seo: "Google Business Profile, reviews and website SEO so people nearby find you first.",
-  performance: "Meta and Google ads for leads, with a clear cost per lead every month.",
-  branding: "Logo, identity, print and social templates that make you look premium.",
-  automation: "Instant WhatsApp and Instagram replies, lead capture and follow-ups, 24/7.",
-};
-
-/** Homepage "5 services" (audit B5 #3): icon, one line, plans from ₹… */
-export default function HomeServices() {
-  const website = EXTRA_SERVICES.find((s) => s.key === "website");
+/** Dark numbered services list (REDESIGN_PLAN §3 #4). Each row links to the global service page. */
+export default function HomeServices({ headingId = "home-services-heading" }) {
   return (
-    <section className="bg-white py-20 lg:py-28" aria-labelledby="home-services-heading">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-        <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.25em] text-[#C61407]">What we do</p>
-            <h2 id="home-services-heading" className="font-['Syne',_sans-serif] text-4xl font-bold tracking-tight text-[#0F1115] md:text-5xl">
-              Five services. One local team.
-            </h2>
+    <section className="relative isolate overflow-hidden bg-ink py-24 text-white lg:py-36" aria-labelledby={headingId}>
+      <img src="/design/services-glow.webp" alt="" aria-hidden loading="lazy" decoding="async" className="absolute inset-x-0 top-0 -z-10 h-[70%] w-full object-cover object-top" />
+      <Container className="relative">
+        <div className="grid gap-12 lg:grid-cols-[1fr_1.35fr] lg:gap-20">
+          <div className="lg:sticky lg:top-32 lg:self-start">
+            <Eyebrow dark>Services</Eyebrow>
+            <Heading id={headingId} className="mt-5">
+              What can we do for <span className="text-fade">your business?</span>
+            </Heading>
+            <p className="mt-8 max-w-sm text-white/55">Pick one, or let us run them together.</p>
+            <div className="mt-8">
+              <PillButton to="/services" variant="light">
+                Explore our services
+              </PillButton>
+            </div>
           </div>
-          <p className="max-w-md text-[#5B6270]">Pick one, or let us run them together. Every plan comes with a clear monthly report.</p>
-        </div>
-
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {CORE_SERVICES.map((svc) => {
-            const Icon = ICONS[svc.key];
-            const from = LANDING_PAGES[svc.path]?.pricing?.from;
-            return (
-              <li key={svc.key}>
+          <ol className="border-t border-white/10">
+            {CORE_SERVICES.map((s, i) => (
+              <li key={s.key} className="border-b border-white/10">
                 <Link
-                  to={svc.path}
-                  className="group flex h-full flex-col rounded-3xl border border-[#E9E0E0] bg-[#FDF8F8] p-7 transition-colors hover:border-[#C61407] hover:bg-white"
+                  to={s.globalPath}
+                  className="group flex items-center gap-5 rounded-2xl px-2 py-7 transition-colors hover:bg-white/[0.04] sm:gap-8 sm:px-5 sm:py-9"
                 >
-                  <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#C61407]/10 text-[#C61407]">
-                    <Icon className="h-6 w-6" aria-hidden />
+                  <span className="w-10 text-sm text-white/40 transition-colors group-hover:text-brand-on-dark">({String(i + 1).padStart(2, "0")})</span>
+                  <span className="flex-1">
+                    <span className="block text-[24px] font-light tracking-[-0.02em] sm:text-[34px]">{s.name}</span>
+                    <span className="mt-1 block text-sm text-white/45">{s.short}</span>
                   </span>
-                  <h3 className="text-xl font-bold text-[#0F1115]">{svc.name}</h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-[#5B6270]">{LINES[svc.key]}</p>
-                  <p className="mt-6 flex items-center justify-between text-sm">
-                    <span className="font-semibold text-[#0F1115]">{from ? `Plans from ${from}/mo` : "Quoted per project"}</span>
-                    <ArrowRight className="h-5 w-5 text-[#C61407] transition-transform group-hover:translate-x-1" aria-hidden />
-                  </p>
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/15 transition-all group-hover:rotate-45 group-hover:border-brand group-hover:bg-brand">
+                    <ArrowUpRight className="h-4 w-4" aria-hidden />
+                  </span>
                 </Link>
               </li>
-            );
-          })}
-          {website && (
-            <li>
-              <Link
-                to={website.path}
-                className="group flex h-full flex-col justify-between rounded-3xl bg-[#0F1115] p-7 text-white transition-colors hover:bg-black"
-              >
-                <div>
-                  <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10">
-                    <Code className="h-6 w-6" aria-hidden />
-                  </span>
-                  <h3 className="text-xl font-bold">Need a website too?</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-gray-400">Fast, mobile-friendly websites, built as a one-time project.</p>
-                </div>
-                <p className="mt-6 flex items-center justify-between text-sm font-semibold">
-                  Website development
-                  <ArrowRight className="h-5 w-5 text-[#C61407] transition-transform group-hover:translate-x-1" aria-hidden />
-                </p>
-              </Link>
-            </li>
-          )}
-        </ul>
-      </div>
+            ))}
+          </ol>
+        </div>
+      </Container>
     </section>
   );
 }

@@ -14,7 +14,7 @@ const ContactSidebar = () => {
         <div className="space-y-3">
           <div className="flex items-center gap-2 text-[#C61407]">
             <MapPin size={18} />
-            <h2 className="font-bold text-sm">Office</h2>
+            <h2 className="font-medium text-sm">Studio (India)</h2>
           </div>
           <p className="text-sm text-gray-500 leading-relaxed">
             {addressLines().map((line) => (
@@ -51,7 +51,7 @@ const ContactSidebar = () => {
           allowFullScreen="" 
           loading="lazy" 
           referrerPolicy="no-referrer-when-downgrade"
-          title="Map: The BrandsWay office, Grand Bazaar, Lal Diggi Road, Aligarh"
+          title="Map: The BrandsWay studio"
         />
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
           <div className="w-8 h-8 bg-[#C61407] rounded-full flex items-center justify-center text-white shadow-xl animate-bounce">
@@ -61,17 +61,17 @@ const ContactSidebar = () => {
       </div>
 
       {/* Live Call CTA */}
-      <div className="bg-[#C61407] p-8 rounded-3xl text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl shadow-red-500/20">
+      <div className="bg-ink p-8 rounded-[24px] text-white flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="text-center md:text-left">
           <h2 className="text-lg font-bold mb-1">Prefer to talk?</h2>
-          <p className="text-white text-xs">Message us on WhatsApp and pick a time that suits you for a short call.</p>
+          <p className="text-white/70 text-xs">Message us on WhatsApp and pick a time that suits you for a short call.</p>
         </div>
         <motion.a 
           href={waHref("Hi BrandsWay, I'd like to schedule a short call about my business.")}
           target="_blank"
           rel="noopener noreferrer"
           whileHover={{ y: -2 }}
-          className="inline-flex items-center gap-2 bg-white text-[#C61407] px-6 py-3 rounded-xl font-bold text-xs whitespace-nowrap"
+          className="inline-flex items-center gap-2 bg-white text-ink px-6 py-3 rounded-full font-medium text-xs whitespace-nowrap"
         >
           <FaWhatsapp size={16} aria-hidden /> Schedule a call
         </motion.a>

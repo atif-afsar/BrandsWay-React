@@ -1,68 +1,82 @@
-import React from "react";
-import { Link } from "react-router-dom";
-import { ArrowRight, Instagram, Globe } from "lucide-react";
-import { APPROVED_CLIENTS, clientResults } from "../../data/clientsData";
+import React, { useState } from "react";
+import { Play } from "lucide-react";
+import { Eyebrow, Heading, PillButton, Container } from "../../ui/kit";
+import { APPROVED_CLIENTS } from "../../data/clientsData";
 
 /**
- * Audit B5 #4. Clients with approved results show as case studies (with numbers); until any
- * results are filled in clients.json, the featured clients show as "recent work" with no numbers.
+ * Selected work collage (REDESIGN_PLAN §3 #6). Real reels, websites and creatives.
+ * No client names on screen (owner decision): each tile shows only the type and industry.
  */
-export default function HomeWork() {
-  const withResults = APPROVED_CLIENTS.filter((c) => clientResults(c).length > 0);
-  const caseStudies = withResults.length > 0;
-  const list = (caseStudies ? withResults : APPROVED_CLIENTS.filter((c) => c.featured)).slice(0, 3);
-  if (!list.length) return null;
+const SECTOR = { Education: "Education", Food: "Food & hospitality", Fashion: "Fashion & retail", Healthcare: "Healthcare" };
+const sector = (c) => SECTOR[c.filter] || c.industry;
 
+const reels = APPROVED_CLIENTS.flatMap((c) => c.reels.map((r) => ({ kind: "Reel", src: r.poster, video: r.video, sector: sector(c) })));
+const sites = APPROVED_CLIENTS.filter((c) => c.websiteImage).map((c) => ({ kind: "Website", src: c.websiteImage, sector: sector(c) }));
+const creatives = APPROVED_CLIENTS.flatMap((c) => c.gallery.slice(0, 1).map((g) => ({ kind: "Creative", src: g, sector: sector(c) })));
+
+// Bento: tall reel · site · creative · tall reel, then site · creative under the middle two.
+const TILES = [reels[0], sites[0], creatives[0], reels[2] || reels[1], sites[1], creatives[1]].filter(Boolean);
+const SPAN = ["row-span-2", "", "", "row-span-2", "", ""];
+
+function Tile({ t, span }) {
+  const [playing, setPlaying] = useState(false);
+  const label = `${t.kind} · ${t.sector}`;
   return (
-    <section className="bg-[#FDF8F8] py-20 lg:py-28" aria-labelledby="home-work-heading">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-        <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.25em] text-[#C61407]">{caseStudies ? "Case studies" : "Recent work"}</p>
-            <h2 id="home-work-heading" className="font-['Syne',_sans-serif] text-4xl font-bold tracking-tight text-[#0F1115] md:text-5xl">
-              Work for Aligarh brands
-            </h2>
-          </div>
-          <Link to="/portfolio" className="inline-flex items-center gap-2 font-semibold text-[#C61407] hover:underline">
-            See all our work <ArrowRight className="h-4 w-4" aria-hidden />
-          </Link>
-        </div>
+    <figure className={`group relative overflow-hidden rounded-[22px] bg-ink-2 ${span}`}>
+      {playing ? (
+        <video src={t.video} poster={t.src} controls autoPlay playsInline preload="none" className="h-full w-full object-cover" />
+      ) : (
+        <img
+          src={t.src}
+          alt={`${t.kind} we made for a ${t.sector.toLowerCase()} brand`}
+          loading="lazy"
+          decoding="async"
+          className={`h-full w-full transition-transform duration-700 group-hover:scale-[1.04] ${t.kind === "Website" ? "object-cover object-top" : "object-cover"}`}
+        />
+      )}
+      {t.video && !playing && (
+        <button
+          type="button"
+          onClick={() => setPlaying(true)}
+          className="absolute inset-0 flex items-center justify-center"
+          aria-label={`Play ${label}`}
+        >
+          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white/90 text-brand backdrop-blur transition-transform group-hover:scale-110">
+            <Play className="ml-1 h-6 w-6 fill-current" aria-hidden />
+          </span>
+        </button>
+      )}
+      {!playing && (
+        <figcaption className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-black/55 px-3 py-1.5 text-[11px] font-medium text-white backdrop-blur">
+          {label}
+        </figcaption>
+      )}
+    </figure>
+  );
+}
 
-        <ul className="grid gap-6 md:grid-cols-3">
-          {list.map((c) => {
-            const image = c.gallery[0] || c.reels[0]?.poster || c.websiteImage;
-            const results = clientResults(c).slice(0, 3);
-            const href = c.instagram || c.website;
-            return (
-              <li key={c.slug} className="flex flex-col overflow-hidden rounded-3xl border border-[#E9E0E0] bg-white">
-                {image && <img src={image} alt={`Work for ${c.name}`} loading="lazy" decoding="async" className="aspect-[4/5] w-full object-cover" />}
-                <div className="flex flex-1 flex-col p-6">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#5B6270]">{c.industry}</p>
-                  <h3 className="mt-1 text-xl font-bold text-[#0F1115]">{c.name}</h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-[#5B6270]">{c.summary}</p>
-                  {results.length > 0 && (
-                    <dl className="mt-4 grid grid-cols-3 gap-2 border-t border-[#E9E0E0] pt-4">
-                      {results.map((r) => (
-                        <div key={r.label}>
-                          <dd className="text-lg font-bold text-[#C61407]">{r.value}</dd>
-                          <dt className="text-[11px] leading-tight text-[#5B6270]">{r.label}</dt>
-                        </div>
-                      ))}
-                    </dl>
-                  )}
-                  <p className="mt-4 text-xs text-[#5B6270]">{c.services.join(" · ")}</p>
-                  {href && (
-                    <a href={href} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-[#0F1115] hover:text-[#C61407]">
-                      {c.instagram ? <Instagram className="h-4 w-4" aria-hidden /> : <Globe className="h-4 w-4" aria-hidden />}
-                      {c.instagram ? "See their Instagram" : "Visit their website"}
-                    </a>
-                  )}
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
+export default function HomeWork() {
+  if (TILES.length < 3) return null;
+  return (
+    <section className="bg-white py-24 lg:py-36" aria-labelledby="home-work-heading">
+      <Container>
+        <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-2xl">
+            <Eyebrow>Selected work</Eyebrow>
+            <Heading id="home-work-heading" className="mt-5 text-ink">
+              See how we bring <span className="text-ink/35">ideas to life.</span>
+            </Heading>
+          </div>
+          <PillButton to="/portfolio" variant="dark">
+            View all work
+          </PillButton>
+        </div>
+        <div className="mt-14 grid grid-flow-dense auto-rows-[220px] grid-cols-2 gap-3 sm:auto-rows-[260px] lg:grid-cols-4 lg:gap-4">
+          {TILES.map((t, i) => (
+            <Tile key={t.src + i} t={t} span={SPAN[i]} />
+          ))}
+        </div>
+      </Container>
     </section>
   );
 }

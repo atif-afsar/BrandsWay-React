@@ -1,6 +1,6 @@
 import React, { useMemo } from "react";
 import { Link, Navigate, useLocation } from "react-router-dom";
-import { ArrowRight, Check, MessageCircle, Phone, MapPin, Globe } from "lucide-react";
+import { ArrowRight, Check, Phone, MapPin, Globe } from "lucide-react";
 import { SEOHead } from "../seo/SEOHead";
 import { LANDING_PAGES } from "../data/landingPages.data";
 import { getClient } from "../data/clientsData";
@@ -15,13 +15,14 @@ import {
 } from "../seo/schemaBuilders.js";
 import FaqList from "../Components/common/FaqList";
 import ClientWork from "../Components/clients/ClientWork";
+import { PageHero, PillButton, Glow } from "../ui/kit";
 
 const RELATED_LABELS = { "/pricing": "Plans & pricing", "/contact-us": "Contact us" };
 const relatedLabel = (p) => RELATED_LABELS[p] || LANDING_PAGES[p]?.serviceName || p;
 
 const Section = ({ id, title, children, className = "" }) => (
-  <section className={`max-w-5xl mx-auto px-6 mb-16 ${className}`} aria-labelledby={id}>
-    <h2 id={id} className="text-2xl sm:text-3xl font-bold text-[#080C12] mb-6">
+  <section className={`max-w-5xl mx-auto px-6 mb-20 ${className}`} aria-labelledby={id}>
+    <h2 id={id} className="mb-8 text-[30px] font-light leading-tight tracking-[-0.03em] text-ink sm:text-[40px]">
       {title}
     </h2>
     {children}
@@ -78,52 +79,37 @@ const SeoServiceLanding = () => {
   const showcase = (page.showcaseClients || []).map(getClient).filter((c) => c?.website);
 
   return (
-    <div className="bg-[#FAF9F6] min-h-screen">
+    <div className="bg-paper min-h-screen">
       <SEOHead title={page.metaTitle} description={page.metaDescription} canonicalPath={page.path} ogType="website" ogImage={`/og${page.path}.jpg`} jsonLd={graphLd ? [graphLd] : []} />
 
-      <main className="pt-28 pb-20">
-        <nav className="max-w-5xl mx-auto px-6 mb-10" aria-label="Breadcrumb">
-          <ol className="flex flex-wrap items-center gap-2 text-xs text-gray-500">
-            <li>
-              <Link to="/" className="hover:text-[#C61407] transition-colors">
-                Home
-              </Link>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li className="text-gray-800 font-medium">{page.serviceName}</li>
-          </ol>
-        </nav>
-
-        {/* Hero */}
-        <header className="max-w-5xl mx-auto px-6 mb-16">
-          <p className="text-[10px] font-black uppercase tracking-[0.35em] text-[#C61407] mb-4">{page.eyebrow}</p>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-[#080C12] tracking-tight leading-[1.08] mb-6">{page.h1}</h1>
-          <p className="text-lg sm:text-xl text-gray-600 max-w-3xl leading-relaxed">{page.subheading}</p>
-          <div className="flex flex-wrap gap-3 mt-8">
-            <a
-              href={waHref(waText)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-[#C61407] text-white px-6 py-3 rounded-full font-semibold text-sm hover:bg-red-800 transition-colors shadow-lg shadow-red-200/50"
-            >
-              <MessageCircle className="w-4 h-4" aria-hidden />
-              Get free audit on WhatsApp
-            </a>
-            <Link
-              to="/pricing"
-              className="inline-flex items-center gap-2 border-2 border-[#080C12] text-[#080C12] px-6 py-3 rounded-full font-semibold text-sm hover:bg-[#080C12] hover:text-white transition-colors"
-            >
-              See plans & pricing
-              <ArrowRight className="w-4 h-4" aria-hidden />
-            </Link>
+      <main className="pb-24">
+        <PageHero
+          breadcrumb={
+            <nav aria-label="Breadcrumb">
+              <ol className="flex flex-wrap items-center gap-2 text-xs text-white/50">
+                <li><Link to="/" className="inline-block py-2 hover:text-white">Home</Link></li>
+                <li aria-hidden="true">/</li>
+                <li className="text-white/80">{page.serviceName}</li>
+              </ol>
+            </nav>
+          }
+          tag={page.eyebrow}
+          title={page.h1}
+          intro={page.subheading}
+          compact
+        >
+          <div className="mt-10 flex flex-wrap gap-3">
+            <PillButton href={waHref(waText)} variant="red">Get a free audit</PillButton>
+            <PillButton to="/pricing" variant="ghost">See plans &amp; pricing</PillButton>
           </div>
-        </header>
+        </PageHero>
+        <div className="h-16 lg:h-24" aria-hidden />
 
         {/* Problem */}
         <Section id="problem-heading" title={page.problem.title}>
           <div className="max-w-3xl space-y-4">
             {page.problem.paragraphs.map((p) => (
-              <p key={p.slice(0, 40)} className="text-gray-600 leading-relaxed">
+              <p key={p.slice(0, 40)} className="text-muted leading-relaxed">
                 {p}
               </p>
             ))}
@@ -132,14 +118,14 @@ const SeoServiceLanding = () => {
 
         {/* What we do */}
         <Section id="what-heading" title={page.whatWeDo.title}>
-          {page.whatWeDo.intro && <p className="text-gray-600 max-w-3xl mb-8 -mt-2">{page.whatWeDo.intro}</p>}
+          {page.whatWeDo.intro && <p className="text-muted max-w-3xl mb-8 -mt-2">{page.whatWeDo.intro}</p>}
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {page.whatWeDo.items.map((item) => (
-              <article key={item.title} className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm flex flex-col">
-                <h3 className="text-lg font-bold text-[#080C12] mb-2">{item.title}</h3>
-                <p className="text-gray-600 text-sm leading-relaxed flex-1">{item.body}</p>
+              <article key={item.title} className="rounded-[22px] border border-line bg-white p-7 flex flex-col">
+                <h3 className="mb-2 text-[20px] font-normal tracking-[-0.01em] text-ink">{item.title}</h3>
+                <p className="text-muted text-sm leading-relaxed flex-1">{item.body}</p>
                 {item.to && (
-                  <Link to={item.to} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#C61407] hover:underline">
+                  <Link to={item.to} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline">
                     Learn more <ArrowRight className="w-4 h-4" aria-hidden />
                   </Link>
                 )}
@@ -152,7 +138,7 @@ const SeoServiceLanding = () => {
           <Section key={s.title} id={`extra-heading-${i}`} title={s.title}>
             <div className="max-w-3xl space-y-4">
               {s.paragraphs.map((p) => (
-                <p key={p.slice(0, 40)} className="text-gray-600 leading-relaxed">
+                <p key={p.slice(0, 40)} className="text-muted leading-relaxed">
                   {p}
                 </p>
               ))}
@@ -162,23 +148,23 @@ const SeoServiceLanding = () => {
 
         {/* Deliverables + process */}
         <section className="max-w-5xl mx-auto px-6 mb-16 grid lg:grid-cols-2 gap-8" aria-label="Deliverables and process">
-          <div className="rounded-[2rem] bg-white border border-gray-200 p-8">
-            <h2 className="text-2xl font-bold text-[#080C12] mb-6">{page.deliverables.title}</h2>
+          <div className="rounded-[24px] bg-white border border-line p-8">
+            <h2 className="mb-6 text-[26px] font-light tracking-[-0.02em] text-ink">{page.deliverables.title}</h2>
             <ul className="space-y-3">
               {page.deliverables.items.map((d) => (
                 <li key={d} className="flex gap-3 text-gray-700 text-sm leading-relaxed">
-                  <Check className="w-5 h-5 shrink-0 text-[#C61407]" aria-hidden />
+                  <Check className="w-5 h-5 shrink-0 text-brand" aria-hidden />
                   {d}
                 </li>
               ))}
             </ul>
           </div>
-          <div className="rounded-[2rem] bg-[#080C12] text-white p-8">
-            <h2 className="text-2xl font-bold mb-6">{page.process.title}</h2>
+          <div className="rounded-[24px] bg-ink text-white p-8">
+            <h2 className="mb-6 text-[26px] font-light tracking-[-0.02em]">{page.process.title}</h2>
             <ol className="space-y-5">
               {page.process.steps.map((s, i) => (
                 <li key={s.title} className="flex gap-4">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#C61407] text-sm font-bold">{i + 1}</span>
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-medium">{i + 1}</span>
                   <div>
                     <h3 className="font-semibold">{s.title}</h3>
                     <p className="text-sm text-gray-400 leading-relaxed">{s.body}</p>
@@ -200,17 +186,17 @@ const SeoServiceLanding = () => {
                   href={c.website}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group rounded-2xl overflow-hidden border border-gray-200 bg-white hover:border-[#C61407] transition-colors"
+                  className="group rounded-2xl overflow-hidden border border-line bg-white hover:border-ink/40 transition-colors"
                 >
                   {c.websiteImage && (
-                    <img src={c.websiteImage} alt={`${c.name} website`} loading="lazy" decoding="async" className="w-full aspect-[16/10] object-cover object-top" />
+                    <img src={c.websiteImage} alt={`Website we built for a ${c.industry.toLowerCase()} brand`} loading="lazy" decoding="async" className="w-full aspect-[16/10] object-cover object-top" />
                   )}
                   <div className="p-5 flex items-center justify-between gap-3">
                     <div>
-                      <h3 className="font-bold text-[#080C12]">{c.name}</h3>
-                      <p className="text-xs text-gray-500">{c.industry}</p>
+                      <h3 className="font-normal text-ink">{c.industry}</h3>
+                      <p className="text-xs text-gray-500">Website</p>
                     </div>
-                    <Globe className="w-5 h-5 text-gray-400 group-hover:text-[#C61407]" aria-hidden />
+                    <Globe className="w-5 h-5 text-gray-400 group-hover:text-brand" aria-hidden />
                   </div>
                 </a>
               ))}
@@ -220,22 +206,22 @@ const SeoServiceLanding = () => {
 
         {/* Pricing */}
         <section className="max-w-5xl mx-auto px-6 mb-16" aria-labelledby="price-heading">
-          <div className="rounded-[2rem] border-2 border-[#C61407]/20 bg-white p-8 sm:p-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          <div className="rounded-[24px] border border-line bg-white p-8 sm:p-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
             <div>
-              <h2 id="price-heading" className="text-2xl sm:text-3xl font-bold text-[#080C12] mb-2">
+              <h2 id="price-heading" className="mb-2 text-[30px] font-light tracking-[-0.03em] text-ink sm:text-[40px]">
                 {page.pricing.from ? (
                   <>
-                    Plans from <span className="text-[#C61407]">{page.pricing.from}</span>/month
+                    Plans from <span className="text-brand">{page.pricing.from}</span>/month
                   </>
                 ) : (
                   "Priced per project"
                 )}
               </h2>
-              <p className="text-gray-600 max-w-xl">{page.pricing.note}</p>
+              <p className="text-muted max-w-xl">{page.pricing.note}</p>
             </div>
             <Link
               to={page.pricing.from ? "/pricing" : "/contact-us"}
-              className="inline-flex shrink-0 items-center justify-center gap-2 bg-[#080C12] text-white px-6 py-3 rounded-full font-semibold text-sm hover:bg-black transition-colors"
+              className="inline-flex shrink-0 items-center justify-center gap-2 bg-ink text-white px-6 py-3 rounded-full font-semibold text-sm hover:bg-black transition-colors"
             >
               {page.pricing.from ? "Compare all plans" : "Ask for a quote"}
               <ArrowRight className="w-4 h-4" aria-hidden />
@@ -248,7 +234,7 @@ const SeoServiceLanding = () => {
         </Section>
 
         <section className="max-w-5xl mx-auto px-6 mb-12" aria-labelledby="related-heading">
-          <h2 id="related-heading" className="text-xl font-bold text-[#080C12] mb-4">
+          <h2 id="related-heading" className="mb-4 text-[11px] font-medium uppercase tracking-[0.28em] text-muted">
             Related
           </h2>
           <ul className="flex flex-wrap gap-3">
@@ -256,14 +242,14 @@ const SeoServiceLanding = () => {
               <li key={p}>
                 <Link
                   to={p}
-                  className="inline-block px-4 py-2 rounded-full bg-white border border-gray-200 text-sm text-gray-800 hover:border-[#C61407] hover:text-[#C61407] transition-colors"
+                  className="inline-block px-4 py-2 rounded-full bg-white border border-line text-sm text-gray-800 hover:border-ink/40 hover:text-brand transition-colors"
                 >
                   {relatedLabel(p)}
                 </Link>
               </li>
             ))}
             <li>
-              <Link to="/insights" className="inline-block px-4 py-2 rounded-full bg-[#080C12] text-white text-sm hover:bg-black transition-colors">
+              <Link to="/insights" className="inline-block px-4 py-2 rounded-full bg-ink text-white text-sm hover:bg-black transition-colors">
                 Read our blog
               </Link>
             </li>
@@ -271,32 +257,21 @@ const SeoServiceLanding = () => {
         </section>
 
         <section className="max-w-5xl mx-auto px-6">
-          <div className="rounded-[2rem] bg-[#080C12] text-white p-8 sm:p-12 flex flex-col md:flex-row md:items-center md:justify-between gap-8">
-            <div>
-              <h2 className="text-2xl sm:text-3xl font-bold mb-3">Get a free check-up for your business</h2>
-              <p className="text-gray-400 max-w-xl">
-                Send us your Instagram or Google profile on WhatsApp. We'll tell you honestly what's working, what isn't, and what we'd do first.
-              </p>
-              <div className="flex flex-wrap gap-4 mt-6 text-sm text-gray-300">
-                <span className="inline-flex items-center gap-2">
-                  <MapPin className="w-4 h-4 text-[#C61407]" aria-hidden />
-                  {addressLine()}
-                </span>
-                <a href={telHref()} className="inline-flex min-h-[44px] items-center gap-2 hover:text-white">
-                  <Phone className="w-4 h-4 text-[#C61407]" aria-hidden />
-                  {BUSINESS.telephoneDisplay}
-                </a>
-              </div>
+          <div className="relative isolate overflow-hidden rounded-[28px] bg-ink p-8 text-white sm:p-12">
+            <Glow className="-right-32 -top-32 h-96 w-96 opacity-70" />
+            <h2 className="display relative text-[36px] sm:text-[52px]">Get a free audit for your business</h2>
+            <p className="relative mt-4 max-w-xl text-white/60">
+              Send us your Instagram or Google profile on WhatsApp. We'll tell you honestly what's working, what isn't, and what we'd do first.
+            </p>
+            <div className="relative mt-8 flex flex-wrap items-center gap-3">
+              <PillButton href={waHref(waText)} variant="red">WhatsApp us</PillButton>
+              <a href={telHref()} className="inline-flex min-h-[48px] items-center gap-2 px-4 text-sm text-white/75 hover:text-white">
+                <Phone className="h-4 w-4" aria-hidden /> {BUSINESS.telephoneDisplay}
+              </a>
             </div>
-            <a
-              href={waHref(waText)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex shrink-0 justify-center items-center gap-2 px-8 py-4 bg-[#25D366] text-[#0b3d1f] rounded-full font-bold text-sm hover:brightness-95 transition"
-            >
-              <MessageCircle className="w-4 h-4" aria-hidden />
-              WhatsApp us
-            </a>
+            <p className="relative mt-6 inline-flex items-center gap-2 text-sm text-white/50">
+              <MapPin className="h-4 w-4" aria-hidden /> {addressLine()}
+            </p>
           </div>
         </section>
       </main>

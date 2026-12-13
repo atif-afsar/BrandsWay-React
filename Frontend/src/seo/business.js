@@ -9,7 +9,7 @@ export const BUSINESS = {
   alternateName: "BrandsWay",
   legalName: "The BrandsWay",
   description:
-    "The BrandsWay is a growth marketing agency in Aligarh, Uttar Pradesh: social media marketing, SEO & local SEO, Meta and Google ads, branding & design, and AI automation.",
+    "The BrandsWay is a growth marketing agency based in Aligarh, India, trusted by 120+ brands: social media marketing, SEO & local SEO, Meta and Google ads, branding & design, and AI automation.",
   url: SITE_ORIGIN,
   logo: `${SITE_ORIGIN}/logo/brandsway.png`,
   image: `${SITE_ORIGIN}/og/default.jpg`,
@@ -33,6 +33,8 @@ export const BUSINESS = {
   areaServed: [
     { "@type": "City", name: "Aligarh" },
     { "@type": "AdministrativeArea", name: "Uttar Pradesh" },
+    { "@type": "Country", name: "India" },
+    { "@type": "Country", name: "United Arab Emirates" },
   ],
   openingHours: [
     { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "10:00", closes: "19:00" },
@@ -50,6 +52,12 @@ export const BUSINESS = {
    */
   gbpUrl: "",
 };
+
+/** Where the global (non-city) service pages are offered. */
+export const GLOBAL_AREA = [
+  { "@type": "Country", name: "India" },
+  { "@type": "Country", name: "United Arab Emirates" },
+];
 
 export const DEFAULT_OG_IMAGE = BUSINESS.image;
 

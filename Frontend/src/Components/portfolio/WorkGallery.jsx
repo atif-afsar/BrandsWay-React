@@ -3,8 +3,8 @@ import { Play, X, ArrowUpRight, Instagram } from "lucide-react";
 import { WORK, WORK_TYPES, INDUSTRIES } from "../../data/work";
 
 const chip = (active) =>
-  `min-h-[44px] rounded-full px-5 text-sm font-semibold transition-colors ${
-    active ? "bg-[#0F1115] text-white" : "border border-[#E9E0E0] bg-white text-[#0F1115] hover:border-[#C61407]"
+  `min-h-[44px] rounded-full px-5 text-sm transition-colors ${
+    active ? "bg-ink text-white" : "border border-ink/15 bg-white text-ink hover:border-ink/50"
   }`;
 
 function Lightbox({ item, onClose }) {
@@ -53,33 +53,33 @@ function Lightbox({ item, onClose }) {
 function Card({ item, onOpen }) {
   const meta = (
     <div className="p-5">
-      <p className="text-[11px] font-semibold uppercase tracking-wider text-[#5B6270]">
-        {item.industry} · {item.type === "website" ? "Website" : item.type === "reel" ? "Reel" : "Graphic"}
+      <p className="text-[11px] uppercase tracking-[0.2em] text-muted">
+        {item.industry} · {item.type === "website" ? "Website" : item.type === "reel" ? "Reel" : "Creative"}
       </p>
-      <h3 className="mt-1 font-bold text-[#0F1115]">{item.title}</h3>
-      {item.result && <p className="mt-2 text-sm font-semibold text-[#C61407]">{item.result}</p>}
+      <h3 className="mt-1.5 text-[17px] font-normal tracking-[-0.01em] text-ink">{item.title}</h3>
+      {item.result && <p className="mt-2 text-sm font-medium text-brand">{item.result}</p>}
     </div>
   );
   const ratio = item.type === "website" ? "aspect-[16/10] object-top" : item.type === "reel" ? "aspect-[9/16]" : "aspect-[4/5]";
-  const img = <img src={item.image} alt={item.title} loading="lazy" decoding="async" className={`w-full object-cover ${ratio}`} />;
+  const img = <img src={item.image} alt={`${item.title}: ${item.type} for a ${item.industry.toLowerCase()} brand`} loading="lazy" decoding="async" className={`w-full object-cover ${ratio}`} />;
 
   if (item.type === "website") {
     return (
-      <a href={item.url} target="_blank" rel="noopener noreferrer" className="group block overflow-hidden rounded-3xl border border-[#E9E0E0] bg-white hover:border-[#C61407]">
+      <a href={item.url} target="_blank" rel="noopener noreferrer" className="group block overflow-hidden rounded-[22px] border border-line bg-white transition-colors hover:border-ink/40">
         {img}
         <div className="flex items-start justify-between">
           {meta}
-          <ArrowUpRight className="m-5 h-5 w-5 shrink-0 text-[#5B6270] group-hover:text-[#C61407]" aria-hidden />
+          <span className="m-5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-ink/15 transition-all group-hover:rotate-45 group-hover:border-brand group-hover:bg-brand group-hover:text-white"><ArrowUpRight className="h-4 w-4" aria-hidden /></span>
         </div>
       </a>
     );
   }
   return (
-    <button type="button" onClick={() => onOpen(item)} className="group block w-full overflow-hidden rounded-3xl border border-[#E9E0E0] bg-white text-left hover:border-[#C61407]">
+    <button type="button" onClick={() => onOpen(item)} className="group block w-full overflow-hidden rounded-[22px] border border-line bg-white text-left transition-colors hover:border-ink/40">
       <span className="relative block">
         {img}
         {item.type === "reel" && (
-          <span className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#C61407] shadow-lg">
+          <span className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-brand shadow-lg">
             <Play className="ml-0.5 h-6 w-6 fill-current" aria-hidden />
           </span>
         )}
@@ -101,12 +101,12 @@ export default function WorkGallery() {
   const others = items.filter((w) => w.type !== "website");
 
   return (
-    <section className="bg-[#FDF8F8] pb-20" aria-labelledby="work-gallery-heading">
+    <section className="bg-paper pb-24 pt-12 lg:pb-32" aria-labelledby="work-gallery-heading">
       <h2 id="work-gallery-heading" className="sr-only">
         Our work
       </h2>
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-        <div className="sticky top-20 z-20 -mx-2 mb-10 space-y-3 rounded-3xl bg-[#FDF8F8]/95 px-2 py-4 backdrop-blur">
+        <div className="sticky top-20 z-20 -mx-2 mb-10 space-y-3 rounded-3xl bg-paper/95 px-2 py-4 backdrop-blur">
           <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by type">
             {WORK_TYPES.map((t) => (
               <button key={t.key} type="button" aria-pressed={type === t.key} onClick={() => setType(t.key)} className={chip(type === t.key)}>
@@ -123,7 +123,7 @@ export default function WorkGallery() {
           </div>
         </div>
 
-        {items.length === 0 && <p className="py-16 text-center text-[#5B6270]">Nothing here yet for this filter.</p>}
+        {items.length === 0 && <p className="py-16 text-center text-muted">Nothing here yet for this filter.</p>}
 
         {websites.length > 0 && (
           <ul className="mb-10 grid gap-6 md:grid-cols-2">

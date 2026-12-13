@@ -1,6 +1,7 @@
 import { LANDING_PAGE_ORDER } from "../data/landingPages.data";
 import { LANDING_REDIRECTS } from "../data/landingPages.data";
-import { Home, About, Portfolio, Insights, BlogDetail, Contact, Pricing, SeoServiceLanding, NotFound } from "./pages";
+import { Home, About, Portfolio, Insights, BlogDetail, Contact, Pricing, SeoServiceLanding, Services, ServicePage, NotFound } from "./pages";
+import { GLOBAL_SERVICE_PATHS } from "../data/globalServices";
 
 const EAGER_PATHS = new Set(["/privacy-policy", "/terms-and-condition", "/home", "/our-work"]);
 
@@ -14,6 +15,8 @@ export function preloadRoute(pathname) {
   if (path === "/insights") return Insights.preload();
   if (path === "/contact-us") return Contact.preload();
   if (path === "/pricing") return Pricing.preload();
+  if (path === "/services") return Services.preload();
+  if (GLOBAL_SERVICE_PATHS.includes(path)) return ServicePage.preload();
   if (/^\/blog\/[^/]+$/.test(path)) return BlogDetail.preload();
   if (LANDING_PAGE_ORDER.includes(path)) return SeoServiceLanding.preload();
   return NotFound.preload();

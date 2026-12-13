@@ -1,4 +1,5 @@
 import { LANDING_PAGE_ORDER } from "../data/landingPages.data.js";
+import { GLOBAL_SERVICE_PATHS } from "../data/globalServices.js";
 
 /**
  * Every indexable route. scripts/prerender.mjs renders each one to static HTML and lists it in sitemap.xml.
@@ -11,6 +12,8 @@ export const STATIC_SITEMAP_PATHS = [
   "/insights",
   "/contact-us",
   "/pricing",
+  "/services",
+  ...GLOBAL_SERVICE_PATHS,
   "/privacy-policy",
   "/terms-and-condition",
   ...LANDING_PAGE_ORDER,
@@ -45,5 +48,6 @@ export const SITEMAP_SOURCES = {
   "/pricing": ["src/Pages/Pricing.jsx", "src/data/pricing.js"],
   "/privacy-policy": ["src/Components/common/PrivacyPolicy.jsx"],
   "/terms-and-condition": ["src/Components/common/TermsAndConditions.jsx"],
+  services: ["src/Pages/Services.jsx", "src/Pages/ServicePage.jsx", "src/data/globalServices.js"],
   landing: ["src/data/landingPages.data.js", "src/Pages/SeoServiceLanding.jsx", "src/data/clients.json"],
 };

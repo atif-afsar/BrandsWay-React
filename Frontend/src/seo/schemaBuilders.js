@@ -77,12 +77,12 @@ export function localBusinessSchema() {
     parentOrganization: { "@id": `${SITE_ORIGIN}/#organization` },
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "Growth services — Aligarh",
+      name: "Growth marketing services",
       itemListElement: [...CORE_SERVICES, ...EXTRA_SERVICES]
-        .filter((svc) => svc.path)
+        .filter((svc) => svc.globalPath)
         .map((svc) => ({
           "@type": "Offer",
-          itemOffered: { "@type": "Service", name: svc.name, url: `${SITE_ORIGIN}${svc.path}` },
+          itemOffered: { "@type": "Service", name: svc.name, url: `${SITE_ORIGIN}${svc.globalPath}` },
         })),
     },
   };
@@ -111,7 +111,7 @@ export function faqPageSchema(faqs) {
   };
 }
 
-export function serviceSchemaForPage({ name, description, url, serviceType, lowPrice }) {
+export function serviceSchemaForPage({ name, description, url, serviceType, lowPrice, areaServed = BUSINESS.areaServed }) {
   return {
     "@type": "Service",
     "@id": `${url}#service`,
@@ -119,7 +119,7 @@ export function serviceSchemaForPage({ name, description, url, serviceType, lowP
     ...(serviceType ? { serviceType } : {}),
     description,
     provider: { "@id": `${SITE_ORIGIN}/#localbusiness` },
-    areaServed: BUSINESS.areaServed,
+    areaServed,
     url,
     ...(lowPrice
       ? {

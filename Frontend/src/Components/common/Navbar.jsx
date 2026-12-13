@@ -7,9 +7,8 @@ import { FaWhatsapp } from 'react-icons/fa';
 import { waHref } from '../../seo/business.js';
 import { CORE_SERVICES } from '../../data/services.js';
 
-/** Menu (audit NAV-01): Home · Services ▾ · Work · About · Blog · Contact. Pricing joins in Phase 4. */
+/** Menu: Services ▾ · Work · Pricing · About · Blog · Contact (redesign: small uppercase pills on a dark bar). */
 const navItems = [
-  { label: "Home", to: "/" },
   { label: "Services", services: true },
   { label: "Work", to: "/portfolio" },
   { label: "Pricing", to: "/pricing" },
@@ -18,20 +17,18 @@ const navItems = [
   { label: "Contact", to: "/contact-us" },
 ];
 
-const linkedServices = CORE_SERVICES.filter((s) => s.path);
+const linkedServices = CORE_SERVICES.map((s) => ({ ...s, path: s.globalPath }));
+const servicePaths = new Set([...CORE_SERVICES.flatMap((s) => [s.path, s.globalPath]), "/services"]);
 const isActive = (item, pathname) =>
-  item.services ? linkedServices.some((s) => s.path === pathname) : item.match ? item.match(pathname) : pathname === item.to;
+  item.services ? servicePaths.has(pathname) || pathname.startsWith("/services/") : item.match ? item.match(pathname) : pathname === item.to;
 
-const navLinkClass = "relative group whitespace-nowrap transition-colors duration-200 hover:text-[#C61407]";
+const navLinkClass = "relative group whitespace-nowrap rounded-full px-3.5 py-2 transition-colors duration-200 hover:bg-white/10 hover:text-white";
 
-const Underline = ({ active }) => (
-  <span className={`absolute -bottom-0.5 left-0 h-[1.5px] bg-[#C61407] rounded-full transition-all duration-300 ${active ? "w-full" : "w-0 group-hover:w-full"}`} />
-);
 
 const AuditButton = ({ className, onClick }) => (
   <a href={waHref()} target="_blank" rel="noopener noreferrer" onClick={onClick} className={className}>
     <FaWhatsapp className="w-4 h-4" aria-hidden />
-    Get Free Audit
+    Let's talk
   </a>
 );
 
@@ -59,11 +56,10 @@ const ServicesMenu = ({ active }) => {
         aria-expanded={open}
         aria-controls="services-menu"
         onClick={() => setOpen((o) => !o)}
-        className={`${navLinkClass} flex items-center gap-1 ${active ? "text-[#C61407] font-semibold" : ""}`}
+        className={`${navLinkClass} flex items-center gap-1 ${active ? "bg-white/10 text-white" : ""}`}
       >
         Services
         <ChevronDown className={`w-4 h-4 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden />
-        <Underline active={active} />
       </button>
       <AnimatePresence>
         {open && (
@@ -73,17 +69,22 @@ const ServicesMenu = ({ active }) => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 6 }}
             transition={{ duration: 0.15 }}
-            className="absolute left-1/2 -translate-x-1/2 top-full pt-4 w-80"
+            className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-80 normal-case tracking-normal"
           >
-            <ul className="rounded-2xl bg-white shadow-[0_12px_48px_rgba(0,0,0,0.14)] border border-gray-100 p-2">
+            <ul className="rounded-2xl bg-[#15171B] shadow-[0_12px_48px_rgba(0,0,0,0.4)] border border-white/10 p-2">
               {linkedServices.map((s) => (
                 <li key={s.key}>
-                  <Link to={s.path} onClick={() => setOpen(false)} className="block rounded-xl px-4 py-3 hover:bg-[#FDF8F8] group/item">
-                    <span className="block text-[14px] font-semibold text-gray-900 group-hover/item:text-[#C61407]">{s.name}</span>
-                    <span className="block text-xs text-gray-500 mt-0.5">{s.short}</span>
+                  <Link to={s.path} onClick={() => setOpen(false)} className="block rounded-xl px-4 py-3 hover:bg-white/5 group/item">
+                    <span className="block text-[14px] font-medium text-white group-hover/item:text-[#FF5A4D]">{s.name}</span>
+                    <span className="block text-xs text-white/50 mt-0.5">{s.short}</span>
                   </Link>
                 </li>
               ))}
+              <li className="mt-1 border-t border-white/10 pt-1">
+                <Link to="/services" onClick={() => setOpen(false)} className="block rounded-xl px-4 py-3 text-[13px] font-medium text-white/70 hover:bg-white/5 hover:text-white">
+                  All services & website development →
+                </Link>
+              </li>
             </ul>
           </motion.div>
         )}
@@ -134,26 +135,25 @@ const Navbar = () => {
       >
         <div className="flex justify-center px-4">
           <div
-            className="flex items-center justify-between w-full max-w-6xl px-6 py-2.5 rounded-full transition-all duration-300"
+            className="flex items-center justify-between w-full max-w-7xl pl-5 pr-2 py-2 rounded-full transition-all duration-300"
             style={{
-              background: scrolled ? 'rgba(255,255,255,0.92)' : 'rgba(255,255,255,0.80)',
-              backdropFilter: 'blur(20px)',
-              WebkitBackdropFilter: 'blur(20px)',
-              border: '1px solid rgba(255,255,255,0.4)',
-              boxShadow: scrolled ? '0 8px 40px rgba(0,0,0,0.14)' : '0 4px 24px rgba(0,0,0,0.08)',
+              background: scrolled ? 'rgba(8,9,11,0.82)' : 'rgba(8,9,11,0.35)',
+              backdropFilter: 'blur(18px)',
+              WebkitBackdropFilter: 'blur(18px)',
+              border: '1px solid rgba(255,255,255,0.08)',
+              boxShadow: scrolled ? '0 8px 40px rgba(0,0,0,0.3)' : 'none',
             }}
           >
             {/* Logo */}
-            <Link to="/" className="flex flex-col flex-shrink-0 text-xl font-black tracking-tight">
-              <div>
-                <span className="text-black">The Brands</span>
-                <span className="text-[#C61407]">Way</span>
-              </div>
-              <p className="text-[10px] font-medium text-gray-600 leading-tight">Growth Marketing Agency</p>
+            <Link to="/" className="flex flex-shrink-0 items-center gap-2 text-[17px] font-medium tracking-tight text-white" aria-label="The BrandsWay home">
+              <svg viewBox="0 0 40 40" className="h-5 w-5 text-[#FF5A4D]" aria-hidden>
+                <path d="M20 0 C21.5 13 27 18.5 40 20 C27 21.5 21.5 27 20 40 C18.5 27 13 21.5 0 20 C13 18.5 18.5 13 20 0Z" fill="currentColor" />
+              </svg>
+              <span>The BrandsWay</span>
             </Link>
 
             {/* Desktop nav (lg and up, so items never wrap on tablets: NAV-04) */}
-            <div className="hidden lg:flex items-center gap-7 text-[15px] font-medium text-gray-500">
+            <div className="hidden lg:flex items-center gap-1 text-[11.5px] font-medium uppercase tracking-[0.14em] text-white/70">
               {navItems.map((item) =>
                 item.services ? (
                   <ServicesMenu key={item.label} active={isActive(item, pathname)} />
@@ -161,28 +161,27 @@ const Navbar = () => {
                   <Link
                     key={item.label}
                     to={item.to}
-                    className={`${navLinkClass} ${isActive(item, pathname) ? "text-[#C61407] font-semibold" : ""}`}
+                    className={`${navLinkClass} ${isActive(item, pathname) ? "bg-white/10 text-white" : ""}`}
                   >
                     {item.label}
-                    <Underline active={isActive(item, pathname)} />
                   </Link>
                 ),
               )}
             </div>
 
             {/* Desktop CTA */}
-            <AuditButton className="hidden lg:flex items-center gap-2 bg-[#C61407] text-white px-5 py-2 rounded-full text-[13px] font-semibold hover:bg-red-700 transition-colors shadow-sm shadow-red-200" />
+            <AuditButton className="hidden lg:flex items-center gap-2 bg-[#C61407] text-white px-5 py-2.5 rounded-full text-[13px] font-medium hover:bg-[#a51005] transition-colors" />
 
             {/* Mobile hamburger (44 px tap target) */}
             <button
               onClick={() => setOpen(!open)}
-              className="lg:hidden flex flex-col justify-center items-center w-11 h-11 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors gap-[5px] flex-shrink-0"
+              className="lg:hidden flex flex-col justify-center items-center w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 transition-colors gap-[5px] flex-shrink-0"
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
             >
-              <motion.span animate={open ? { rotate: 45, y: 6.5 } : { rotate: 0, y: 0 }} transition={{ duration: 0.25 }} className="block w-4 h-[1.5px] bg-gray-800 rounded-full origin-center" />
-              <motion.span animate={open ? { opacity: 0, scaleX: 0 } : { opacity: 1, scaleX: 1 }} transition={{ duration: 0.2 }} className="block w-4 h-[1.5px] bg-gray-800 rounded-full" />
-              <motion.span animate={open ? { rotate: -45, y: -6.5 } : { rotate: 0, y: 0 }} transition={{ duration: 0.25 }} className="block w-4 h-[1.5px] bg-gray-800 rounded-full origin-center" />
+              <motion.span animate={open ? { rotate: 45, y: 6.5 } : { rotate: 0, y: 0 }} transition={{ duration: 0.25 }} className="block w-4 h-[1.5px] bg-white rounded-full origin-center" />
+              <motion.span animate={open ? { opacity: 0, scaleX: 0 } : { opacity: 1, scaleX: 1 }} transition={{ duration: 0.2 }} className="block w-4 h-[1.5px] bg-white rounded-full" />
+              <motion.span animate={open ? { rotate: -45, y: -6.5 } : { rotate: 0, y: 0 }} transition={{ duration: 0.25 }} className="block w-4 h-[1.5px] bg-white rounded-full origin-center" />
             </button>
           </div>
         </div>
@@ -197,22 +196,22 @@ const Navbar = () => {
               transition={{ duration: 0.22, ease: 'easeOut' }}
               className="lg:hidden mx-4 mt-2 rounded-3xl overflow-hidden max-h-[calc(100vh-110px)] overflow-y-auto"
               style={{
-                background: 'rgba(255,255,255,0.97)',
+                background: 'rgba(15,16,19,0.97)',
                 backdropFilter: 'blur(24px)',
                 WebkitBackdropFilter: 'blur(24px)',
-                border: '1px solid rgba(255,255,255,0.5)',
+                border: '1px solid rgba(255,255,255,0.08)',
                 boxShadow: '0 12px 48px rgba(0,0,0,0.13)',
               }}
             >
               <div className="flex flex-col px-6 py-5">
                 {navItems.map((item) =>
                   item.services ? (
-                    <div key={item.label} className="border-b border-gray-100">
+                    <div key={item.label} className="border-b border-white/10">
                       <button
                         type="button"
                         onClick={() => setServicesOpen((o) => !o)}
                         aria-expanded={servicesOpen}
-                        className={`w-full flex items-center justify-between py-3 min-h-[44px] text-[15px] font-medium ${isActive(item, pathname) ? "text-[#C61407]" : "text-gray-700"}`}
+                        className={`w-full flex items-center justify-between py-3 min-h-[44px] text-[15px] font-medium ${isActive(item, pathname) ? "text-[#FF5A4D]" : "text-white/85"}`}
                       >
                         Services
                         <ChevronDown className={`w-4 h-4 transition-transform ${servicesOpen ? "rotate-180" : ""}`} aria-hidden />
@@ -221,11 +220,14 @@ const Navbar = () => {
                         <ul className="pb-3 pl-3 flex flex-col">
                           {linkedServices.map((s) => (
                             <li key={s.key}>
-                              <Link to={s.path} onClick={closeMobile} className={`block py-2.5 text-[14px] ${pathname === s.path ? "text-[#C61407] font-semibold" : "text-gray-600"}`}>
+                              <Link to={s.path} onClick={closeMobile} className={`block py-2.5 text-[14px] ${pathname === s.path ? "text-[#FF5A4D] font-semibold" : "text-white/60"}`}>
                                 {s.name}
                               </Link>
                             </li>
                           ))}
+                          <li>
+                            <Link to="/services" onClick={closeMobile} className="block py-2.5 text-[14px] text-white/60">All services & websites →</Link>
+                          </li>
                         </ul>
                       )}
                     </div>
@@ -234,7 +236,7 @@ const Navbar = () => {
                       key={item.label}
                       to={item.to}
                       onClick={closeMobile}
-                      className={`flex items-center py-3 min-h-[44px] text-[15px] font-medium border-b border-gray-100 last:border-0 transition-colors ${isActive(item, pathname) ? "text-[#C61407]" : "text-gray-700 hover:text-[#C61407]"}`}
+                      className={`flex items-center py-3 min-h-[44px] text-[15px] font-medium border-b border-white/10 last:border-0 transition-colors ${isActive(item, pathname) ? "text-[#FF5A4D]" : "text-white/85 hover:text-white"}`}
                     >
                       {item.label}
                     </Link>
@@ -242,7 +244,7 @@ const Navbar = () => {
                 )}
                 <AuditButton
                   onClick={closeMobile}
-                  className="mt-4 flex items-center justify-center gap-2 bg-[#C61407] text-white px-5 py-3 rounded-2xl text-[14px] font-semibold hover:bg-red-700 transition-colors shadow-md shadow-red-200/60 w-full"
+                  className="mt-4 flex items-center justify-center gap-2 bg-[#C61407] text-white px-5 py-3 rounded-2xl text-[14px] font-semibold hover:bg-[#a51005] transition-colors w-full"
                 />
               </div>
             </motion.div>

@@ -37,6 +37,10 @@ const INDUSTRY = {
 };
 const industryOf = (id) => INDUSTRY[id] || (id.startsWith("barkaas") ? "Food" : "Other");
 
+/** "LUXURY LIFESTYLE" → "Luxury lifestyle". Labels never contain client names (owner decision: logos only). */
+const sentence = (t = "") => (t ? t.charAt(0) + t.slice(1).toLowerCase() : "");
+const TYPE_NAME = { website: "Website", reel: "Reel", graphic: "Creative" };
+
 /** One-line results, keyed by item id. Add only approved numbers. */
 const RESULTS = {};
 
@@ -68,4 +72,11 @@ export const WORK = [
     description: g.description,
     image: g.image,
   })),
-].map((item) => ({ ...item, industry: industryOf(item.id), result: RESULTS[item.id] || "" }));
+].map((item) => ({
+  ...item,
+  // On-screen title: the work type and category only, no client name.
+  title: sentence(item.label) || TYPE_NAME[item.type],
+  description: "",
+  industry: industryOf(item.id),
+  result: RESULTS[item.id] || "",
+}));

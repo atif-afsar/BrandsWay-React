@@ -195,7 +195,7 @@ function gitDate(paths) {
 const entries = [
   ...STATIC_SITEMAP_PATHS.map((path) => ({
     loc: path === "/" ? `${SITE}/` : `${SITE}${path}`,
-    lastmod: gitDate(SITEMAP_SOURCES[path] || SITEMAP_SOURCES.landing),
+    lastmod: gitDate(SITEMAP_SOURCES[path] || (path.startsWith("/services") ? SITEMAP_SOURCES.services : SITEMAP_SOURCES.landing)),
     priority: path === "/" ? "1.0" : SITEMAP_SOURCES[path] ? "0.7" : "0.9",
   })),
   ...BLOG_SLUGS.map((slug) => ({

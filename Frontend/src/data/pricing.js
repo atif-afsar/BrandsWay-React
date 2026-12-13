@@ -37,7 +37,7 @@ export const PLANS = [
     key: "premium",
     name: "Premium",
     price: 35000,
-    tagline: "For brands that want to lead their category in Aligarh.",
+    tagline: "For brands that want to lead their category.",
     features: [
       "20 designed posts + 12 reels a month",
       "4 shoot sessions a month",

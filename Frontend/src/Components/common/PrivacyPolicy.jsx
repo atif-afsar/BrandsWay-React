@@ -41,7 +41,7 @@ const PrivacyPolicy = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-[#080C12] text-[#EDE9E2] selection:bg-[#C61407] selection:text-white">
+    <div className="min-h-screen bg-ink text-[#EDE9E2] selection:bg-[#C61407] selection:text-white">
       <SEOHead {...PAGE_META.privacy} />
       {/* Background Grid & Glow */}
       <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
@@ -61,8 +61,8 @@ const PrivacyPolicy = () => {
                 Updated December 2026
               </span>
             </div>
-            <h1 className="text-5xl md:text-7xl font-black tracking-tighter mb-8 italic">
-              Privacy<span className="inline-block w-3"></span><span className="text-gray-400 font-medium not-italic">Policy.</span>
+            <h1 className="display mb-8 text-[52px] md:text-[88px]">
+              Privacy <span className="text-fade">policy.</span>
             </h1>
             <p className="text-gray-400 text-lg max-w-2xl leading-relaxed font-light">
               What we collect when you contact The BrandsWay, why we need it,
@@ -110,7 +110,7 @@ const PrivacyPolicy = () => {
 
         {/* Footer Note */}
         <footer className="mt-20 flex flex-col md:flex-row justify-between items-center gap-8 border-t border-white/5 pt-12 text-[10px] text-gray-500 font-bold uppercase tracking-[0.2em]">
-          <div>© {new Date().getFullYear()} The BrandsWay, Aligarh</div>
+          <div>© {new Date().getFullYear()} The BrandsWay</div>
           <div className="flex gap-8">
             <Link to="/terms-and-condition" className="inline-block py-3 hover:text-[#C61407] transition-colors">Terms &amp; Conditions</Link>
             <a href={`mailto:${BUSINESS.email}`} className="inline-block py-3 hover:text-[#C61407] transition-colors">Email us</a>

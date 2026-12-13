@@ -1,176 +1,108 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import { FaTwitter, FaLinkedin, FaInstagram, FaFacebook } from 'react-icons/fa';
-import { BUSINESS, telHref, waHref, addressLine, mapsLink, HOURS_DISPLAY, COURSES_URL } from '../../seo/business.js';
-import { CORE_SERVICES, EXTRA_SERVICES } from '../../data/services.js';
+import React from "react";
+import { Link } from "react-router-dom";
+import { FaXTwitter, FaLinkedin, FaInstagram, FaFacebook } from "react-icons/fa6";
+import { BUSINESS, telHref, waHref, addressLine, mapsLink, HOURS_DISPLAY, COURSES_URL } from "../../seo/business.js";
+import { CORE_SERVICES, EXTRA_SERVICES } from "../../data/services.js";
+import { LANDING_PAGES, LANDING_PAGE_ORDER } from "../../data/landingPages.data.js";
 
-const FooterLink = ({ href, children }) => (
-  <li>
-    <motion.div
-      whileHover={{ x: 4, color: "#C61407" }}
-      className="text-gray-400 text-sm transition-colors duration-300 inline-block py-1"
-    >
-      {/^https?:/.test(href) ? (
-        <a href={href} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-[#C61407] transition-colors">
-          {children}
-        </a>
-      ) : (
-        <Link to={href} className="text-gray-400 hover:text-[#C61407] transition-colors">
-          {children}
-        </Link>
-      )}
-    </motion.div>
-  </li>
+/**
+ * Redesign footer: global services in the main column, the Aligarh SEO pages in their own
+ * "Aligarh" column (so local search keeps its internal links), and the real studio address.
+ */
+const services = [...CORE_SERVICES, ...EXTRA_SERVICES].map((s) => ({ name: s.name, href: s.globalPath }));
+const company = [
+  { name: "About", href: "/about-us" },
+  { name: "Work", href: "/portfolio" },
+  { name: "Pricing", href: "/pricing" },
+  { name: "Blog", href: "/insights" },
+  { name: "Contact", href: "/contact-us" },
+];
+const local = LANDING_PAGE_ORDER.map((p) => ({ name: LANDING_PAGES[p].serviceName, href: p }));
+const SOCIAL = [
+  { name: "Instagram", icon: FaInstagram, href: "https://www.instagram.com/thebrandsway/" },
+  { name: "LinkedIn", icon: FaLinkedin, href: "https://www.linkedin.com/company/the-brandsway/" },
+  { name: "Facebook", icon: FaFacebook, href: "https://www.facebook.com/Thebrandsway" },
+  { name: "X", icon: FaXTwitter, href: "https://x.com/BrandsWay00/" },
+];
+
+const Col = ({ title, links }) => (
+  <div>
+    <h2 className="text-[11px] font-medium uppercase tracking-[0.28em] text-white/45">{title}</h2>
+    <ul className="mt-5 space-y-1">
+      {links.map((l) => (
+        <li key={l.href}>
+          {/^https?:/.test(l.href) ? (
+            <a href={l.href} target="_blank" rel="noopener noreferrer" className="inline-block py-1.5 text-sm text-white/70 transition-colors hover:text-white">
+              {l.name}
+            </a>
+          ) : (
+            <Link to={l.href} className="inline-block py-1.5 text-sm text-white/70 transition-colors hover:text-white">
+              {l.name}
+            </Link>
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
 );
 
-/* Collapsible on mobile, always-open on desktop */
-const FooterSection = ({ title, links }) => {
-  const [open, setOpen] = useState(false);
-
+export default function Footer() {
   return (
-    <div className="flex flex-col border-b border-white/5 sm:border-none">
-      {/* Header — clickable only on mobile */}
-      <button
-        onClick={() => setOpen(o => !o)}
-        className="flex items-center justify-between w-full py-4 sm:py-0 sm:mb-6 sm:cursor-default focus:outline-none"
-      >
-        <h2 className="text-white text-xs uppercase tracking-[0.3em] font-bold">
-          {title}
-        </h2>
-        {/* Chevron — mobile only */}
-        <motion.span
-          animate={{ rotate: open ? 180 : 0 }}
-          transition={{ duration: 0.25 }}
-          className="sm:hidden text-gray-500 text-sm select-none"
-        >
-          ▾
-        </motion.span>
-      </button>
-
-      {/* Links — always visible on sm+, collapsible on xs */}
-      <AnimatePresence initial={false}>
-        {(open) && (
-          <motion.ul
-            key="mobile"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.28, ease: 'easeInOut' }}
-            className="flex flex-col gap-1 overflow-hidden sm:hidden mb-3"
-          >
-            {links.map((link) => (
-              <FooterLink key={link.name} href={link.href}>{link.name}</FooterLink>
-            ))}
-          </motion.ul>
-        )}
-      </AnimatePresence>
-
-      {/* Always visible on sm+ */}
-      <ul className="hidden sm:flex flex-col gap-2">
-        {links.map((link) => (
-          <FooterLink key={link.name} href={link.href}>{link.name}</FooterLink>
-        ))}
-      </ul>
-    </div>
-  );
-};
-
-const Footer = () => {
-  // The 5 core services + add-ons (audit NAV-05). Unbuilt pages (path: null) are skipped.
-  const services = [...CORE_SERVICES, ...EXTRA_SERVICES]
-    .filter((sv) => sv.path)
-    .map((sv) => ({ name: sv.name, href: sv.path }));
-
-  const company = [
-    { name: "About Us", href: "/about-us" },
-    { name: "Our Work", href: "/portfolio" },
-    { name: "Blog", href: "/insights" },
-    { name: "Contact Us", href: "/contact-us" },
-  ];
-
-  const resources = [
-    { name: "BrandsWay Skills (courses)", href: COURSES_URL },
-    { name: "Terms & Conditions", href: "/terms-and-condition" },
-    { name: "Privacy Policy", href: "/privacy-policy" },
-  ];
-
-  return (
-    <footer className="bg-[#050505] text-white pt-10 pb-8 px-5 sm:px-8 lg:px-10">
-      <div className="max-w-7xl mx-auto">
-
-        {/* ── TOP GRID ── */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-x-8 gap-y-0 sm:gap-y-10 mb-0 sm:mb-10">
-
-          {/* BRAND COLUMN */}
-          <div className="sm:col-span-2 lg:col-span-5 flex flex-col gap-4 pb-6 sm:pb-0 border-b border-white/5 sm:border-none">
-            <img src="/logo/brandsway.webp" alt="The BrandsWay logo" loading="lazy" width="96" height="90" className="h-auto w-24" />
-            <p className="text-gray-400 text-sm leading-relaxed max-w-sm">
-              Social media, SEO, ads, branding and automation for businesses in Aligarh.
-            </p>
-            <address className="not-italic text-gray-400 text-sm leading-relaxed space-y-1">
-              <a href={mapsLink()} target="_blank" rel="noopener noreferrer" className="block py-1 hover:text-[#C61407] transition-colors">
-                {addressLine()}
+    <footer className="bg-ink px-5 pb-10 pt-20 text-white sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-7xl">
+        <div className="grid gap-14 lg:grid-cols-[1.2fr_2fr]">
+          <div>
+            <Link to="/" className="display inline-block text-[44px] sm:text-[56px]">
+              The BrandsWay
+            </Link>
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/55">Your digital growth partner. Trusted by 120+ brands.</p>
+            <address className="mt-8 space-y-1 text-sm not-italic text-white/55">
+              <a href={mapsLink()} target="_blank" rel="noopener noreferrer" className="block py-1 hover:text-white">
+                Studio: {addressLine()}
               </a>
-              <span className="block">{HOURS_DISPLAY}</span>
+              <span className="block">{HOURS_DISPLAY} (IST)</span>
               <span className="block">
-                <a href={telHref()} className="inline-block py-3 hover:text-[#C61407] transition-colors font-medium">{BUSINESS.telephoneDisplay}</a>
+                <a href={telHref()} className="inline-block py-2 text-white/80 hover:text-white">{BUSINESS.telephoneDisplay}</a>
                 {" · "}
-                <a href={waHref()} target="_blank" rel="noopener noreferrer" className="inline-block py-3 hover:text-[#C61407] transition-colors font-medium">WhatsApp</a>
+                <a href={waHref()} target="_blank" rel="noopener noreferrer" className="inline-block py-2 text-white/80 hover:text-white">WhatsApp</a>
+                {" · "}
+                <a href={`mailto:${BUSINESS.email}`} className="inline-block py-2 text-white/80 hover:text-white">Email</a>
               </span>
             </address>
-
-            {/* Socials */}
-            <div className="flex gap-3 mt-2">
-              {[
-                { name: 'Instagram', icon: FaInstagram, href: 'https://www.instagram.com/thebrandsway/' },
-                { name: 'X (Twitter)', icon: FaTwitter, href: 'https://x.com/BrandsWay00/' },
-                { name: 'Facebook', icon: FaFacebook, href: 'https://www.facebook.com/Thebrandsway' },
-                { name: 'LinkedIn', icon: FaLinkedin, href: 'https://www.linkedin.com/company/the-brandsway/' },
-              ].map((social) => {
-                const Icon = social.icon;
-                return (
-                  <motion.a
-                    key={social.name}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    whileHover={{ scale: 1.2, y: -4 }}
-                    whileTap={{ scale: 0.9 }}
-                    aria-label={`The BrandsWay on ${social.name}`}
-                    className="text-gray-400 hover:text-[#C61407] p-3 rounded-lg hover:bg-[#C61407]/10 transition-all duration-300"
-                  >
-                    <Icon size={20} />
-                  </motion.a>
-                );
-              })}
+            <div className="mt-6 flex gap-2">
+              {SOCIAL.map(({ name, icon: Icon, href }) => (
+                <a
+                  key={name}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`The BrandsWay on ${name}`}
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/70 transition-colors hover:border-white/50 hover:text-white"
+                >
+                  <Icon className="h-4 w-4" aria-hidden />
+                </a>
+              ))}
             </div>
           </div>
-
-          {/* LINKS — stacked accordion on mobile, 3-col grid on sm+ */}
-          <div className="sm:col-span-2 lg:col-span-7 sm:grid sm:grid-cols-3 sm:gap-8 flex flex-col">
-            <FooterSection title="Services"   links={services}   />
-            <FooterSection title="Company"    links={company}    />
-            <FooterSection title="Resources"  links={resources}  />
+          <div className="grid grid-cols-2 gap-10 sm:grid-cols-4">
+            <Col title="Services" links={services} />
+            <Col title="Company" links={company} />
+            <Col title="Aligarh" links={local} />
+            <Col
+              title="More"
+              links={[
+                { name: "BrandsWay Skills", href: COURSES_URL },
+                { name: "Terms", href: "/terms-and-condition" },
+                { name: "Privacy", href: "/privacy-policy" },
+              ]}
+            />
           </div>
         </div>
-
-        {/* ── DIVIDER ── */}
-        <div className="w-full h-px bg-white/5 mt-6 sm:mt-0 mb-6" />
-
-        {/* ── BOTTOM BAR ── */}
-        <div className="flex flex-col sm:flex-row justify-between items-center gap-3 sm:gap-6">
-          <div className="text-gray-400 text-[10px] uppercase tracking-widest text-center sm:text-left">
-            © {new Date().getFullYear()} The BrandsWay, Aligarh. All rights reserved.
-          </div>
-          <div className="text-gray-400 text-xs font-medium italic">
-            Real enquiries. <span className="text-[#FF6B5E]">Honest reports.</span>
-          </div>
+        <div className="mt-16 flex flex-col gap-3 border-t border-white/10 pt-8 text-xs text-white/45 sm:flex-row sm:justify-between">
+          <p>© {new Date().getFullYear()} The BrandsWay. All rights reserved.</p>
+          <p>Real enquiries. Honest reports.</p>
         </div>
-
       </div>
     </footer>
   );
-};
-
-export default Footer;
+}

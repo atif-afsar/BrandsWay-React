@@ -1,3 +1,4 @@
+import { PageHero } from "../ui/kit";
 import React, { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
@@ -10,13 +11,13 @@ import { organizationSchema, websiteSchema, localBusinessSchema, breadcrumbSchem
 const byDateDesc = (a, b) => Date.parse(b.date) - Date.parse(a.date);
 
 const PostCard = ({ post }) => (
-  <Link to={`/blog/${post.slug}`} className="group flex h-full flex-col overflow-hidden rounded-3xl border border-[#E9E0E0] bg-white hover:border-[#C61407]">
+  <Link to={`/blog/${post.slug}`} className="group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white hover:border-ink/40">
     <img src={post.image} alt="" loading="lazy" decoding="async" width="600" height="315" className="aspect-[1200/630] w-full object-cover" />
     <div className="flex flex-1 flex-col p-6">
-      <p className="text-[11px] font-bold uppercase tracking-wider text-[#C61407]">{post.category}</p>
-      <h3 className="mt-2 text-lg font-bold leading-snug text-[#0F1115] group-hover:text-[#C61407]">{post.title}</h3>
-      <p className="mt-2 line-clamp-2 flex-1 text-sm text-[#5B6270]">{post.excerpt}</p>
-      <p className="mt-4 text-xs text-[#5B6270]">
+      <p className="text-[11px] font-medium uppercase tracking-wider text-brand">{post.category}</p>
+      <h3 className="mt-2 text-lg font-medium leading-snug text-ink group-hover:text-brand">{post.title}</h3>
+      <p className="mt-2 line-clamp-2 flex-1 text-sm text-muted">{post.excerpt}</p>
+      <p className="mt-4 text-xs text-muted">
         <time dateTime={new Date(Date.parse(post.date)).toISOString().slice(0, 10)}>{post.date}</time> · {post.readTime}
       </p>
     </div>
@@ -48,28 +49,21 @@ const Insights = () => {
   );
 
   return (
-    <main className="bg-[#FDF8F8] pt-32 pb-20 lg:pt-40">
+    <main className="bg-paper pb-24 lg:pb-32">
       <SEOHead {...PAGE_META.insights} jsonLd={[graphLd]} />
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-        <header className="mb-12">
-          <p className="mb-4 text-[11px] font-bold uppercase tracking-[0.25em] text-[#C61407]">Blog</p>
-          <h1 className="font-['Syne',_sans-serif] text-4xl font-bold leading-[1.1] tracking-tight text-[#0F1115] sm:text-5xl lg:text-6xl">
-            Marketing tips for Aligarh businesses
-          </h1>
-          <p className="mt-5 max-w-2xl text-lg text-[#5B6270]">Practical guides on social media, SEO, Google ads and growing a local business in Aligarh.</p>
-        </header>
-
+      <PageHero tag="Insights" title="Ideas for" fade="growing brands." intro="Practical guides on social media, search, ads, branding and automation." />
+      <div className="mx-auto max-w-7xl px-5 pt-16 sm:px-8 lg:px-12">
         {category === "All" && featured && (
           <Link
             to={`/blog/${featured.slug}`}
-            className="group mb-14 grid overflow-hidden rounded-[2rem] border border-[#E9E0E0] bg-white hover:border-[#C61407] lg:grid-cols-2"
+            className="group mb-14 grid overflow-hidden rounded-[24px] border border-line bg-white hover:border-ink/40 lg:grid-cols-2"
           >
             <img src={featured.image} alt="" fetchPriority="high" width="1200" height="630" className="aspect-[1200/630] h-full w-full object-cover" />
             <div className="flex flex-col justify-center p-8 lg:p-12">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-[#C61407]">Latest · {featured.category}</p>
-              <h2 className="mt-3 text-2xl font-bold leading-snug text-[#0F1115] group-hover:text-[#C61407] sm:text-3xl">{featured.title}</h2>
-              <p className="mt-3 text-[#5B6270]">{featured.excerpt}</p>
-              <p className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#C61407]">
+              <p className="text-[11px] font-medium uppercase tracking-wider text-brand">Latest · {featured.category}</p>
+              <h2 className="mt-3 text-2xl font-medium leading-snug text-ink group-hover:text-brand sm:text-3xl">{featured.title}</h2>
+              <p className="mt-3 text-muted">{featured.excerpt}</p>
+              <p className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand">
                 Read the post <ArrowRight className="h-4 w-4" aria-hidden />
               </p>
             </div>
@@ -78,7 +72,7 @@ const Insights = () => {
 
         <section aria-labelledby="all-posts-heading">
           <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-            <h2 id="all-posts-heading" className="text-2xl font-bold text-[#0F1115]">
+            <h2 id="all-posts-heading" className="text-2xl font-medium text-ink">
               All posts
             </h2>
             <div className="flex flex-wrap gap-2" role="group" aria-label="Filter posts by topic">
@@ -89,7 +83,7 @@ const Insights = () => {
                   aria-pressed={category === c}
                   onClick={() => setCategory(c)}
                   className={`min-h-[40px] rounded-full px-4 text-xs font-semibold ${
-                    category === c ? "bg-[#0F1115] text-white" : "border border-[#E9E0E0] bg-white text-[#0F1115] hover:border-[#C61407]"
+                    category === c ? "bg-[#0F1115] text-white" : "border border-line bg-white text-ink hover:border-ink/40"
                   }`}
                 >
                   {c}
@@ -106,12 +100,12 @@ const Insights = () => {
           </ul>
         </section>
 
-        <nav className="mt-16 rounded-3xl border border-[#E9E0E0] bg-white p-6" aria-label="Our services">
-          <p className="mb-4 font-bold text-[#0F1115]">Want it done for you?</p>
+        <nav className="mt-16 rounded-3xl border border-line bg-white p-6" aria-label="Our services">
+          <p className="mb-4 font-medium text-ink">Want it done for you?</p>
           <ul className="flex flex-wrap gap-2">
             {CORE_SERVICES.map((s) => (
               <li key={s.key}>
-                <Link to={s.path} className="inline-flex rounded-full border border-[#E9E0E0] px-4 py-2 text-sm text-[#0F1115] hover:border-[#C61407] hover:text-[#C61407]">
+                <Link to={s.path} className="inline-flex rounded-full border border-line px-4 py-2 text-sm text-ink hover:border-ink/40 hover:text-brand">
                   {s.name}
                 </Link>
               </li>

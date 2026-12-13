@@ -5,56 +5,62 @@
  */
 export const PAGE_META = {
   home: {
-    title: "Digital Marketing Agency in Aligarh | The BrandsWay",
+    title: "The BrandsWay | Your Digital Growth Partner",
     description:
-      "Social media, SEO, ads, branding & AI automation for Aligarh businesses. Clear plans from ₹8,000/month. Real results, honest reports.",
+      "Trusted by 120+ brands. Strategy, creative and performance marketing from The BrandsWay, the growth marketing agency for ambitious brands.",
     canonicalPath: "/",
   },
-  about: {
-    title: "About The BrandsWay | Marketing Team in Aligarh",
+  services: {
+    title: "Services: Social, SEO, Ads, Branding & AI | The BrandsWay",
     description:
-      "Meet the team behind Aligarh's growth-focused marketing agency. Our story, our values and how we work.",
+      "Social media marketing, SEO, performance marketing, branding, AI & WhatsApp automation and websites. One team, one monthly report.",
+    canonicalPath: "/services",
+  },
+  about: {
+    title: "About The BrandsWay | Growth Marketing Agency",
+    description:
+      "Meet the team behind The BrandsWay, the growth marketing agency trusted by 120+ brands. Our story, values and how we work.",
     canonicalPath: "/about-us",
   },
   contact: {
-    title: "Contact The BrandsWay | Call or WhatsApp 073029 88037",
+    title: "Contact The BrandsWay | WhatsApp, Call or Email",
     description:
-      "Visit us at Grand Bazaar, Lal Diggi Road, Aligarh, or WhatsApp us. Get a free marketing check-up.",
+      "Tell us about your brand and get a free marketing audit. WhatsApp, call or email The BrandsWay, trusted by 120+ brands.",
     canonicalPath: "/contact-us",
   },
   pricing: {
-    title: "Marketing Plans & Pricing in Aligarh | The BrandsWay",
+    title: "Marketing Plans & Pricing | The BrandsWay",
     description:
       "Clear monthly plans: Lite ₹8,000, Starter ₹12,000, Growth ₹20,000, Premium ₹35,000. See what each plan includes. Ad spend is paid separately.",
     canonicalPath: "/pricing",
   },
   portfolio: {
-    title: "Our Work: Reels, Websites & Campaigns | The BrandsWay",
+    title: "Our Work: Reels, Websites & Creatives | The BrandsWay",
     description:
-      "Websites, reels and campaigns for schools, coaching institutes, restaurants & retail brands in Aligarh.",
+      "Websites, reels and creatives we've made for brands in education, food, fashion, healthcare and more.",
     canonicalPath: "/portfolio",
   },
   insights: {
-    title: "Marketing Tips for Aligarh Businesses | BrandsWay Blog",
+    title: "Marketing Insights & Guides | The BrandsWay Blog",
     description:
-      "Practical guides on social media, SEO, Google ads and growing a local business in Aligarh.",
+      "Practical guides on social media, SEO, Google and Meta ads, branding and growing a business, from the team at The BrandsWay.",
     canonicalPath: "/insights",
   },
   terms: {
-    title: "Terms & Conditions | The BrandsWay Aligarh",
+    title: "Terms & Conditions | The BrandsWay",
     description:
-      "The terms for working with The BrandsWay, a marketing agency in Aligarh: scope, payments, content approvals and ownership.",
+      "The terms for working with The BrandsWay: scope, payments, content approvals and ownership.",
     canonicalPath: "/terms-and-condition",
   },
   privacy: {
-    title: "Privacy Policy | The BrandsWay Aligarh",
+    title: "Privacy Policy | The BrandsWay",
     description:
       "How The BrandsWay collects, uses and protects the details you share through our website, WhatsApp and forms.",
     canonicalPath: "/privacy-policy",
   },
   notFound: {
     title: "Page Not Found | The BrandsWay",
-    description: "This page doesn't exist. Explore our services, work and blog, or WhatsApp The BrandsWay in Aligarh.",
+    description: "This page doesn't exist. Explore our services, work and blog, or WhatsApp The BrandsWay.",
     canonicalPath: "/",
   },
 };

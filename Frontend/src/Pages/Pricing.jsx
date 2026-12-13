@@ -1,13 +1,15 @@
 import React, { useMemo } from "react";
 import { Link } from "react-router-dom";
-import { Check, MessageCircle, ArrowRight } from "lucide-react";
+import { Check, ArrowRight } from "lucide-react";
 import { SEOHead } from "../seo/SEOHead";
 import { PAGE_META } from "../seo/routesMeta.js";
 import { SITE_ORIGIN, waHref } from "../seo/business.js";
 import { organizationSchema, websiteSchema, localBusinessSchema, breadcrumbSchema, faqPageSchema } from "../seo/schemaBuilders.js";
 import { PLANS, LITE_PLAN, EVERY_PLAN_INCLUDES, ADD_ONS, PRICING_FAQS, formatINR } from "../data/pricing";
 import FaqList from "../Components/common/FaqList";
-import ClientStrip from "../Components/clients/ClientStrip";
+import LogoWall from "../ui/LogoWall";
+import HomeCta from "../Components/Home/HomeCta";
+import { PageHero, Glow, PillButton, Container, Eyebrow, Heading } from "../ui/kit";
 
 const planWa = (name) => `Hi BrandsWay, I'm interested in the ${name} plan`;
 
@@ -45,132 +47,105 @@ const Pricing = () => {
   return (
     <>
       <SEOHead {...PAGE_META.pricing} ogImage="/og/pricing.jpg" jsonLd={[graphLd]} />
-      <main className="bg-[#FAF9F6] pt-28 pb-20">
-        <header className="max-w-5xl mx-auto px-6 mb-14 text-center">
-          <p className="text-[10px] font-black uppercase tracking-[0.35em] text-[#C61407] mb-4">Plans & pricing</p>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-[#080C12] tracking-tight leading-[1.08] mb-5">
-            Clear monthly plans. No surprises.
-          </h1>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
-            Pick the plan that fits where your business is today. Ad spend is paid directly by you to Meta or Google, never hidden inside our fee.
-          </p>
-        </header>
+      <main className="bg-paper">
+        <PageHero tag="Plans & pricing" title="Clear plans." fade="No surprises." intro="Pick the plan that fits where your brand is today. Ad spend is paid directly by you to Meta or Google, never hidden in our fee." overlap />
 
-        <section className="max-w-6xl mx-auto px-6 grid md:grid-cols-3 gap-6 items-stretch" aria-label="Monthly plans">
-          {PLANS.map((plan) => (
-            <article
-              key={plan.key}
-              className={`relative flex flex-col rounded-[2rem] p-8 ${
-                plan.popular ? "bg-[#080C12] text-white shadow-2xl md:-translate-y-3" : "bg-white border border-gray-200 text-[#080C12]"
-              }`}
-            >
-              {plan.popular && (
-                <span className="absolute -top-3 left-8 rounded-full bg-[#C61407] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
-                  Most chosen
-                </span>
-              )}
-              <h2 className="text-xl font-bold">{plan.name}</h2>
-              <p className={`text-sm mt-1 mb-6 ${plan.popular ? "text-gray-400" : "text-gray-500"}`}>{plan.tagline}</p>
-              <p className="mb-6">
-                <span className="text-4xl font-bold">{formatINR(plan.price)}</span>
-                <span className={plan.popular ? "text-gray-400" : "text-gray-500"}> /month</span>
-              </p>
-              <ul className="space-y-3 mb-8 flex-1">
-                {plan.features.map((f) => (
-                  <li key={f} className="flex gap-3 text-sm leading-relaxed">
-                    <Check className="w-5 h-5 shrink-0 text-[#C61407]" aria-hidden />
+        <section className="relative z-10 -mt-24 px-3 sm:px-5" aria-label="Monthly plans">
+          <div className="mx-auto grid max-w-[1360px] items-stretch gap-3 md:grid-cols-3">
+            {PLANS.map((plan) => (
+              <article
+                key={plan.key}
+                className={`relative isolate flex flex-col overflow-hidden rounded-[28px] p-8 lg:p-10 ${plan.popular ? "bg-ink-2 text-white ring-1 ring-white/10" : "bg-white text-ink"}`}
+              >
+                {plan.popular && <Glow className="-right-28 -top-28 h-80 w-80 opacity-80" />}
+                <div className="relative flex items-center justify-between">
+                  <h2 className="text-lg font-medium">{plan.name}</h2>
+                  {plan.popular && <span className="rounded-full bg-white/10 px-3 py-1 text-[11px] font-medium uppercase tracking-wider">Most chosen</span>}
+                </div>
+                <p className={`relative mt-1 text-sm ${plan.popular ? "text-white/55" : "text-muted"}`}>{plan.tagline}</p>
+                <p className="relative mt-10">
+                  <span className="display text-[56px]">{formatINR(plan.price)}</span>
+                  <span className={plan.popular ? "text-white/50" : "text-muted"}> /month</span>
+                </p>
+                <ul className={`relative mt-8 flex-1 space-y-3 border-t pt-8 ${plan.popular ? "border-white/10" : "border-line"}`}>
+                  {plan.features.map((f) => (
+                    <li key={f} className={`flex gap-3 text-sm leading-relaxed ${plan.popular ? "text-white/75" : "text-muted"}`}>
+                      <Check className={`mt-0.5 h-4 w-4 shrink-0 ${plan.popular ? "text-brand-on-dark" : "text-brand"}`} aria-hidden />
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+                <PillButton href={waHref(planWa(plan.name))} variant={plan.popular ? "red" : "dark"} className="relative mt-10 justify-between">
+                  Start with {plan.name}
+                </PillButton>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <Container className="mt-4">
+          <div className="flex flex-col gap-4 rounded-[24px] border border-dashed border-ink/20 p-6 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 id="lite-heading" className="font-medium text-ink">
+                Just starting out? {LITE_PLAN.name}, {formatINR(LITE_PLAN.price)}/month
+              </h2>
+              <p className="mt-1 text-sm text-muted">{LITE_PLAN.description}</p>
+            </div>
+            <a href={waHref(planWa(LITE_PLAN.name))} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] shrink-0 items-center gap-2 text-sm font-medium text-ink hover:text-brand">
+              Ask about {LITE_PLAN.name} <ArrowRight className="h-4 w-4" aria-hidden />
+            </a>
+          </div>
+        </Container>
+
+        <LogoWall />
+
+        <section className="py-20 lg:py-28">
+          <Container className="grid gap-12 lg:grid-cols-2 lg:gap-20">
+            <div>
+              <Eyebrow>Every plan includes</Eyebrow>
+              <ul className="mt-6 border-t border-line">
+                {EVERY_PLAN_INCLUDES.map((f) => (
+                  <li key={f} className="flex gap-3 border-b border-line py-4 text-ink">
+                    <Check className="mt-1 h-4 w-4 shrink-0 text-brand" aria-hidden />
                     {f}
                   </li>
                 ))}
               </ul>
-              <a
-                href={waHref(planWa(plan.name))}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-colors ${
-                  plan.popular ? "bg-[#C61407] text-white hover:bg-red-700" : "bg-[#080C12] text-white hover:bg-black"
-                }`}
-              >
-                <MessageCircle className="w-4 h-4" aria-hidden />
-                Start with {plan.name}
-              </a>
-            </article>
-          ))}
-        </section>
-
-        <section className="max-w-6xl mx-auto px-6 mt-8" aria-labelledby="lite-heading">
-          <div className="rounded-2xl border border-dashed border-gray-300 bg-white p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div>
-              <h2 id="lite-heading" className="font-bold text-[#080C12]">
-                Just starting out? {LITE_PLAN.name} plan, {formatINR(LITE_PLAN.price)}/month
-              </h2>
-              <p className="text-sm text-gray-600 mt-1">{LITE_PLAN.description}</p>
             </div>
-            <a
-              href={waHref(planWa(LITE_PLAN.name))}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] shrink-0 items-center gap-2 text-sm font-semibold text-[#C61407] hover:underline"
-            >
-              Ask about {LITE_PLAN.name} <ArrowRight className="w-4 h-4" aria-hidden />
-            </a>
-          </div>
+            <div>
+              <Eyebrow>One-time projects & add-ons</Eyebrow>
+              <ul className="mt-6 border-t border-line">
+                {ADD_ONS.map((a) => (
+                  <li key={a.name} className="flex items-center justify-between gap-4 border-b border-line py-4">
+                    <span className="text-ink">{a.name}</span>
+                    <span className="shrink-0 text-sm text-muted">{a.note}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 text-sm text-muted">
+                Need a website? See{" "}
+                <Link to="/services/website-development" className="text-ink underline underline-offset-4 hover:text-brand">
+                  website development
+                </Link>
+                .
+              </p>
+            </div>
+          </Container>
         </section>
 
-        <ClientStrip title="Trusted by these Aligarh businesses" />
-
-        <section className="max-w-6xl mx-auto px-6 mt-8 grid md:grid-cols-2 gap-8">
-          <div className="rounded-[2rem] bg-white border border-gray-200 p-8">
-            <h2 className="text-2xl font-bold text-[#080C12] mb-5">Every plan includes</h2>
-            <ul className="space-y-3">
-              {EVERY_PLAN_INCLUDES.map((f) => (
-                <li key={f} className="flex gap-3 text-sm text-gray-700">
-                  <Check className="w-5 h-5 shrink-0 text-[#C61407]" aria-hidden />
-                  {f}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="rounded-[2rem] bg-white border border-gray-200 p-8">
-            <h2 className="text-2xl font-bold text-[#080C12] mb-5">One-time projects & add-ons</h2>
-            <ul className="divide-y divide-gray-100">
-              {ADD_ONS.map((a) => (
-                <li key={a.name} className="flex items-center justify-between gap-4 py-3 text-sm">
-                  <span className="text-gray-800">{a.name}</span>
-                  <span className="text-gray-500 shrink-0">{a.note}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="text-sm text-gray-500 mt-4">
-              Need a website? See our{" "}
-              <Link to="/website-development-company-aligarh" className="font-semibold text-[#C61407] hover:underline">
-                website development
-              </Link>{" "}
-              page.
-            </p>
-          </div>
+        <section className="bg-white py-24 lg:py-32" aria-labelledby="pricing-faq-heading">
+          <Container className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
+            <div>
+              <Eyebrow>FAQ</Eyebrow>
+              <Heading id="pricing-faq-heading" className="mt-5 text-ink">
+                Pricing <span className="text-ink/35">questions.</span>
+              </Heading>
+            </div>
+            <FaqList faqs={PRICING_FAQS} />
+          </Container>
         </section>
 
-        <section className="max-w-4xl mx-auto px-6 mt-16" aria-labelledby="pricing-faq-heading">
-          <h2 id="pricing-faq-heading" className="text-2xl sm:text-3xl font-bold text-[#080C12] mb-6">
-            Pricing questions
-          </h2>
-          <FaqList faqs={PRICING_FAQS} />
-        </section>
-
-        <section className="max-w-4xl mx-auto px-6 mt-16 text-center">
-          <h2 className="text-2xl font-bold text-[#080C12] mb-3">Not sure which plan fits?</h2>
-          <p className="text-gray-600 mb-6">Send us your Instagram or Google profile and we'll suggest a plan after a free check-up.</p>
-          <a
-            href={waHref()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-8 py-4 text-sm font-bold text-[#0b3d1f] hover:brightness-95"
-          >
-            <MessageCircle className="w-4 h-4" aria-hidden />
-            Get a free check-up on WhatsApp
-          </a>
-        </section>
+        <HomeCta title="Not sure which plan fits?" note="Send us your Instagram or website. We'll suggest a plan after a free audit." />
       </main>
     </>
   );

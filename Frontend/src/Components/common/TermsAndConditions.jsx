@@ -34,7 +34,7 @@ const TermsAndConditions = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-[#080C12] text-[#EDE9E2] selection:bg-[#C61407] selection:text-white">
+    <div className="min-h-screen bg-ink text-[#EDE9E2] selection:bg-[#C61407] selection:text-white">
       <SEOHead {...PAGE_META.terms} />
       {/* Background Decorative Elements */}
       <div className="fixed inset-0 pointer-events-none opacity-20">
@@ -50,8 +50,8 @@ const TermsAndConditions = () => {
           <span className="text-[#FF6B5E] uppercase tracking-[0.3em] text-[10px] font-bold mb-4 block">
             Legal
           </span>
-          <h1 className="text-4xl md:text-6xl font-medium font-black tracking-tight mb-6">
-            Terms & <span className="text-gray-500">Conditions</span>
+          <h1 className="display mb-6 text-[52px] md:text-[88px]">
+            Terms &amp; <span className="text-fade">conditions.</span>
           </h1>
           <div className="h-1 w-20 bg-[#C61407] mb-8 mx-auto lg:mx-0" />
           <p className="text-gray-400 text-sm md:text-base max-w-2xl leading-relaxed">
@@ -66,7 +66,7 @@ const TermsAndConditions = () => {
               key={index}
               className="group border-l border-white/10 pl-8 hover:border-[#C61407] transition-colors duration-500"
             >
-              <h2 className="text-xl font-bold mb-4 group-hover:text-[#C61407] transition-colors">
+              <h2 className="text-[22px] font-light tracking-[-0.02em] mb-4 group-hover:text-[#C61407] transition-colors">
                 {section.title}
               </h2>
               <p className="text-gray-400 leading-relaxed text-sm md:text-base font-light">

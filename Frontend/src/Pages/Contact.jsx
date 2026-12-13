@@ -1,3 +1,4 @@
+import { PageHero } from "../ui/kit";
 import React, { useMemo } from "react";
 import ContactForm from "../Components/contact/ContactForm";
 import ContactSidebar from "../Components/contact/ContactSidebar";
@@ -29,36 +30,21 @@ const Contact = () => {
         {...PAGE_META.contact}
         jsonLd={[graphLd]}
       />
-      <section className="max-w-7xl mx-auto px-6 py-24">
-        <div className="mb-16">
-          <h1 className="text-5xl md:text-6xl font-medium tracking-tighter mb-4 mt-6">
-            Get in <span className="text-[#C61407]">touch.</span>
-          </h1>
-          <p className="text-gray-500 max-w-xl leading-relaxed">
-            Tell us about your business and we'll suggest what will bring you more enquiries, free of charge. Fill in the form, or just WhatsApp
-            us on {BUSINESS.telephoneDisplay}.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-12 lg:gap-20 items-stretch">
-          <ContactForm />
-          <ContactSidebar />
-        </div>
-
-        <div className="mt-12 flex items-center gap-6 text-[10px] font-bold uppercase tracking-widest text-gray-600">
-          <span>Follow Us</span>
-          {[
-            { name: "LinkedIn", href: "https://www.linkedin.com/company/the-brandsway/" },
-            { name: "X (Twitter)", href: "https://x.com/BrandsWay00/" },
-            { name: "Instagram", href: "https://www.instagram.com/thebrandsway/" },
-            { name: "Facebook", href: "https://www.facebook.com/Thebrandsway" },
-          ].map((link) => (
-            <a key={link.name} href={link.href} target="_blank" rel="noopener noreferrer" className="inline-block py-3 text-gray-900 hover:text-[#C61407] transition-colors">
-              {link.name}
-            </a>
-          ))}
-        </div>
-      </section>
+      <main className="bg-paper pb-24 lg:pb-32">
+        <PageHero
+          tag="Contact"
+          title="Let's talk about"
+          fade="your growth."
+          intro={`Tell us about your brand and we'll reply with an honest, free audit. Or just WhatsApp us on ${BUSINESS.telephoneDisplay}.`}
+          overlap
+        />
+        <section className="relative z-10 -mt-24 px-3 sm:px-5" aria-label="Contact form and details">
+          <div className="mx-auto grid max-w-[1360px] items-stretch gap-12 rounded-[28px] bg-white px-6 py-12 sm:px-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16 lg:px-16 lg:py-16">
+            <ContactForm />
+            <ContactSidebar />
+          </div>
+        </section>
+      </main>
     </>
   );
 };

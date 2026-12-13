@@ -1,9 +1,13 @@
 # The BrandsWay: Apache config for GoDaddy hosting.
 # Each page is prerendered to its own HTML file at build time (scripts/prerender.mjs):
-#   /about-us -> about-us.html    /blog/<slug> -> blog/<slug>.html
+#   /about-us -> about-us.html    /blog/<slug> -> blog/<slug>.html    /services/<name> -> services/<name>.html
 # Unknown URLs get 404.html with a real 404 status (audit SEO-04).
 
 ErrorDocument 404 /404.html
+
+# /services is a page (services.html) AND a folder (services/<name>.html). Without this,
+# Apache would answer /services with a 301 to /services/ before our rules run.
+DirectorySlash Off
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
@@ -17,7 +21,6 @@ ErrorDocument 404 /404.html
   RewriteRule ^pr-agency-aligarh/?$ /branding-agency-aligarh [R=301,L]
 
   # Trailing slash -> no slash, so each page has exactly one URL (matches the canonicals)
-  RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule ^(.+)/$ /$1 [R=301,L]
 
   # Direct requests for the .html files redirect to the clean URL, so /about-us.html doesn't duplicate /about-us.

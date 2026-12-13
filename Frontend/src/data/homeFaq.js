@@ -5,7 +5,7 @@ export const homePageFaqData = [
   {
     question: "What does The BrandsWay do?",
     answer:
-      "We're a growth marketing agency in Aligarh with five core services: social media marketing (reels, posts and page management), SEO and Google Business Profile, Meta and Google ads, branding and design, and AI and WhatsApp automation. We also build websites.",
+      "We're a growth marketing agency trusted by 120+ brands. We help with social media marketing (reels, posts and page management), SEO and Google Business Profile, Meta and Google ads, branding and design, and AI and WhatsApp automation. We also build websites.",
   },
   {
     question: "How soon will I see results?",
@@ -16,6 +16,11 @@ export const homePageFaqData = [
     question: "Is the ad budget included in your fee?",
     answer:
       "No. Ad spend is paid directly by you to Meta or Google from your own account, so you always see exactly what was spent. Our monthly fee covers planning, creatives, managing the ads and reporting.",
+  },
+  {
+    question: "Do you work with brands outside your city?",
+    answer:
+      "Yes. We partner with brands wherever they are. Planning, approvals and reporting run smoothly over WhatsApp and video calls, and shoots are planned around you.",
   },
   {
     question: "How long do I have to sign up for?",

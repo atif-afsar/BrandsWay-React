@@ -9,12 +9,13 @@ import SmoothScroll from "./Components/common/SmoothScroll";
 import WhatsAppFloat from "./Components/common/WhatsAppFloat";
 import TermsAndConditions from "./Components/common/TermsAndConditions";
 import PrivacyPolicy from "./Components/common/PrivacyPolicy";
-import { Home, About, Portfolio, Insights, BlogDetail, Contact, Pricing, SeoServiceLanding, NotFound } from "./routes/pages";
+import { Home, About, Portfolio, Insights, BlogDetail, Contact, Pricing, SeoServiceLanding, Services, ServicePage, NotFound } from "./routes/pages";
+import { GLOBAL_SERVICE_PATHS } from "./data/globalServices";
 
 const App = () => {
   // No intro loader (audit UI-03): every page is prerendered, so content is visible immediately.
   return (
-    <div className="bg-[#FAF9F6] min-h-screen">
+    <div className="bg-paper min-h-screen">
       <MotionConfig reducedMotion="user">
           <LazyMotion features={domAnimation}>
             <SmoothScroll>
@@ -31,6 +32,10 @@ const App = () => {
                   <Route path="/blog/:slug" element={<BlogDetail />} />
                   <Route path="/contact-us" element={<Contact />} />
                   <Route path="/pricing" element={<Pricing />} />
+                  <Route path="/services" element={<Services />} />
+                  {GLOBAL_SERVICE_PATHS.map((path) => (
+                    <Route key={path} path={path} element={<ServicePage />} />
+                  ))}
                   {Object.entries(LANDING_REDIRECTS).map(([from, to]) => (
                     <Route key={from} path={from} element={<Navigate to={to} replace />} />
                   ))}
