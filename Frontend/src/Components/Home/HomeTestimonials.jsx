@@ -32,7 +32,7 @@ export default function HomeTestimonials() {
                 <span className="block font-medium">{t.person}</span>
                 <span className="block text-sm text-white/50">{t.role}</span>
               </span>
-              {c.logo && <img src={c.logo} alt={`${c.name} logo`} width="44" height="44" loading="lazy" className="ml-2 h-11 w-11 rounded-full object-cover" />}
+              {c.logo && <img src={c.logo} alt={`${c.name} logo`} width="44" height="44" loading="lazy" className="ml-2 h-12 w-12 rounded-xl bg-white object-contain p-1" />}
             </figcaption>
           </figure>
           <div className="mt-12 flex items-center justify-between gap-6">

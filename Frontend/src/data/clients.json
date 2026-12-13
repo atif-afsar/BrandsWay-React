@@ -6,7 +6,7 @@
     "filter": "Food",
     "instagram": "https://www.instagram.com/barkaasaligarh/",
     "website": null,
-    "logo": null,
+    "logo": "/clients/barkaas.webp",
     "services": [
       "Social Media",
       "Branding & Design"
@@ -51,7 +51,7 @@
     "filter": "Education",
     "instagram": "https://www.instagram.com/islamicmissionschoolaligarh/",
     "website": "https://www.islamicmissionschool.org/",
-    "logo": null,
+    "logo": "/clients/islamic-mission-school.webp",
     "services": [
       "Website",
       "Social Media",
@@ -81,7 +81,7 @@
     "filter": "Education",
     "instagram": "https://www.instagram.com/gravityclassesaligarh/",
     "website": null,
-    "logo": null,
+    "logo": "/clients/gravity-classes.webp",
     "services": [
       "Social Media",
       "Performance Marketing"
@@ -109,7 +109,7 @@
     "filter": "Education",
     "instagram": "https://www.instagram.com/yasiraliclasses/",
     "website": "https://www.yasiraliclasses.in/",
-    "logo": null,
+    "logo": "/clients/yasir-ali-classes.webp",
     "services": [
       "Website",
       "Social Media"
@@ -135,7 +135,7 @@
     "filter": "Education",
     "instagram": "https://www.instagram.com/ribat_residential_academy/",
     "website": null,
-    "logo": null,
+    "logo": "/clients/ribat-residential-academy.webp",
     "services": [
       "Social Media"
     ],
@@ -160,7 +160,7 @@
     "filter": "Fashion",
     "instagram": "https://www.instagram.com/cff_chaudharyfashionflare/",
     "website": null,
-    "logo": null,
+    "logo": "/clients/chaudhary-fashion-flare.webp",
     "services": [
       "Social Media"
     ],
@@ -176,7 +176,8 @@
       "photo": ""
     },
     "approvedByClient": true,
-    "featured": false
+    "featured": false,
+    "logoShape": "circle"
   },
   {
     "slug": "mehdi-hasan-tailors",
@@ -185,7 +186,7 @@
     "filter": "Fashion",
     "instagram": null,
     "website": "https://mehdihasantailors.com/",
-    "logo": null,
+    "logo": "/clients/mehdi-hasan-tailors.webp",
     "services": [
       "Website",
       "Social Media"
@@ -224,7 +225,7 @@
     "filter": "Food",
     "instagram": "https://www.instagram.com/atul.dairy/",
     "website": null,
-    "logo": null,
+    "logo": "/clients/atul-dairy.webp",
     "services": [
       "Social Media"
     ],
@@ -249,7 +250,7 @@
     "filter": "Healthcare",
     "instagram": "https://www.instagram.com/faircare.labs/",
     "website": null,
-    "logo": null,
+    "logo": "/clients/faircare-labs.webp",
     "services": [
       "Social Media"
     ],
@@ -274,7 +275,7 @@
     "filter": "Fashion",
     "instagram": null,
     "website": "https://www.velisqa.com/",
-    "logo": null,
+    "logo": "/clients/velisqa.webp",
     "services": [
       "Website"
     ],

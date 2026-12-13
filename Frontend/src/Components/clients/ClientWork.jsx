@@ -18,7 +18,7 @@ export default function ClientWork({ client, headingId = "client-work-heading" }
     <section className="max-w-5xl mx-auto px-6 mb-16" aria-labelledby={headingId}>
       <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-muted mb-4">Client work</p>
       <div className="mb-3 flex items-center gap-4">
-        {client.logo && <img src={client.logo} alt={`${client.name} logo`} width="56" height="56" loading="lazy" className="h-14 w-14 rounded-full object-cover ring-1 ring-ink/10" />}
+        {client.logo && <img src={client.logo} alt={`${client.name} logo`} width="56" height="56" loading="lazy" className="h-16 w-16 rounded-2xl bg-white object-contain p-1.5 ring-1 ring-ink/10" />}
         <h2 id={headingId} className="text-[28px] sm:text-[36px] font-light tracking-[-0.03em] text-ink">
           {client.industry}
         </h2>
