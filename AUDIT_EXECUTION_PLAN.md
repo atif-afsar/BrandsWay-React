@@ -2,6 +2,8 @@
 
 Source: `BrandsWay_Website_Audit_Dec2026.md` / `.pdf` (same content). Fix IDs below match the audit.
 
+**Status (13 Dec 2026):** Phases 0–8 are done on branch `audit-fixes`. What's left is the owner's review, the upload and Search Console. See `LAUNCH_CHECKLIST.md`.
+
 ## Decisions (confirmed by owner, 13 Dec 2026)
 
 | Question | Decision |

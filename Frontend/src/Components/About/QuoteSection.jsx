@@ -5,7 +5,7 @@ export default function QuoteSection() {
   return (
     <section className="bg-[#B11206] px-5 py-16 text-white sm:px-8 md:py-20" aria-labelledby="founder-note-heading">
       <figure className="mx-auto max-w-4xl text-center">
-        <h2 id="founder-note-heading" className="mb-6 text-xs font-bold uppercase tracking-[0.3em] text-white/60">
+        <h2 id="founder-note-heading" className="mb-6 text-xs font-bold uppercase tracking-[0.3em] text-white/85">
           A note from our founder
         </h2>
         <blockquote className="text-2xl font-medium italic leading-snug tracking-tight md:text-4xl">
@@ -22,7 +22,7 @@ export default function QuoteSection() {
             className="h-24 w-24 rounded-full bg-white/10 object-cover object-top"
           />
           <span className="mt-4 text-xl font-bold tracking-wider">Yasir Ali</span>
-          <span className="text-sm uppercase tracking-widest text-white/70">Founder, The BrandsWay</span>
+          <span className="text-sm uppercase tracking-widest text-white/90">Founder, The BrandsWay</span>
         </figcaption>
       </figure>
     </section>

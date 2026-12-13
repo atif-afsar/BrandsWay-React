@@ -47,7 +47,7 @@ const TermsAndConditions = () => {
         <motion.div 
           className="mb-20 text-center lg:text-left"
         >
-          <span className="text-[#C61407] uppercase tracking-[0.3em] text-[10px] font-bold mb-4 block">
+          <span className="text-[#FF6B5E] uppercase tracking-[0.3em] text-[10px] font-bold mb-4 block">
             Legal
           </span>
           <h1 className="text-4xl md:text-6xl font-medium font-black tracking-tight mb-6">

@@ -45,7 +45,7 @@ const Contact = () => {
           <ContactSidebar />
         </div>
 
-        <div className="mt-12 flex items-center gap-6 text-[10px] font-bold uppercase tracking-widest text-gray-400">
+        <div className="mt-12 flex items-center gap-6 text-[10px] font-bold uppercase tracking-widest text-gray-600">
           <span>Follow Us</span>
           {[
             { name: "LinkedIn", href: "https://www.linkedin.com/company/the-brandsway/" },

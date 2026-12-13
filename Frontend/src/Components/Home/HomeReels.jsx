@@ -46,7 +46,7 @@ export default function HomeReels() {
   return (
     <section className="bg-[#0F1115] py-20 lg:py-28 text-white" aria-labelledby="home-reels-heading">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-        <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.25em] text-[#C61407]">Reels we shot</p>
+        <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.25em] text-[#FF6B5E]">Reels we shot</p>
         <h2 id="home-reels-heading" className="mb-4 font-['Syne',_sans-serif] text-4xl font-bold tracking-tight md:text-5xl">
           Shot, edited and posted by our team
         </h2>

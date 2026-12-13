@@ -14,7 +14,7 @@ const ContactSidebar = () => {
         <div className="space-y-3">
           <div className="flex items-center gap-2 text-[#C61407]">
             <MapPin size={18} />
-            <h4 className="font-bold text-sm">Office</h4>
+            <h2 className="font-bold text-sm">Office</h2>
           </div>
           <p className="text-sm text-gray-500 leading-relaxed">
             {addressLines().map((line) => (
@@ -29,7 +29,7 @@ const ContactSidebar = () => {
         <div className="space-y-3">
           <div className="flex items-center gap-2 text-[#C61407]">
             <Mail size={18} />
-            <h4 className="font-bold text-sm">Contact</h4>
+            <h2 className="font-bold text-sm">Contact</h2>
           </div>
           <p className="text-sm text-gray-500 leading-relaxed">
             <a href={`mailto:${BUSINESS.email}`} className="hover:text-[#C61407] transition-colors">{BUSINESS.email}</a><br />
@@ -63,8 +63,8 @@ const ContactSidebar = () => {
       {/* Live Call CTA */}
       <div className="bg-[#C61407] p-8 rounded-3xl text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl shadow-red-500/20">
         <div className="text-center md:text-left">
-          <h4 className="text-lg font-bold mb-1">Prefer to talk?</h4>
-          <p className="text-white/80 text-xs">Message us on WhatsApp and pick a time that suits you for a short call.</p>
+          <h2 className="text-lg font-bold mb-1">Prefer to talk?</h2>
+          <p className="text-white text-xs">Message us on WhatsApp and pick a time that suits you for a short call.</p>
         </div>
         <motion.a 
           href={waHref("Hi BrandsWay, I'd like to schedule a short call about my business.")}

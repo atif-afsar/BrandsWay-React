@@ -34,7 +34,7 @@ const labelClass = 'text-[11px] font-bold uppercase tracking-widest text-gray-50
 const Field = ({ id, label, optional, children }) => (
   <div className="space-y-2">
     <label htmlFor={id} className={labelClass}>
-      {label} {optional ? <span className="normal-case tracking-normal font-medium text-gray-400">(optional)</span> : null}
+      {label} {optional ? <span className="normal-case tracking-normal font-medium text-gray-500">(optional)</span> : null}
     </label>
     {children}
   </div>

@@ -10,7 +10,7 @@ export default function HomeCta() {
         <div className="grid items-center gap-10 lg:grid-cols-[1.3fr_1fr]">
           <div>
             <h2 id="home-cta-heading" className="font-['Syne',_sans-serif] text-4xl font-bold leading-tight tracking-tight md:text-5xl">
-              Get your free <span className="text-[#C61407]">marketing check-up</span>
+              Get your free <span className="text-[#FF6B5E]">marketing check-up</span>
             </h2>
             <p className="mt-5 max-w-xl text-lg text-gray-400">
               Send us your Instagram or Google profile. We'll tell you honestly what's working, what isn't, and what we'd do first. No obligation.

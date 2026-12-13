@@ -57,12 +57,12 @@ const PrivacyPolicy = () => {
           >
             <div className="flex items-center gap-4 mb-6">
               <span className="h-[1px] w-12 bg-[#C61407]" />
-              <span className="text-[#C61407] uppercase tracking-[0.4em] text-[10px] font-black">
+              <span className="text-[#FF6B5E] uppercase tracking-[0.4em] text-[10px] font-black">
                 Updated December 2026
               </span>
             </div>
             <h1 className="text-5xl md:text-7xl font-black tracking-tighter mb-8 italic">
-              Privacy<span className="inline-block w-3"></span><span className="text-gray-600 font-medium not-italic">Policy.</span>
+              Privacy<span className="inline-block w-3"></span><span className="text-gray-400 font-medium not-italic">Policy.</span>
             </h1>
             <p className="text-gray-400 text-lg max-w-2xl leading-relaxed font-light">
               What we collect when you contact The BrandsWay, why we need it,
@@ -79,14 +79,14 @@ const PrivacyPolicy = () => {
               className="group"
             >
               <div className="flex items-baseline gap-4 mb-4">
-                <span className="text-xs font-bold text-[#C61407] font-mono">{item.id}</span>
-                <span className="text-[10px] uppercase tracking-widest text-gray-500 font-bold">
+                <span className="text-xs font-bold text-[#FF6B5E] font-mono">{item.id}</span>
+                <span className="text-[10px] uppercase tracking-widest text-gray-400 font-bold">
                   {item.category}
                 </span>
               </div>
-              <h3 className="text-2xl font-medium mb-4 group-hover:translate-x-2 transition-transform duration-300">
+              <h2 className="text-2xl font-medium mb-4 group-hover:translate-x-2 transition-transform duration-300">
                 {item.title}
-              </h3>
+              </h2>
               <p className="text-gray-400 leading-relaxed font-light text-sm md:text-base">
                 {item.content}
               </p>

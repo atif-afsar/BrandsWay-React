@@ -35,9 +35,9 @@ const FooterSection = ({ title, links }) => {
         onClick={() => setOpen(o => !o)}
         className="flex items-center justify-between w-full py-4 sm:py-0 sm:mb-6 sm:cursor-default focus:outline-none"
       >
-        <h4 className="text-white text-xs uppercase tracking-[0.3em] font-bold">
+        <h2 className="text-white text-xs uppercase tracking-[0.3em] font-bold">
           {title}
-        </h4>
+        </h2>
         {/* Chevron — mobile only */}
         <motion.span
           animate={{ rotate: open ? 180 : 0 }}
@@ -104,7 +104,7 @@ const Footer = () => {
 
           {/* BRAND COLUMN */}
           <div className="sm:col-span-2 lg:col-span-5 flex flex-col gap-4 pb-6 sm:pb-0 border-b border-white/5 sm:border-none">
-            <img src="/logo/brandsway.webp" alt="The BrandsWay logo" loading="lazy" width="96" height="96" sizes="96px" className="h-24 w-24" />
+            <img src="/logo/brandsway.webp" alt="The BrandsWay logo" loading="lazy" width="96" height="90" className="h-auto w-24" />
             <p className="text-gray-400 text-sm leading-relaxed max-w-sm">
               Social media, SEO, ads, branding and automation for businesses in Aligarh.
             </p>
@@ -160,11 +160,11 @@ const Footer = () => {
 
         {/* ── BOTTOM BAR ── */}
         <div className="flex flex-col sm:flex-row justify-between items-center gap-3 sm:gap-6">
-          <div className="text-gray-600 text-[10px] uppercase tracking-widest text-center sm:text-left">
+          <div className="text-gray-400 text-[10px] uppercase tracking-widest text-center sm:text-left">
             © {new Date().getFullYear()} The BrandsWay, Aligarh. All rights reserved.
           </div>
           <div className="text-gray-400 text-xs font-medium italic">
-            Real enquiries. <span className="text-[#C61407]">Honest reports.</span>
+            Real enquiries. <span className="text-[#FF6B5E]">Honest reports.</span>
           </div>
         </div>
 
