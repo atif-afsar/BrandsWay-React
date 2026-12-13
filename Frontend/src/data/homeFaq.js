@@ -1,30 +1,30 @@
 /**
- * Homepage FAQ copy — single source for visible FAQ + FAQPage JSON-LD (must stay in sync).
+ * Homepage FAQ (audit B5 #9). One source for the visible FAQ and the FAQPage JSON-LD.
  */
 export const homePageFaqData = [
   {
-    question: "What services does The BrandsWay offer in Aligarh?",
+    question: "What does The BrandsWay do?",
     answer:
-      "Five core services: social media marketing (reels, posts and page management), SEO and Google Business Profile, Meta and Google ads, branding and design, and AI and WhatsApp automation. We also build websites. Every plan comes with a simple monthly report.",
+      "We're a growth marketing agency in Aligarh with five core services: social media marketing (reels, posts and page management), SEO and Google Business Profile, Meta and Google ads, branding and design, and AI and WhatsApp automation. We also build websites.",
   },
   {
-    question: "Why choose The BrandsWay as a marketing agency in Aligarh?",
+    question: "How soon will I see results?",
     answer:
-      "We prioritize measurable outcomes, clear reporting, and creative that fits your brand. Our team is used to local buyer behavior in Aligarh while using playbooks that scale when you expand beyond the city.",
+      "Your pages will look more active and professional within the first month. Enquiries from ads can start in the first few weeks. Steady growth from content and local SEO usually builds over two to three months, which is why we plan in 90-day blocks.",
   },
   {
-    question: "Do you offer SEO and Google Ads together?",
+    question: "Is the ad budget included in your fee?",
     answer:
-      "Yes. Search ads can capture intent immediately while SEO compounds over time. We align landing pages, tracking, and messaging so both channels reinforce each other.",
+      "No. Ad spend is paid directly by you to Meta or Google from your own account, so you always see exactly what was spent. Our monthly fee covers planning, creatives, managing the ads and reporting.",
   },
   {
-    question: "How long does it take to see results?",
+    question: "How long do I have to sign up for?",
     answer:
-      "Most campaigns show directional performance within 30 days, with stronger signal clarity after 60–90 days as creative and targeting mature.",
+      "We recommend at least three months, because the first month is mostly set-up and learning. We'll agree the term with you before we start, and you can move between plans from the next month.",
   },
   {
-    question: "Do you work with startups and local shops?",
+    question: "What do you need from me to get started?",
     answer:
-      "Yes. We build modular plans for early-stage teams and single-location businesses, then expand scope as your pipeline and capacity grow.",
+      "A short kick-off call, access to your social pages and ad accounts, your logo and any photos you already have, and one person who can approve content quickly. We handle the rest.",
   },
 ];

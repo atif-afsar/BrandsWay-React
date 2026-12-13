@@ -15,13 +15,13 @@
     "reels": [
       {
         "video": "/videos/reel-05.mp4",
-        "poster": null,
+        "poster": "/videos/posters/reel-05.webp",
         "title": "Authentic flavours & hygiene",
         "instagramUrl": "https://www.instagram.com/reel/DaSGda9TL4t/"
       },
       {
         "video": "/videos/reel-07.mp4",
-        "poster": null,
+        "poster": "/videos/posters/reel-07.webp",
         "title": "Barkaas Mandi story",
         "instagramUrl": "https://www.instagram.com/reel/DbnfO9uK1zm/"
       }
@@ -194,13 +194,13 @@
     "reels": [
       {
         "video": "/videos/reel-02.mp4",
-        "poster": null,
+        "poster": "/videos/posters/reel-02.webp",
         "title": "Draped in tradition",
         "instagramUrl": ""
       },
       {
         "video": "/videos/reel-06.mp4",
-        "poster": null,
+        "poster": "/videos/posters/reel-06.webp",
         "title": "Style that speaks",
         "instagramUrl": ""
       }

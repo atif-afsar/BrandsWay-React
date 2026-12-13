@@ -37,7 +37,7 @@ export const BLOG_SLUGS = [
  * Paths are relative to Frontend/. Service landing pages share "landing".
  */
 export const SITEMAP_SOURCES = {
-  "/": ["src/Pages/Home.jsx", "src/Components/Home"],
+  "/": ["src/Pages/Home.jsx", "src/Components/Home", "src/data/clients.json", "src/data/pricing.js", "src/data/homeFaq.js"],
   "/about-us": ["src/Pages/About.jsx", "src/Components/About"],
   "/portfolio": ["src/Pages/Portfolio.jsx", "src/Components/portfolio", "src/data/webProjects.js", "src/data/graphics.js", "src/data/reels.js"],
   "/insights": ["src/Pages/Insights.jsx", "src/Components/Insights", "src/utils/blogData.jsx", "src/utils/localSeoBlogPosts.js"],
