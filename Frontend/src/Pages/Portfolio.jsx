@@ -11,6 +11,7 @@ import PortfolioHero from "../Components/portfolio/PortfolioHero";
 import PortfolioFilters from "../Components/portfolio/PortfolioFilters";
 import PortfolioGrid from "../Components/portfolio/PortfolioGrid";
 import PortfolioCTA from "../Components/portfolio/PortfolioCTA";
+import ClientStrip from "../Components/clients/ClientStrip";
 
 export default function Portfolio() {
   const [activeCategory, setActiveCategory] = useState("ALL");
@@ -47,6 +48,7 @@ export default function Portfolio() {
 
       <PortfolioGrid activeCategory={activeCategory} />
 
+      <ClientStrip />
       <PortfolioCTA />
     </div>
   );

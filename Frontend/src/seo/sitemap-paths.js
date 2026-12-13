@@ -1,3 +1,5 @@
+import { LANDING_PAGE_ORDER } from "../data/landingPages.data.js";
+
 /**
  * Every indexable route. scripts/prerender.mjs renders each one to static HTML and lists it in sitemap.xml.
  * When adding a page or blog post, add it here too (blog slugs mirror src/utils/blogData.jsx).
@@ -8,15 +10,10 @@ export const STATIC_SITEMAP_PATHS = [
   "/portfolio",
   "/insights",
   "/contact-us",
+  "/pricing",
   "/privacy-policy",
   "/terms-and-condition",
-  "/digital-marketing-agency-aligarh",
-  "/seo-company-aligarh",
-  "/website-development-company-aligarh",
-  "/social-media-marketing-aligarh",
-  "/google-ads-agency-aligarh",
-  "/branding-agency-aligarh",
-  "/pr-agency-aligarh",
+  ...LANDING_PAGE_ORDER,
 ];
 
 /** Blog post slugs — mirror `slug` field on each entry in blogData.jsx */
@@ -45,7 +42,8 @@ export const SITEMAP_SOURCES = {
   "/portfolio": ["src/Pages/Portfolio.jsx", "src/Components/portfolio", "src/data/webProjects.js", "src/data/graphics.js", "src/data/reels.js"],
   "/insights": ["src/Pages/Insights.jsx", "src/Components/Insights", "src/utils/blogData.jsx", "src/utils/localSeoBlogPosts.js"],
   "/contact-us": ["src/Pages/Contact.jsx", "src/Components/contact"],
+  "/pricing": ["src/Pages/Pricing.jsx", "src/data/pricing.js"],
   "/privacy-policy": ["src/Components/common/PrivacyPolicy.jsx"],
   "/terms-and-condition": ["src/Components/common/TermsAndConditions.jsx"],
-  landing: ["src/data/landingPages.data.js", "src/Pages/SeoServiceLanding.jsx"],
+  landing: ["src/data/landingPages.data.js", "src/Pages/SeoServiceLanding.jsx", "src/data/clients.json"],
 };

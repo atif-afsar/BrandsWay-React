@@ -70,8 +70,8 @@ function HomeLocalGrowthComponent() {
                   SEO tailored to Aligarh search intent
                 </Link>{" "}
                 to targeted{" "}
-                <Link to="/google-ads-agency-aligarh" className="font-semibold text-black underline underline-offset-4 hover:text-[#C61407] transition-colors">
-                  Google Ads campaigns
+                <Link to="/performance-marketing-agency-aligarh" className="font-semibold text-black underline underline-offset-4 hover:text-[#C61407] transition-colors">
+                  Meta &amp; Google ad campaigns
                 </Link>{" "}
                 and high-converting{" "}
                 <Link to="/social-media-marketing-aligarh" className="font-semibold text-black underline underline-offset-4 hover:text-[#C61407] transition-colors">

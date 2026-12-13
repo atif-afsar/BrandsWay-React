@@ -1,4 +1,5 @@
 import { BUSINESS, SITE_ORIGIN } from "./business.js";
+import { CORE_SERVICES, EXTRA_SERVICES } from "../data/services.js";
 
 /** @type {(graphs: object[]) => string} */
 export function jsonLdStringify(graphs) {
@@ -77,56 +78,12 @@ export function localBusinessSchema() {
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Growth services — Aligarh",
-      itemListElement: [
-        {
+      itemListElement: [...CORE_SERVICES, ...EXTRA_SERVICES]
+        .filter((svc) => svc.path)
+        .map((svc) => ({
           "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Digital marketing",
-            url: `${SITE_ORIGIN}/digital-marketing-agency-aligarh`,
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "SEO & local SEO",
-            url: `${SITE_ORIGIN}/seo-company-aligarh`,
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Website development",
-            url: `${SITE_ORIGIN}/website-development-company-aligarh`,
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Social media marketing",
-            url: `${SITE_ORIGIN}/social-media-marketing-aligarh`,
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Google Ads",
-            url: `${SITE_ORIGIN}/google-ads-agency-aligarh`,
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Branding",
-            url: `${SITE_ORIGIN}/branding-agency-aligarh`,
-          },
-        },
-      ],
+          itemOffered: { "@type": "Service", name: svc.name, url: `${SITE_ORIGIN}${svc.path}` },
+        })),
     },
   };
 }
@@ -154,14 +111,26 @@ export function faqPageSchema(faqs) {
   };
 }
 
-export function serviceSchemaForPage({ name, description, url }) {
+export function serviceSchemaForPage({ name, description, url, serviceType, lowPrice }) {
   return {
     "@type": "Service",
+    "@id": `${url}#service`,
     name,
+    ...(serviceType ? { serviceType } : {}),
     description,
     provider: { "@id": `${SITE_ORIGIN}/#localbusiness` },
     areaServed: BUSINESS.areaServed,
     url,
+    ...(lowPrice
+      ? {
+          offers: {
+            "@type": "AggregateOffer",
+            priceCurrency: "INR",
+            lowPrice,
+            url: `${SITE_ORIGIN}/pricing`,
+          },
+        }
+      : {}),
   };
 }
 

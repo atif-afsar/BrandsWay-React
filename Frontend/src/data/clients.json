@@ -1,0 +1,295 @@
+[
+  {
+    "slug": "barkaas",
+    "name": "Barkaas Aligarh",
+    "industry": "Restaurant",
+    "filter": "Food",
+    "instagram": "https://www.instagram.com/barkaasaligarh/",
+    "website": null,
+    "logo": null,
+    "services": [
+      "Social Media",
+      "Branding & Design"
+    ],
+    "summary": "Menu-launch reels and festive creatives for Barkaas Aligarh's Arabic mandi and mocktail menu.",
+    "reels": [
+      {
+        "video": "/videos/reel-05.mp4",
+        "poster": null,
+        "title": "Authentic flavours & hygiene",
+        "instagramUrl": "https://www.instagram.com/reel/DaSGda9TL4t/"
+      },
+      {
+        "video": "/videos/reel-07.mp4",
+        "poster": null,
+        "title": "Barkaas Mandi story",
+        "instagramUrl": "https://www.instagram.com/reel/DbnfO9uK1zm/"
+      }
+    ],
+    "websiteImage": null,
+    "gallery": [
+      "/portfolio/graphics/barkaas-iffa-mandi.jpg",
+      "/portfolio/graphics/barkaas-saudi-champagne.jpg",
+      "/portfolio/graphics/barkaas-mango-sunrise.jpg",
+      "/portfolio/graphics/barkaas-shorba.jpg",
+      "/portfolio/graphics/barkaas-rauge-fizz.jpg"
+    ],
+    "results": [],
+    "testimonial": {
+      "quote": "",
+      "person": "",
+      "role": "",
+      "photo": ""
+    },
+    "approvedByClient": true,
+    "featured": true
+  },
+  {
+    "slug": "islamic-mission-school",
+    "name": "Islamic Mission School Aligarh",
+    "industry": "Education (school)",
+    "filter": "Education",
+    "instagram": "https://www.instagram.com/islamicmissionschoolaligarh/",
+    "website": "https://www.islamicmissionschool.org/",
+    "logo": null,
+    "services": [
+      "Website",
+      "Social Media",
+      "Branding & Design"
+    ],
+    "summary": "School website plus admissions-season creatives for Islamic Mission School.",
+    "reels": [],
+    "websiteImage": "/portfolio/websites/ims.jpg",
+    "gallery": [
+      "/portfolio/graphics/ims-big-dreams.jpg",
+      "/portfolio/graphics/ims-sharp-mind.jpg"
+    ],
+    "results": [],
+    "testimonial": {
+      "quote": "",
+      "person": "",
+      "role": "",
+      "photo": ""
+    },
+    "approvedByClient": true,
+    "featured": true
+  },
+  {
+    "slug": "gravity-classes",
+    "name": "Gravity Classes Aligarh",
+    "industry": "Coaching (NEET / JEE)",
+    "filter": "Education",
+    "instagram": "https://www.instagram.com/gravityclassesaligarh/",
+    "website": null,
+    "logo": null,
+    "services": [
+      "Social Media",
+      "Performance Marketing"
+    ],
+    "summary": "Results announcements and admissions creatives for a NEET and JEE coaching institute.",
+    "reels": [],
+    "websiteImage": null,
+    "gallery": [
+      "/portfolio/graphics/gravity-neet.jpg"
+    ],
+    "results": [],
+    "testimonial": {
+      "quote": "",
+      "person": "",
+      "role": "",
+      "photo": ""
+    },
+    "approvedByClient": true,
+    "featured": true
+  },
+  {
+    "slug": "yasir-ali-classes",
+    "name": "Yasir Ali Classes",
+    "industry": "Coaching",
+    "filter": "Education",
+    "instagram": "https://www.instagram.com/yasiraliclasses/",
+    "website": "https://www.yasiraliclasses.in/",
+    "logo": null,
+    "services": [
+      "Website",
+      "Social Media"
+    ],
+    "summary": "Website and social media for a coaching institute.",
+    "reels": [],
+    "websiteImage": "/portfolio/websites/yasirali.jpg",
+    "gallery": [],
+    "results": [],
+    "testimonial": {
+      "quote": "",
+      "person": "",
+      "role": "",
+      "photo": ""
+    },
+    "approvedByClient": true,
+    "featured": false
+  },
+  {
+    "slug": "ribat-residential-academy",
+    "name": "Ribat Residential Academy",
+    "industry": "Education (school)",
+    "filter": "Education",
+    "instagram": "https://www.instagram.com/ribat_residential_academy/",
+    "website": null,
+    "logo": null,
+    "services": [
+      "Social Media"
+    ],
+    "summary": "",
+    "reels": [],
+    "websiteImage": null,
+    "gallery": [],
+    "results": [],
+    "testimonial": {
+      "quote": "",
+      "person": "",
+      "role": "",
+      "photo": ""
+    },
+    "approvedByClient": true,
+    "featured": false
+  },
+  {
+    "slug": "chaudhary-fashion-flare",
+    "name": "Chaudhary Fashion Flare",
+    "industry": "Fashion / retail",
+    "filter": "Fashion",
+    "instagram": "https://www.instagram.com/cff_chaudharyfashionflare/",
+    "website": null,
+    "logo": null,
+    "services": [
+      "Social Media"
+    ],
+    "summary": "",
+    "reels": [],
+    "websiteImage": null,
+    "gallery": [],
+    "results": [],
+    "testimonial": {
+      "quote": "",
+      "person": "",
+      "role": "",
+      "photo": ""
+    },
+    "approvedByClient": true,
+    "featured": false
+  },
+  {
+    "slug": "mehdi-hasan-tailors",
+    "name": "Mehdi Hasan Tailors",
+    "industry": "Fashion / tailoring",
+    "filter": "Fashion",
+    "instagram": null,
+    "website": "https://mehdihasantailors.com/",
+    "logo": null,
+    "services": [
+      "Website",
+      "Social Media"
+    ],
+    "summary": "Website and fashion reels for a bespoke tailoring house.",
+    "reels": [
+      {
+        "video": "/videos/reel-02.mp4",
+        "poster": null,
+        "title": "Draped in tradition",
+        "instagramUrl": ""
+      },
+      {
+        "video": "/videos/reel-06.mp4",
+        "poster": null,
+        "title": "Style that speaks",
+        "instagramUrl": ""
+      }
+    ],
+    "websiteImage": "/portfolio/websites/mehdihasan.jpg",
+    "gallery": [],
+    "results": [],
+    "testimonial": {
+      "quote": "",
+      "person": "",
+      "role": "",
+      "photo": ""
+    },
+    "approvedByClient": true,
+    "featured": false
+  },
+  {
+    "slug": "atul-dairy",
+    "name": "Atul Dairy",
+    "industry": "Food / dairy",
+    "filter": "Food",
+    "instagram": "https://www.instagram.com/atul.dairy/",
+    "website": null,
+    "logo": null,
+    "services": [
+      "Social Media"
+    ],
+    "summary": "",
+    "reels": [],
+    "websiteImage": null,
+    "gallery": [],
+    "results": [],
+    "testimonial": {
+      "quote": "",
+      "person": "",
+      "role": "",
+      "photo": ""
+    },
+    "approvedByClient": true,
+    "featured": false
+  },
+  {
+    "slug": "faircare-labs",
+    "name": "Faircare Labs",
+    "industry": "Healthcare / diagnostics",
+    "filter": "Healthcare",
+    "instagram": "https://www.instagram.com/faircare.labs/",
+    "website": null,
+    "logo": null,
+    "services": [
+      "Social Media"
+    ],
+    "summary": "",
+    "reels": [],
+    "websiteImage": null,
+    "gallery": [],
+    "results": [],
+    "testimonial": {
+      "quote": "",
+      "person": "",
+      "role": "",
+      "photo": ""
+    },
+    "approvedByClient": true,
+    "featured": false
+  },
+  {
+    "slug": "velisqa",
+    "name": "Velisqa",
+    "industry": "Jewellery e-commerce",
+    "filter": "Fashion",
+    "instagram": null,
+    "website": "https://www.velisqa.com/",
+    "logo": null,
+    "services": [
+      "Website"
+    ],
+    "summary": "A premium e-commerce website for a modern jewellery brand.",
+    "reels": [],
+    "websiteImage": "/portfolio/websites/velisqa.jpg",
+    "gallery": [],
+    "results": [],
+    "testimonial": {
+      "quote": "",
+      "person": "",
+      "role": "",
+      "photo": ""
+    },
+    "approvedByClient": true,
+    "featured": false
+  }
+]

@@ -1,20 +1,26 @@
 import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
-import {
-  Code, PenTool, Layout, Share2, Search, Mail, Smartphone, CreditCard, ArrowUpRight
-} from 'lucide-react';
+import { Code, Share2, Search, Target, Palette, Bot, ArrowUpRight } from 'lucide-react';
+import { CORE_SERVICES, EXTRA_SERVICES } from '../../data/services';
 
-const services = [
-  { title: "Web Development", desc: "High-performance, scalable websites built with modern frameworks.", icon: Code, tag: "01", to: "/website-development-company-aligarh" },
-  { title: "Content Creation", desc: "Compelling storytelling that captures attention and drives engagement.", icon: PenTool, tag: "02", to: "/digital-marketing-agency-aligarh" },
-  { title: "Graphic Designing", desc: "Visual identities that define your brand and stand out in the noise.", icon: Layout, tag: "03", to: "/branding-agency-aligarh" },
-  { title: "Social Media", desc: "Strategic management to grow your community across all platforms.", icon: Share2, tag: "04", to: "/social-media-marketing-aligarh" },
-  { title: "SEO Services", desc: "Data-driven optimization to dominate search engine rankings.", icon: Search, tag: "05", to: "/seo-company-aligarh" },
-  { title: "Email Marketing", desc: "Personalized campaigns that convert leads into loyal customers.", icon: Mail, tag: "06", to: "/digital-marketing-agency-aligarh" },
-  { title: "App Development", desc: "Intuitive mobile experiences designed for iOS and Android.", icon: Smartphone, tag: "07", to: "/website-development-company-aligarh" },
-  { title: "Payment Solutions", desc: "Seamless gateway integrations for secure global transactions.", icon: CreditCard, tag: "08", to: "/digital-marketing-agency-aligarh" },
-];
+// The 5 core services (audit B3) plus websites, from the same list as the navbar and footer.
+const DETAILS = {
+  social: { icon: Share2, desc: "Reels, posts, shoots and page management that turn followers into enquiries." },
+  seo: { icon: Search, desc: "Google Business Profile, reviews and website SEO so people nearby find you first." },
+  performance: { icon: Target, desc: "Meta and Google ads for leads, with a clear cost per lead every month." },
+  branding: { icon: Palette, desc: "Logo, identity, print and social templates that make you look premium." },
+  automation: { icon: Bot, desc: "Instant WhatsApp and Instagram replies, lead capture and follow-ups, 24/7." },
+  website: { icon: Code, desc: "Fast, mobile-friendly websites, as a one-time project or add-on." },
+};
+
+const services = [...CORE_SERVICES, ...EXTRA_SERVICES].map((svc, i) => ({
+  title: svc.name,
+  desc: DETAILS[svc.key].desc,
+  icon: DETAILS[svc.key].icon,
+  tag: String(i + 1).padStart(2, '0'),
+  to: svc.path,
+}));
 
 const ServiceCard = ({ service, index }) => {
   const Icon = service.icon;
@@ -258,7 +264,7 @@ const MobileSection = () => (
         Marketing<span className="text-[#C61407]"> Services</span>
       </motion.h2>
       <p className="mt-3 text-sm text-gray-400 max-w-xs" style={{ fontFamily: '"Sora", sans-serif' }}>
-        Everything you need to grow your brand online.
+        Five services, one local team, one clear monthly report.
       </p>
     </div>
 

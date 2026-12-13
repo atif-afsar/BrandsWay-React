@@ -259,8 +259,8 @@ const BlogDetail = () => {
               SEO company in Aligarh
             </Link>
             ,{" "}
-            <Link to="/google-ads-agency-aligarh" className="text-[#C61407] font-semibold hover:underline">
-              Google Ads agency
+            <Link to="/performance-marketing-agency-aligarh" className="text-[#C61407] font-semibold hover:underline">
+              performance marketing
             </Link>
             ,{" "}
             <Link to="/social-media-marketing-aligarh" className="text-[#C61407] font-semibold hover:underline">

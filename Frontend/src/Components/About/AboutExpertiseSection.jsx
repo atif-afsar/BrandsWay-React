@@ -45,9 +45,9 @@ const services = [
   },
   {
     icon: BarChart3,
-    title: "Google Ads",
-    desc: "Disciplined paid search and performance campaigns with reporting leadership can act on.",
-    path: "/google-ads-agency-aligarh",
+    title: "Performance Marketing",
+    desc: "Meta and Google ad campaigns built for leads, with a clear cost-per-lead in every report.",
+    path: "/performance-marketing-agency-aligarh",
   },
   {
     icon: Palette,

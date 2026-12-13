@@ -37,5 +37,6 @@ export const Portfolio = definePage(() => import("../Pages/Portfolio"));
 export const Insights = definePage(() => import("../Pages/Insights"));
 export const BlogDetail = definePage(() => import("../Pages/BlogDetail"));
 export const Contact = definePage(() => import("../Pages/Contact"));
+export const Pricing = definePage(() => import("../Pages/Pricing"));
 export const SeoServiceLanding = definePage(() => import("../Pages/SeoServiceLanding"));
 export const NotFound = definePage(() => import("../Pages/NotFound"));

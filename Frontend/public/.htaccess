@@ -13,6 +13,8 @@ ErrorDocument 404 /404.html
   RewriteRule ^home/?$ / [R=301,L]
   RewriteRule ^our-work/?$ /portfolio [R=301,L]
   RewriteRule ^blog/?$ /insights [R=301,L]
+  RewriteRule ^google-ads-agency-aligarh/?$ /performance-marketing-agency-aligarh [R=301,L]
+  RewriteRule ^pr-agency-aligarh/?$ /branding-agency-aligarh [R=301,L]
 
   # Trailing slash -> no slash, so each page has exactly one URL (matches the canonicals)
   RewriteCond %{REQUEST_FILENAME} !-d

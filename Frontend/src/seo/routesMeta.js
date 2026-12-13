@@ -7,7 +7,7 @@ export const PAGE_META = {
   home: {
     title: "Digital Marketing Agency in Aligarh | The BrandsWay",
     description:
-      "Social media, SEO, ads, branding & AI automation for Aligarh businesses. Clear plans from ₹12,000/month. Real results, honest reports.",
+      "Social media, SEO, ads, branding & AI automation for Aligarh businesses. Clear plans from ₹8,000/month. Real results, honest reports.",
     canonicalPath: "/",
   },
   about: {
@@ -21,6 +21,12 @@ export const PAGE_META = {
     description:
       "Visit us at Grand Bazaar, Lal Diggi Road, Aligarh, or WhatsApp us. Get a free marketing check-up.",
     canonicalPath: "/contact-us",
+  },
+  pricing: {
+    title: "Marketing Plans & Pricing in Aligarh | The BrandsWay",
+    description:
+      "Clear monthly plans: Lite ₹8,000, Starter ₹12,000, Growth ₹20,000, Premium ₹35,000. See what each plan includes. Ad spend is paid separately.",
+    canonicalPath: "/pricing",
   },
   portfolio: {
     title: "Our Work: Reels, Websites & Campaigns | The BrandsWay",

@@ -12,6 +12,7 @@ const navItems = [
   { label: "Home", to: "/" },
   { label: "Services", services: true },
   { label: "Work", to: "/portfolio" },
+  { label: "Pricing", to: "/pricing" },
   { label: "About", to: "/about-us" },
   { label: "Blog", to: "/insights", match: (p) => p === "/insights" || p.startsWith("/blog/") },
   { label: "Contact", to: "/contact-us" },

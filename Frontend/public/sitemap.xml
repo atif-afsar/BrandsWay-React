@@ -26,6 +26,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://thebrandsway.com/pricing</loc>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://thebrandsway.com/privacy-policy</loc>
     <lastmod>2026-12-13</lastmod>
     <priority>0.7</priority>
@@ -36,7 +41,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://thebrandsway.com/digital-marketing-agency-aligarh</loc>
+    <loc>https://thebrandsway.com/social-media-marketing-aligarh</loc>
     <lastmod>2026-12-13</lastmod>
     <priority>0.9</priority>
   </url>
@@ -46,17 +51,7 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://thebrandsway.com/website-development-company-aligarh</loc>
-    <lastmod>2026-12-13</lastmod>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://thebrandsway.com/social-media-marketing-aligarh</loc>
-    <lastmod>2026-12-13</lastmod>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://thebrandsway.com/google-ads-agency-aligarh</loc>
+    <loc>https://thebrandsway.com/performance-marketing-agency-aligarh</loc>
     <lastmod>2026-12-13</lastmod>
     <priority>0.9</priority>
   </url>
@@ -66,7 +61,17 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://thebrandsway.com/pr-agency-aligarh</loc>
+    <loc>https://thebrandsway.com/ai-automation-agency-aligarh</loc>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://thebrandsway.com/website-development-company-aligarh</loc>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://thebrandsway.com/digital-marketing-agency-aligarh</loc>
     <lastmod>2026-12-13</lastmod>
     <priority>0.9</priority>
   </url>

@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import { AnimatePresence, LazyMotion, domAnimation } from "framer-motion";
-import { LANDING_PAGE_ORDER } from "./data/landingPages.data";
+import { LANDING_PAGE_ORDER, LANDING_REDIRECTS } from "./data/landingPages.data";
 import Navbar from "./Components/common/Navbar";
 import Footer from "./Components/common/Footer";
 import BrandsWayLoader from "./Components/common/BrandsWayLoader";
@@ -11,7 +11,7 @@ import WhatsAppFloat from "./Components/common/WhatsAppFloat";
 import TermsAndConditions from "./Components/common/TermsAndConditions";
 import PrivacyPolicy from "./Components/common/PrivacyPolicy";
 import { IS_PRERENDER, BOOTED_FROM_PRERENDER } from "./utils/prerender";
-import { Home, About, Portfolio, Insights, BlogDetail, Contact, SeoServiceLanding, NotFound } from "./routes/pages";
+import { Home, About, Portfolio, Insights, BlogDetail, Contact, Pricing, SeoServiceLanding, NotFound } from "./routes/pages";
 
 const App = () => {
   // Prerendered HTML is already on screen, so the intro loader would only hide real content.
@@ -39,6 +39,10 @@ const App = () => {
                   <Route path="/insights" element={<Insights />} />
                   <Route path="/blog/:slug" element={<BlogDetail />} />
                   <Route path="/contact-us" element={<Contact />} />
+                  <Route path="/pricing" element={<Pricing />} />
+                  {Object.entries(LANDING_REDIRECTS).map(([from, to]) => (
+                    <Route key={from} path={from} element={<Navigate to={to} replace />} />
+                  ))}
                   {LANDING_PAGE_ORDER.map((path) => (
                     <Route key={path} path={path} element={<SeoServiceLanding />} />
                   ))}
