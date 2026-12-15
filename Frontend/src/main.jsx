@@ -7,6 +7,11 @@ import App from './App.jsx'
 import { BOOTED_FROM_PRERENDER } from './utils/prerender.js'
 import { preloadRoute } from './routes/preload.js'
 
+// Lifts the intro loader from index.html once the first frame of the app has painted.
+function liftLoader() {
+  requestAnimationFrame(() => requestAnimationFrame(() => window.__bwReady?.()))
+}
+
 const container = document.getElementById('root')
 const tree = (
   <StrictMode>
@@ -25,7 +30,9 @@ if (BOOTED_FROM_PRERENDER) {
       // copies (marked data-prerender) avoids duplicates and stale tags after in-app navigation.
       document.head.querySelectorAll('[data-prerender]').forEach((el) => el.remove())
       hydrateRoot(container, tree)
+      liftLoader()
     })
 } else {
   createRoot(container).render(tree)
+  liftLoader()
 }

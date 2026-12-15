@@ -32,9 +32,53 @@
       setTimeout(function () { if (!window.__bwMotion) h.classList.add("reveal-done"); }, 4000);
     })();
   </script>
+  <!-- Intro loader: shown once per visit (first page only), never to the prerenderer or without JS.
+       Lifted as soon as the app has rendered (src/main.jsx calls __bwReady), at most 2.4 s. -->
+  <style>
+    #bw-loader { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: #08090B; color: #fff;
+      font-family: "Geist", system-ui, sans-serif; transition: opacity .5s cubic-bezier(.2,.7,.2,1), visibility .5s; }
+    #bw-loader .bw-l { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+    #bw-loader .bw-mark { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 500; letter-spacing: -.01em; opacity: 0; animation: bwl-in .6s .05s cubic-bezier(.2,.7,.2,1) forwards; }
+    #bw-loader svg { width: 22px; height: 22px; color: #FF5A4D; animation: bwl-spin 1.6s cubic-bezier(.6,0,.4,1) infinite; }
+    #bw-loader .bw-bar { width: 120px; height: 1px; background: rgba(255,255,255,.12); overflow: hidden; }
+    #bw-loader .bw-bar i { display: block; height: 100%; width: 100%; background: #FF5A4D; transform: scaleX(0); transform-origin: left; animation: bwl-bar 1.8s cubic-bezier(.3,.6,.2,1) forwards; }
+    #bw-loader.bw-out { opacity: 0; visibility: hidden; }
+    #bw-loader.bw-out .bw-l { transform: translateY(-8px); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+    #bw-loader.bw-out .bw-bar i { transform: scaleX(1); animation: none; transition: transform .25s; }
+    html.bw-loading { overflow: hidden; }
+    /* Hold the hero's entrance until the loader lifts, so it plays in view. */
+    html.bw-loading .line-mask > span, html.bw-loading .load-up { animation-play-state: paused; }
+    @keyframes bwl-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    @keyframes bwl-spin { 0% { transform: rotate(0); } 60%, 100% { transform: rotate(180deg); } }
+    @keyframes bwl-bar { to { transform: scaleX(.85); } }
+    @media (prefers-reduced-motion: reduce) { #bw-loader *, #bw-loader { animation: none !important; transition: none !important; } #bw-loader .bw-mark { opacity: 1; } }
+  </style>
 </head>
 
 <body>
+  <script>
+    (function () {
+      if (/BrandsWayPrerender/.test(navigator.userAgent)) return;
+      try { if (sessionStorage.getItem("bw-seen")) return; sessionStorage.setItem("bw-seen", "1"); } catch (e) {}
+      var h = document.documentElement, start = Date.now(), done = false;
+      var el = document.createElement("div");
+      el.id = "bw-loader";
+      el.setAttribute("aria-hidden", "true");
+      el.innerHTML = '<div class="bw-l"><div class="bw-mark"><svg viewBox="0 0 40 40"><path d="M20 0C21.5 13 27 18.5 40 20C27 21.5 21.5 27 20 40C18.5 27 13 21.5 0 20C13 18.5 18.5 13 20 0Z" fill="currentColor"/></svg>The BrandsWay</div><div class="bw-bar"><i></i></div></div>';
+      document.body.appendChild(el);
+      h.classList.add("bw-loading");
+      function lift() {
+        if (done) return; done = true;
+        setTimeout(function () {
+          el.classList.add("bw-out");
+          h.classList.remove("bw-loading");
+          setTimeout(function () { el.remove(); }, 600);
+        }, Math.max(0, 700 - (Date.now() - start)));
+      }
+      window.__bwReady = lift;
+      setTimeout(lift, 2400);
+    })();
+  </script>
   <div id="root"></div>
   <script type="module" src="/src/main.jsx"></script>
 </body>

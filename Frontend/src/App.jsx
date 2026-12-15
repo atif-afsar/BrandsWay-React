@@ -15,7 +15,7 @@ import { Home, About, Portfolio, Insights, BlogDetail, Contact, Pricing, SeoServ
 import { GLOBAL_SERVICE_PATHS } from "./data/globalServices";
 
 const App = () => {
-  // No intro loader (audit UI-03): every page is prerendered, so content is visible immediately.
+  // The intro loader lives in index.html (outside React) and shows once per visit; content is prerendered underneath it.
   return (
     <div className="bg-paper min-h-screen">
       <MotionConfig reducedMotion="user">
