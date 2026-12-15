@@ -8,6 +8,7 @@ import Hero from "../Components/Home/Hero";
 import HomeIntro from "../Components/Home/HomeIntro";
 import LogoWall from "../ui/LogoWall";
 import HomeServices from "../Components/Home/HomeServices";
+import KeywordBand from "../Components/Home/KeywordBand";
 import HomeApproach from "../Components/Home/HomeApproach";
 import HomeWork from "../Components/Home/HomeWork";
 import HomeTestimonials from "../Components/Home/HomeTestimonials";
@@ -39,7 +40,7 @@ const Home = () => {
       <Hero />
       <HomeIntro />
       <LogoWall className="bg-paper" />
-      <div className="h-6 bg-paper" aria-hidden />
+      <KeywordBand />
       <HomeServices />
       <HomeApproach />
       <HomeWork />

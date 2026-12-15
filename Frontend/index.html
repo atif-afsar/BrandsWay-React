@@ -21,6 +21,17 @@
 
   <!-- Self-hosted fonts (src/index.css). Preload the latin files used above the fold. -->
   <link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <!-- Scroll-reveal flag, set before first paint so revealed blocks never flash. Skipped while prerendering.
+       If the app fails to start, everything is shown after 4 s (src/ui/motion.jsx sets __bwMotion). -->
+  <script>
+    (function () {
+      if (/BrandsWayPrerender/.test(navigator.userAgent)) return;
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var h = document.documentElement;
+      h.classList.add("js-reveal");
+      setTimeout(function () { if (!window.__bwMotion) h.classList.add("reveal-done"); }, 4000);
+    })();
+  </script>
 </head>
 
 <body>

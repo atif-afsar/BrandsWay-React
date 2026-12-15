@@ -79,6 +79,61 @@ body {
 .animate-marquee { animation: bw-marquee 40s linear infinite; }
 .pause-on-hover:hover .animate-marquee { animation-play-state: paused; }
 
+/* ── Motion layer (experience pass) ─────────────────────────────────────────
+   Scroll reveals: index.html adds .js-reveal to <html> before first paint (never during prerender),
+   src/ui/motion.jsx marks elements with data-in when they enter the viewport. */
+.js-reveal [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 32px, 0);
+  transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--d, 0ms);
+  will-change: opacity, transform;
+}
+.js-reveal [data-reveal="scale"] { transform: scale(0.94); }
+.js-reveal [data-reveal="left"] { transform: translate3d(-32px, 0, 0); }
+.js-reveal [data-reveal][data-in],
+.reveal-done [data-reveal] { opacity: 1; transform: none; }
+
+/* Headline lines slide up out of a mask (transform only, so the text paints at once for LCP) */
+.line-mask { display: block; overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+.line-mask > span { display: block; animation: bw-line-up 1.15s cubic-bezier(0.16, 0.8, 0.2, 1) both; animation-delay: var(--d, 0ms); }
+@keyframes bw-line-up { from { transform: translate3d(0, 108%, 0); } to { transform: none; } }
+
+.load-up { animation: bw-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: var(--d, 0ms); }
+@keyframes bw-up { from { opacity: 0; transform: translate3d(0, 18px, 0); } to { opacity: 1; transform: none; } }
+
+.page-enter { animation: bw-page 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes bw-page { from { opacity: 0; transform: translate3d(0, 14px, 0); } to { opacity: 1; transform: none; } }
+
+@keyframes bw-breathe { 0%, 100% { transform: scale(1); opacity: 0.9; } 50% { transform: scale(1.07); opacity: 1; } }
+.animate-breathe { animation: bw-breathe 9s ease-in-out infinite; transform-origin: 20% 0%; }
+
+@keyframes bw-float { 0%, 100% { transform: translate3d(0, 0, 0) rotate(12deg); } 50% { transform: translate3d(0, -18px, 0) rotate(8deg); } }
+.animate-float { animation: bw-float 7s ease-in-out infinite; }
+
+@keyframes bw-scroll-cue { 0% { transform: scaleY(0); transform-origin: top; } 45% { transform: scaleY(1); transform-origin: top; } 55% { transform: scaleY(1); transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+.animate-scroll-cue { animation: bw-scroll-cue 2.4s cubic-bezier(0.6, 0, 0.3, 1) infinite; }
+
+/* Cursor spotlight on dark heroes (desktop): position comes from --mx / --my */
+.spotlight {
+  background: radial-gradient(520px circle at var(--mx, 30%) var(--my, 20%), rgba(255, 90, 77, 0.16), transparent 60%);
+  transition: opacity 0.4s;
+}
+
+/* Scroll-fill paragraph: each word darkens as the block scrolls through the viewport */
+[data-fill] .fw { opacity: clamp(0.3, calc(var(--p, 1) * var(--n) - var(--i)), 1); transition: opacity 0.15s linear; }
+
+/* Swipe rows on mobile */
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Outline display text for the keyword band */
+.text-outline { color: transparent; -webkit-text-stroke: 1px rgba(8, 9, 11, 0.35); }
+
+/* Press feedback on touch */
+.tap { transition: transform 0.15s ease; }
+.tap:active { transform: scale(0.97); }
+
 /* UI-05: respect reduced motion everywhere (Framer Motion also uses MotionConfig reducedMotion="user"). */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -108,3 +163,5 @@ html {
     scroll-margin-top: 5.5rem;
   }
 }
+
+.animate-marquee-rev { animation: bw-marquee 46s linear infinite reverse; }

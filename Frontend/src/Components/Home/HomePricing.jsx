@@ -2,11 +2,12 @@ import React from "react";
 import { Check } from "lucide-react";
 import { Glow, Eyebrow, Heading, PillButton, Container } from "../../ui/kit";
 import { PLANS, LITE_PLAN, formatINR } from "../../data/pricing";
+import { reveal } from "../../ui/motionUtils";
 
 /** Pricing teaser (REDESIGN_PLAN §3 #9): the 3 monthly plans, linking to /pricing. */
 export default function HomePricing() {
   return (
-    <section className="bg-paper py-24 lg:py-36" aria-labelledby="home-pricing-heading">
+    <section className="overflow-hidden bg-paper py-24 lg:py-36" aria-labelledby="home-pricing-heading">
       <Container>
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
@@ -15,15 +16,16 @@ export default function HomePricing() {
               Clear plans. <span className="text-ink/35">No surprises.</span>
             </Heading>
           </div>
-          <p className="max-w-xs text-sm leading-relaxed text-muted">
+          <p {...reveal(2)} className="max-w-xs text-sm leading-relaxed text-muted">
             Ad spend is paid by you, directly to Meta or Google. Smaller brands can start with {LITE_PLAN.name} at {formatINR(LITE_PLAN.price)}/month.
           </p>
         </div>
-        <ul className="mt-14 grid gap-4 md:grid-cols-3">
+        <ul className="no-scrollbar -mx-5 mt-14 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 sm:-mx-8 sm:px-8 md:mx-0 md:grid md:grid-cols-3 md:gap-4 md:overflow-visible md:px-0">
           {PLANS.map((p) => (
             <li
               key={p.key}
-              className={`relative isolate flex flex-col overflow-hidden rounded-[24px] p-8 lg:p-10 ${p.popular ? "bg-ink text-white" : "border border-line bg-white text-ink"}`}
+              {...reveal(PLANS.indexOf(p), "", 110)}
+              className={`relative isolate flex w-[82vw] shrink-0 snap-center flex-col overflow-hidden rounded-[24px] p-8 transition-transform duration-500 hover:-translate-y-1 sm:w-[60vw] md:w-auto lg:p-10 ${p.popular ? "bg-ink text-white" : "border border-line bg-white text-ink"}`}
             >
               {p.popular && <Glow className="-right-24 -top-24 h-72 w-72 opacity-80" />}
               <div className="relative flex items-center justify-between">

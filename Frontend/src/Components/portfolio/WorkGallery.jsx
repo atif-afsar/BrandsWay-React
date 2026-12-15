@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Play, X, ArrowUpRight, Instagram } from "lucide-react";
 import { WORK, WORK_TYPES, INDUSTRIES } from "../../data/work";
+import { reveal } from "../../ui/motionUtils";
 
 const chip = (active) =>
   `min-h-[44px] rounded-full px-5 text-sm transition-colors ${
@@ -127,8 +128,8 @@ export default function WorkGallery() {
 
         {websites.length > 0 && (
           <ul className="mb-10 grid gap-6 md:grid-cols-2">
-            {websites.map((w) => (
-              <li key={w.id}>
+            {websites.map((w, i) => (
+              <li key={w.id} {...reveal(i % 2, "scale")}>
                 <Card item={w} onOpen={setOpen} />
               </li>
             ))}
@@ -136,8 +137,8 @@ export default function WorkGallery() {
         )}
         {others.length > 0 && (
           <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 lg:gap-6">
-            {others.map((w) => (
-              <li key={w.id}>
+            {others.map((w, i) => (
+              <li key={w.id} {...reveal(i % 4, "scale", 70)}>
                 <Card item={w} onOpen={setOpen} />
               </li>
             ))}

@@ -12,7 +12,7 @@ const WhatsAppFloat = () => (
     target="_blank"
     rel="noopener noreferrer"
     aria-label="Chat with The BrandsWay on WhatsApp"
-    className="group fixed z-[60] right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] sm:right-6 sm:bottom-6 flex items-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/20 hover:bg-[#1ebe5a] transition-colors h-14 w-14 justify-center ring-4 ring-black/5"
+    className="group fixed z-[60] hidden lg:flex right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] sm:right-6 sm:bottom-6 items-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/20 hover:bg-[#1ebe5a] transition-colors h-14 w-14 justify-center ring-4 ring-black/5"
   >
     <FaWhatsapp className="w-7 h-7 shrink-0" aria-hidden />
   </a>

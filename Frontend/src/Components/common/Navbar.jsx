@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useLenis } from 'lenis/react';
 import { ChevronDown } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
-import { waHref } from '../../seo/business.js';
+import { waHref, BUSINESS } from '../../seo/business.js';
 import { CORE_SERVICES } from '../../data/services.js';
 
 /** Menu: Services ▾ · Work · Pricing · About · Blog · Contact (redesign: small uppercase pills on a dark bar). */
@@ -127,11 +127,41 @@ const Navbar = () => {
 
   const closeMobile = () => { setOpen(false); setServicesOpen(false); };
 
+  // Hide the bar while scrolling down, bring it back on any scroll up (more room for content on phones).
+  const [hidden, setHidden] = useState(false);
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - last) < 6) return;
+      setHidden(y > last && y > 240);
+      last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Lock page scroll behind the full-screen menu; close it with Escape.
+  useEffect(() => {
+    if (!open) return undefined;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    lenis?.stop();
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      lenis?.start();
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open, lenis]);
+
   return (
     <>
       <nav
-        className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
-        style={{ paddingTop: scrolled ? '12px' : '24px' }}
+        className="fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-[cubic-bezier(0.2,0.7,0.2,1)]"
+        data-menu-open={open || undefined}
+        style={{ paddingTop: scrolled ? '12px' : '24px', transform: hidden && !open ? 'translateY(-130%)' : 'none' }}
       >
         <div className="flex justify-center px-4">
           <div
@@ -177,6 +207,7 @@ const Navbar = () => {
               onClick={() => setOpen(!open)}
               className="lg:hidden flex flex-col justify-center items-center w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 transition-colors gap-[5px] flex-shrink-0"
               aria-label={open ? "Close menu" : "Open menu"}
+              aria-controls="mobile-menu"
               aria-expanded={open}
             >
               <motion.span animate={open ? { rotate: 45, y: 6.5 } : { rotate: 0, y: 0 }} transition={{ duration: 0.25 }} className="block w-4 h-[1.5px] bg-white rounded-full origin-center" />
@@ -186,82 +217,78 @@ const Navbar = () => {
           </div>
         </div>
 
-        {/* Mobile dropdown */}
-        <AnimatePresence>
-          {open && (
-            <motion.div
-              initial={{ opacity: 0, y: -12, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -12, scale: 0.97 }}
-              transition={{ duration: 0.22, ease: 'easeOut' }}
-              className="lg:hidden mx-4 mt-2 rounded-3xl overflow-hidden max-h-[calc(100vh-110px)] overflow-y-auto"
-              style={{
-                background: 'rgba(15,16,19,0.97)',
-                backdropFilter: 'blur(24px)',
-                WebkitBackdropFilter: 'blur(24px)',
-                border: '1px solid rgba(255,255,255,0.08)',
-                boxShadow: '0 12px 48px rgba(0,0,0,0.13)',
-              }}
-            >
-              <div className="flex flex-col px-6 py-5">
-                {navItems.map((item) =>
-                  item.services ? (
-                    <div key={item.label} className="border-b border-white/10">
+      </nav>
+
+      {/* Full-screen mobile menu */}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            id="mobile-menu"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu"
+            initial={{ clipPath: "circle(0% at calc(100% - 44px) 44px)" }}
+            animate={{ clipPath: "circle(150% at calc(100% - 44px) 44px)" }}
+            exit={{ clipPath: "circle(0% at calc(100% - 44px) 44px)" }}
+            transition={{ duration: 0.55, ease: [0.7, 0, 0.2, 1] }}
+            className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-ink px-6 pb-8 pt-28 text-white lg:hidden"
+          >
+            <div aria-hidden className="pointer-events-none absolute -left-40 -top-40 h-[520px] w-[520px] rounded-full blur-3xl" style={{ background: "radial-gradient(closest-side, rgba(198,20,7,.8), transparent)" }} />
+            <ul className="relative flex flex-col">
+              {[{ label: "Home", to: "/" }, ...navItems].map((item, i) => (
+                <motion.li
+                  key={item.label}
+                  initial={{ opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.18 + i * 0.05, duration: 0.45, ease: [0.2, 0.7, 0.2, 1] }}
+                  className="border-b border-white/10"
+                >
+                  {item.services ? (
+                    <>
                       <button
                         type="button"
                         onClick={() => setServicesOpen((o) => !o)}
                         aria-expanded={servicesOpen}
-                        className={`w-full flex items-center justify-between py-3 min-h-[44px] text-[15px] font-medium ${isActive(item, pathname) ? "text-[#FF5A4D]" : "text-white/85"}`}
+                        className={`flex w-full items-center justify-between py-4 text-left text-[34px] font-light tracking-[-0.03em] ${isActive(item, pathname) ? "text-[#FF5A4D]" : ""}`}
                       >
                         Services
-                        <ChevronDown className={`w-4 h-4 transition-transform ${servicesOpen ? "rotate-180" : ""}`} aria-hidden />
+                        <ChevronDown className={`h-6 w-6 text-white/50 transition-transform ${servicesOpen ? "rotate-180" : ""}`} aria-hidden />
                       </button>
                       {servicesOpen && (
-                        <ul className="pb-3 pl-3 flex flex-col">
-                          {linkedServices.map((s) => (
-                            <li key={s.key}>
-                              <Link to={s.path} onClick={closeMobile} className={`block py-2.5 text-[14px] ${pathname === s.path ? "text-[#FF5A4D] font-semibold" : "text-white/60"}`}>
-                                {s.name}
+                        <ul className="grid grid-cols-1 gap-1 pb-4">
+                          {[...linkedServices, { key: "all", name: "All services & websites", path: "/services" }].map((sv) => (
+                            <li key={sv.key}>
+                              <Link to={sv.path} onClick={closeMobile} className={`flex min-h-[44px] items-center text-[16px] ${pathname === sv.path ? "text-[#FF5A4D]" : "text-white/65"}`}>
+                                {sv.name}
                               </Link>
                             </li>
                           ))}
-                          <li>
-                            <Link to="/services" onClick={closeMobile} className="block py-2.5 text-[14px] text-white/60">All services & websites →</Link>
-                          </li>
                         </ul>
                       )}
-                    </div>
+                    </>
                   ) : (
                     <Link
-                      key={item.label}
                       to={item.to}
                       onClick={closeMobile}
-                      className={`flex items-center py-3 min-h-[44px] text-[15px] font-medium border-b border-white/10 last:border-0 transition-colors ${isActive(item, pathname) ? "text-[#FF5A4D]" : "text-white/85 hover:text-white"}`}
+                      className={`flex items-center justify-between py-4 text-[34px] font-light tracking-[-0.03em] ${isActive(item, pathname) ? "text-[#FF5A4D]" : ""}`}
                     >
                       {item.label}
+                      <span className="text-xs text-white/35">0{i + 1}</span>
                     </Link>
-                  ),
-                )}
-                <AuditButton
-                  onClick={closeMobile}
-                  className="mt-4 flex items-center justify-center gap-2 bg-[#C61407] text-white px-5 py-3 rounded-2xl text-[14px] font-semibold hover:bg-[#a51005] transition-colors w-full"
-                />
-              </div>
+                  )}
+                </motion.li>
+              ))}
+            </ul>
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.55, duration: 0.45 }}
+              className="relative mt-auto pt-10"
+            >
+              <AuditButton onClick={closeMobile} className="flex min-h-[56px] w-full items-center justify-center gap-2 rounded-full bg-[#C61407] text-[15px] font-medium text-white" />
+              <p className="mt-6 text-center text-sm text-white/45">{BUSINESS.email}</p>
             </motion.div>
-          )}
-        </AnimatePresence>
-      </nav>
-
-      {/* Backdrop */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={closeMobile}
-            className="fixed inset-0 z-40 lg:hidden"
-          />
+          </motion.div>
         )}
       </AnimatePresence>
     </>

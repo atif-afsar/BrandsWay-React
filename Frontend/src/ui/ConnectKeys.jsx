@@ -21,7 +21,7 @@ export default function ConnectKeys({ dark = false, className = "" }) {
   }`;
   return (
     <div className={`flex items-center gap-5 ${className}`}>
-      <button type="button" onClick={copy} className="group flex items-center gap-2" aria-label={`Copy our email address, ${BUSINESS.email}`}>
+      <button type="button" onClick={copy} className="group flex items-center gap-2" aria-label={`⌘ C: copy our email address, ${BUSINESS.email}`}>
         <span className={cap} aria-hidden>⌘</span>
         <span className={cap} aria-hidden>C</span>
       </button>

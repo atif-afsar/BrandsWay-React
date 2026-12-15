@@ -1,5 +1,7 @@
 import React from "react";
-import { Eyebrow, Heading, SplitText } from "../../ui/kit";
+import { Eyebrow, Heading } from "../../ui/kit";
+import { ScrollFillText, CountUp } from "../../ui/motion";
+import { reveal } from "../../ui/motionUtils";
 import ConnectKeys from "../../ui/ConnectKeys";
 import { STATS } from "../../data/stats";
 
@@ -21,27 +23,31 @@ export default function HomeIntro() {
             </Heading>
           </div>
           <div>
-            <SplitText
-              strong="We turn ambitious brands into the names people remember, trust and choose."
-              rest="Strategy, creativity and performance working as one, so every campaign builds your brand and grows your business."
+            <ScrollFillText
+              className="text-[24px] font-light leading-[1.32] tracking-[-0.02em] text-ink sm:text-[30px]"
+              text="We turn ambitious brands into the names people remember, trust and choose. Strategy, creativity and performance working as one, so every campaign builds your brand and grows your business."
             />
-            <ConnectKeys className="mt-10" />
+            <div {...reveal(2)}>
+              <ConnectKeys className="mt-10" />
+            </div>
           </div>
         </div>
         {STATS.length === 1 ? (
           <dl className="mt-16 flex flex-col gap-4 border-t border-line pt-10 sm:flex-row sm:items-end sm:justify-between">
-            <dd className="display text-[96px] text-ink sm:text-[150px] lg:text-[180px]">{STATS[0].value}</dd>
-            <dt className="max-w-xs pb-4 text-[20px] font-light leading-snug tracking-[-0.01em] text-ink sm:text-right">
+            <dt {...reveal(2)} className="order-2 max-w-xs pb-4 text-[20px] font-light leading-snug tracking-[-0.01em] text-ink sm:text-right">
               {STATS[0].label}
               <span className="mt-1 block text-sm text-muted">across education, food, fashion, healthcare and more.</span>
             </dt>
+            <dd className="display order-1 text-[104px] text-ink sm:text-[150px] lg:text-[190px]" {...reveal(0, "scale")}>
+              <CountUp value={STATS[0].value} />
+            </dd>
           </dl>
         ) : (
           <dl className={`mt-16 grid grid-cols-1 border-t border-line ${COLS[STATS.length] || COLS[4]}`}>
             {STATS.map((s) => (
-              <div key={s.label} className="border-b border-line py-8 sm:border-b-0 sm:border-l sm:px-8 sm:first:border-l-0 sm:first:pl-0">
-                <dd className="display text-[64px] text-ink lg:text-[88px]">{s.value}</dd>
-                <dt className="mt-2 text-sm text-muted">{s.label}</dt>
+              <div key={s.label} className="flex flex-col border-b border-line py-8 sm:border-b-0 sm:border-l sm:px-8 sm:first:border-l-0 sm:first:pl-0">
+                <dt className="order-2 mt-2 text-sm text-muted">{s.label}</dt>
+                <dd className="display order-1 text-[64px] text-ink lg:text-[88px]"><CountUp value={s.value} /></dd>
               </div>
             ))}
           </dl>

@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Plus } from "lucide-react";
+import { useSpotlight } from "./motionUtils";
 
 /**
  * Redesign UI kit (REDESIGN_PLAN.md §1). The glows, arc and badge are CSS/SVG,
@@ -72,7 +73,7 @@ export function TagPill({ children, dark = false, className = "" }) {
 
 /** Small uppercase label used as a section eyebrow. */
 export function Eyebrow({ children, dark = false, className = "" }) {
-  return <p className={`text-[11px] font-medium uppercase tracking-[0.28em] ${dark ? "text-white/55" : "text-muted"} ${className}`}>{children}</p>;
+  return <p data-reveal="" className={`text-[11px] font-medium uppercase tracking-[0.28em] ${dark ? "text-white/55" : "text-muted"} ${className}`}>{children}</p>;
 }
 
 const PILL = {
@@ -95,11 +96,11 @@ const DOT = {
  * `to` → internal Link, `href` → external link (new tab), otherwise a <button>.
  */
 export function PillButton({ to, href, onClick, variant = "red", children, className = "", icon: Icon = ArrowUpRight, ...rest }) {
-  const cls = `group inline-flex min-h-[48px] items-center gap-3 rounded-full py-1.5 pl-6 pr-1.5 text-[14px] font-medium transition-colors ${PILL[variant]} ${className}`;
+  const cls = `tap group inline-flex min-h-[52px] items-center gap-3 rounded-full py-1.5 pl-6 pr-1.5 text-[14px] font-medium transition-colors ${PILL[variant]} ${className}`;
   const body = (
     <>
       <span>{children}</span>
-      <span className={`flex h-9 w-9 items-center justify-center rounded-full transition-transform group-hover:rotate-45 ${DOT[variant]}`}>
+      <span className={`flex h-10 w-10 items-center justify-center rounded-full transition-transform duration-300 group-hover:rotate-45 ${DOT[variant]}`}>
         <Icon className="h-4 w-4" aria-hidden />
       </span>
     </>
@@ -117,7 +118,7 @@ export function Container({ children, className = "" }) {
 /** Big light section heading. `as` lets a page choose h1/h2/h3. */
 export function Heading({ as: Tag = "h2", children, className = "", id }) {
   return (
-    <Tag id={id} className={`display text-[40px] sm:text-[56px] lg:text-[68px] ${className}`}>
+    <Tag id={id} data-reveal="" style={{ "--d": "80ms" }} className={`display text-[40px] sm:text-[56px] lg:text-[68px] ${className}`}>
       {children}
     </Tag>
   );
@@ -126,7 +127,7 @@ export function Heading({ as: Tag = "h2", children, className = "", id }) {
 /** Paragraph whose first part is dark and the rest grey, like the reference intro. */
 export function SplitText({ strong, rest, dark = false, className = "" }) {
   return (
-    <p className={`text-[22px] font-light leading-[1.35] tracking-[-0.015em] sm:text-[28px] ${className}`}>
+    <p data-reveal="" style={{ "--d": "120ms" }} className={`text-[22px] font-light leading-[1.35] tracking-[-0.015em] sm:text-[28px] ${className}`}>
       <span className={dark ? "text-white" : "text-ink"}>{strong} </span>
       <span className={dark ? "text-white/40" : "text-ink/35"}>{rest}</span>
     </p>
@@ -138,19 +139,36 @@ export function SplitText({ strong, rest, dark = false, className = "" }) {
  * `overlap` leaves room at the bottom for a white panel that overlaps the hero.
  */
 export function PageHero({ tag, title, fade, intro, children, breadcrumb, overlap = false, compact = false }) {
+  const spot = useSpotlight();
   return (
-    <section className={`relative isolate overflow-hidden bg-ink text-white ${compact ? "pb-16 pt-32 lg:pt-40" : "pt-36 lg:pt-44"} ${overlap ? "pb-40" : compact ? "" : "pb-24 lg:pb-28"}`}>
-      <Glow strong className="-left-48 -top-64 h-[680px] w-[680px]" />
+    <section
+      ref={spot}
+      className={`relative isolate overflow-hidden bg-ink text-white ${compact ? "pb-16 pt-32 lg:pt-40" : "pt-36 lg:pt-44"} ${overlap ? "pb-40" : compact ? "" : "pb-24 lg:pb-28"}`}
+    >
+      <Glow strong className="animate-breathe -left-48 -top-64 h-[680px] w-[680px]" />
+      <div aria-hidden className="spotlight pointer-events-none absolute inset-0" />
       <HorizonArc className="bottom-0 left-0 h-1/2 w-full" />
       <Container className="relative">
-        {breadcrumb}
-        {tag && <TagPill dark className={breadcrumb ? "mt-6" : ""}>{tag}</TagPill>}
+        {breadcrumb && <div className="load-up">{breadcrumb}</div>}
+        {tag && (
+          <div className="load-up" style={{ "--d": "60ms" }}>
+            <TagPill dark className={breadcrumb ? "mt-6" : ""}>{tag}</TagPill>
+          </div>
+        )}
         <h1 className={`display mt-8 max-w-5xl ${compact ? "text-[40px] sm:text-[56px] lg:text-[68px]" : "text-[48px] sm:text-[76px] lg:text-[96px]"}`}>
-          {title}
-          {fade && <> <span className="text-fade">{fade}</span></>}
+          <span className="line-mask">
+            <span style={{ "--d": "120ms" }}>
+              {title}
+              {fade && <> <span className="text-fade">{fade}</span></>}
+            </span>
+          </span>
         </h1>
-        {intro && <p className="mt-8 max-w-xl text-[17px] leading-relaxed text-white/60">{intro}</p>}
-        {children}
+        {intro && (
+          <p className="load-up mt-8 max-w-xl text-[17px] leading-relaxed text-white/60" style={{ "--d": "380ms" }}>
+            {intro}
+          </p>
+        )}
+        {children && <div className="load-up" style={{ "--d": "480ms" }}>{children}</div>}
       </Container>
     </section>
   );

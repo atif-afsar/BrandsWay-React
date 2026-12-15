@@ -4,7 +4,7 @@
  *   public/blogs/<slug>.webp                      → covers for posts that have no image of their own
  * Run after changing titles: `npm run images`. Output is committed; the build doesn't run this.
  */
-import { mkdirSync, readFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer";
@@ -88,7 +88,21 @@ const jobs = [
   })),
 ];
 
-const browser = await puppeteer.launch({ headless: true });
+// Puppeteer's bundled Chrome first, then a locally installed Chrome or Edge (same order as prerender.mjs).
+async function launchBrowser() {
+  const candidates = [process.env.PRERENDER_BROWSER, undefined, "C:/Program Files/Google/Chrome/Application/chrome.exe", "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"];
+  let lastErr;
+  for (const executablePath of candidates) {
+    if (executablePath && !existsSync(executablePath)) continue;
+    try {
+      return await puppeteer.launch({ headless: true, executablePath });
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  throw lastErr;
+}
+const browser = await launchBrowser();
 const page = await browser.newPage();
 await page.setViewport({ width: 1200, height: 630 });
 for (const job of jobs) {

@@ -48,7 +48,7 @@ const Col = ({ title, links }) => (
 
 export default function Footer() {
   return (
-    <footer className="bg-ink px-5 pb-10 pt-20 text-white sm:px-8 lg:px-12">
+    <footer className="overflow-hidden bg-ink px-5 pb-28 pt-20 text-white sm:px-8 lg:px-12 lg:pb-10">
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-14 lg:grid-cols-[1.2fr_2fr]">
           <div>
@@ -98,7 +98,10 @@ export default function Footer() {
             />
           </div>
         </div>
-        <div className="mt-16 flex flex-col gap-3 border-t border-white/10 pt-8 text-xs text-white/45 sm:flex-row sm:justify-between">
+        <p aria-hidden className="display pointer-events-none mt-16 select-none whitespace-nowrap text-center text-[17vw] leading-[0.8] text-fade opacity-30 lg:text-[min(16vw,240px)]">
+          BrandsWay
+        </p>
+        <div className="mt-10 flex flex-col gap-3 border-t border-white/10 pt-8 text-xs text-white/45 sm:flex-row sm:justify-between">
           <p>© {new Date().getFullYear()} The BrandsWay. All rights reserved.</p>
           <p>Real enquiries. Honest reports.</p>
         </div>
