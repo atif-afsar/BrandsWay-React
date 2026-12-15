@@ -37,10 +37,11 @@
   <style>
     #bw-loader { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: #08090B; color: #fff;
       font-family: "Geist", system-ui, sans-serif; transition: opacity .5s cubic-bezier(.2,.7,.2,1), visibility .5s; }
-    #bw-loader .bw-l { display: flex; flex-direction: column; align-items: center; gap: 18px; }
-    #bw-loader .bw-mark { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 500; letter-spacing: -.01em; opacity: 0; animation: bwl-in .6s .05s cubic-bezier(.2,.7,.2,1) forwards; }
-    #bw-loader svg { width: 22px; height: 22px; color: #FF5A4D; animation: bwl-spin 1.6s cubic-bezier(.6,0,.4,1) infinite; }
-    #bw-loader .bw-bar { width: 120px; height: 1px; background: rgba(255,255,255,.12); overflow: hidden; }
+    #bw-loader .bw-l { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    #bw-loader .bw-mark { display: block; overflow: hidden; font-size: 34px; font-weight: 600; letter-spacing: -.035em; line-height: 1.1; }
+    #bw-loader .bw-mark span { display: inline-block; transform: translateY(105%); animation: bwl-up .7s cubic-bezier(.16,.8,.2,1) forwards; }
+    #bw-loader .bw-mark b { font-weight: inherit; color: #FF5A4D; display: inline-block; transform: translateY(105%); animation: bwl-up .7s .12s cubic-bezier(.16,.8,.2,1) forwards; }
+    #bw-loader .bw-bar { width: 140px; height: 1px; background: rgba(255,255,255,.12); overflow: hidden; }
     #bw-loader .bw-bar i { display: block; height: 100%; width: 100%; background: #FF5A4D; transform: scaleX(0); transform-origin: left; animation: bwl-bar 1.8s cubic-bezier(.3,.6,.2,1) forwards; }
     #bw-loader.bw-out { opacity: 0; visibility: hidden; }
     #bw-loader.bw-out .bw-l { transform: translateY(-8px); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
@@ -48,10 +49,9 @@
     html.bw-loading { overflow: hidden; }
     /* Hold the hero's entrance until the loader lifts, so it plays in view. */
     html.bw-loading .line-mask > span, html.bw-loading .load-up { animation-play-state: paused; }
-    @keyframes bwl-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-    @keyframes bwl-spin { 0% { transform: rotate(0); } 60%, 100% { transform: rotate(180deg); } }
+    @keyframes bwl-up { to { transform: none; } }
     @keyframes bwl-bar { to { transform: scaleX(.85); } }
-    @media (prefers-reduced-motion: reduce) { #bw-loader *, #bw-loader { animation: none !important; transition: none !important; } #bw-loader .bw-mark { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { #bw-loader *, #bw-loader { animation: none !important; transition: none !important; } #bw-loader .bw-mark span, #bw-loader .bw-mark b { transform: none; } }
   </style>
 </head>
 
@@ -63,7 +63,7 @@
       var el = document.createElement("div");
       el.id = "bw-loader";
       el.setAttribute("aria-hidden", "true");
-      el.innerHTML = '<div class="bw-l"><div class="bw-mark"><svg viewBox="0 0 40 40"><path d="M20 0C21.5 13 27 18.5 40 20C27 21.5 21.5 27 20 40C18.5 27 13 21.5 0 20C13 18.5 18.5 13 20 0Z" fill="currentColor"/></svg>The BrandsWay</div><div class="bw-bar"><i></i></div></div>';
+      el.innerHTML = '<div class="bw-l"><div class="bw-mark"><span>Brands</span><b>Way</b></div><div class="bw-bar"><i></i></div></div>';
       document.body.appendChild(el);
       h.classList.add("bw-loading");
       function lift() {

@@ -72,6 +72,15 @@ export function TagPill({ children, dark = false, className = "" }) {
 }
 
 /** Small uppercase label used as a section eyebrow. */
+/* The BrandsWay wordmark, as in the brand logo: "Brands" in white (or ink), "Way" in red. */
+export function Wordmark({ dark = true, className = "" }) {
+  return (
+    <span className={`font-semibold tracking-[-0.035em] ${dark ? "text-white" : "text-ink"} ${className}`}>
+      Brands<span className={dark ? "text-brand-on-dark" : "text-brand"}>Way</span>
+    </span>
+  );
+}
+
 export function Eyebrow({ children, dark = false, className = "" }) {
   return <p data-reveal="" className={`text-[11px] font-medium uppercase tracking-[0.28em] ${dark ? "text-white/55" : "text-muted"} ${className}`}>{children}</p>;
 }
