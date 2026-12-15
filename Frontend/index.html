@@ -32,7 +32,7 @@
       setTimeout(function () { if (!window.__bwMotion) h.classList.add("reveal-done"); }, 4000);
     })();
   </script>
-  <!-- Intro loader: shown once per visit (first page only), never to the prerenderer or without JS.
+  <!-- Intro loader: shown on every full page load (not on in-app navigation, which never reloads), never to the prerenderer or without JS.
        Lifted as soon as the app has rendered (src/main.jsx calls __bwReady), at most 2.4 s. -->
   <style>
     #bw-loader { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: #08090B; color: #fff;
@@ -59,7 +59,6 @@
   <script>
     (function () {
       if (/BrandsWayPrerender/.test(navigator.userAgent)) return;
-      try { if (sessionStorage.getItem("bw-seen")) return; sessionStorage.setItem("bw-seen", "1"); } catch (e) {}
       var h = document.documentElement, start = Date.now(), done = false;
       var el = document.createElement("div");
       el.id = "bw-loader";
