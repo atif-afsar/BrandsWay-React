@@ -33,9 +33,9 @@ const companyData = {
   },
   contact: {
     email: "brandswaying@gmail.com",
-    phone: "073029 88037",
-    phoneE164: "+917302988037",
-    whatsapp: "917302988037",
+    phone: "073029 88039",
+    phoneE164: "+917302988039",
+    whatsapp: "917302988039",
     location: "Aligarh, Uttar Pradesh, India",
     address: "Grand Bazaar, 1st Floor, Lal Diggi Road, Aligarh, Uttar Pradesh 202001",
     workingHours: "Monday - Saturday: 10:00 AM - 7:00 PM IST"

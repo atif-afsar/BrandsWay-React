@@ -14,10 +14,10 @@ export const BUSINESS = {
   logo: `${SITE_ORIGIN}/logo/brandsway.png`,
   image: `${SITE_ORIGIN}/og/default.jpg`,
   /** E.164 for tel: links and JSON-LD */
-  telephone: "+917302988037",
+  telephone: "+917302988039",
   /** Public display format (GBP / site copy) */
-  telephoneDisplay: "073029 88037",
-  whatsappE164: "917302988037",
+  telephoneDisplay: "073029 88039",
+  whatsappE164: "917302988039",
   email: "brandswaying@gmail.com",
   address: {
     streetAddress: "Grand Bazaar, 1st Floor, Lal Diggi Road",

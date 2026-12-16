@@ -26,6 +26,8 @@ const SOCIAL = [
   { name: "X", icon: FaXTwitter, href: "https://x.com/BrandsWay00/" },
 ];
 
+const DEVELOPER_URL = "https://portfolio-rgzt.vercel.app/";
+
 const Col = ({ title, links }) => (
   <div>
     <h2 className="text-[11px] font-medium uppercase tracking-[0.28em] text-white/45">{title}</h2>
@@ -56,7 +58,7 @@ export default function Footer() {
             <Link to="/" className="inline-block text-[44px] leading-none sm:text-[56px]" aria-label="The BrandsWay home">
               <Wordmark />
             </Link>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/55">Your digital growth partner. Trusted by 120+ brands.</p>
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/55">Good brands get noticed. Great ones get remembered. We&apos;ve helped 120+ brands do both.</p>
             <address className="mt-8 space-y-1 text-sm not-italic text-white/55">
               <a href={mapsLink()} target="_blank" rel="noopener noreferrer" className="block py-1 hover:text-white">
                 Studio: {addressLine()}
@@ -103,9 +105,19 @@ export default function Footer() {
         <p aria-hidden className="display pointer-events-none mt-16 select-none whitespace-nowrap text-center text-[17vw] leading-[0.8] text-fade opacity-30 lg:text-[min(16vw,240px)]">
           BrandsWay
         </p>
-        <div className="mt-10 flex flex-col gap-3 border-t border-white/10 pt-8 text-xs text-white/45 sm:flex-row sm:justify-between">
-          <p>© {new Date().getFullYear()} The BrandsWay. All rights reserved.</p>
-          <p>Real enquiries. Honest reports.</p>
+        <div className="mt-10 flex flex-col gap-3 border-t border-white/10 pt-8 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between lg:pr-20">
+          <p>© {new Date().getFullYear()} The BrandsWay. Real enquiries. Honest reports.</p>
+          <p>
+            Designed &amp; developed by{" "}
+            <a
+              href={DEVELOPER_URL}
+              target="_blank"
+              rel="noopener"
+              className="inline-block py-2 font-medium text-white underline decoration-brand-on-dark decoration-1 underline-offset-4 transition-colors hover:text-brand-on-dark"
+            >
+              Atif Afsar
+            </a>
+          </p>
         </div>
       </div>
     </footer>
