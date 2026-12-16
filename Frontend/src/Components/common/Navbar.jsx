@@ -6,6 +6,7 @@ import { ChevronDown } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import { waHref, BUSINESS } from '../../seo/business.js';
 import { CORE_SERVICES } from '../../data/services.js';
+import { Wordmark } from '../../ui/kit';
 
 /** Menu: Services ▾ · Work · Pricing · About · Blog · Contact (redesign: small uppercase pills on a dark bar). */
 const navItems = [
@@ -56,7 +57,7 @@ const ServicesMenu = ({ active }) => {
         aria-expanded={open}
         aria-controls="services-menu"
         onClick={() => setOpen((o) => !o)}
-        className={`${navLinkClass} flex items-center gap-1 ${active ? "bg-white/10 text-white" : ""}`}
+        className={`${navLinkClass} flex items-center gap-1 uppercase tracking-[inherit] ${active ? "bg-white/10 text-white" : ""}`}
       >
         Services
         <ChevronDown className={`w-4 h-4 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden />
@@ -175,11 +176,8 @@ const Navbar = () => {
             }}
           >
             {/* Logo */}
-            <Link to="/" className="flex flex-shrink-0 items-center gap-2 text-[17px] font-medium tracking-tight text-white" aria-label="The BrandsWay home">
-              <svg viewBox="0 0 40 40" className="h-5 w-5 text-[#FF5A4D]" aria-hidden>
-                <path d="M20 0 C21.5 13 27 18.5 40 20 C27 21.5 21.5 27 20 40 C18.5 27 13 21.5 0 20 C13 18.5 18.5 13 20 0Z" fill="currentColor" />
-              </svg>
-              <span>The BrandsWay</span>
+            <Link to="/" className="flex flex-shrink-0 items-center text-[21px] leading-none" aria-label="The BrandsWay home">
+              <Wordmark />
             </Link>
 
             {/* Desktop nav (lg and up, so items never wrap on tablets: NAV-04) */}

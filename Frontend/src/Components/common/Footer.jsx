@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { Wordmark } from "../../ui/kit";
 import { FaXTwitter, FaLinkedin, FaInstagram, FaFacebook } from "react-icons/fa6";
 import { BUSINESS, telHref, waHref, addressLine, mapsLink, HOURS_DISPLAY, COURSES_URL } from "../../seo/business.js";
 import { CORE_SERVICES, EXTRA_SERVICES } from "../../data/services.js";
@@ -52,8 +53,8 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-14 lg:grid-cols-[1.2fr_2fr]">
           <div>
-            <Link to="/" className="display inline-block text-[44px] sm:text-[56px]">
-              The BrandsWay
+            <Link to="/" className="inline-block text-[44px] leading-none sm:text-[56px]" aria-label="The BrandsWay home">
+              <Wordmark />
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/55">Your digital growth partner. Trusted by 120+ brands.</p>
             <address className="mt-8 space-y-1 text-sm not-italic text-white/55">
