@@ -8,7 +8,7 @@ import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer";
-import { LANDING_PAGES, LANDING_PAGE_ORDER } from "../src/data/landingPages.data.js";
+import { LANDING_PAGES, ALL_LANDING_PATHS, landingLabel } from "../src/data/landingPages.data.js";
 import { localSeoBlogPosts } from "../src/utils/localSeoBlogPosts.js";
 import { GLOBAL_SERVICES } from "../src/data/globalServices.js";
 
@@ -51,7 +51,7 @@ const html = ({ eyebrow, title, footer, dark = true }) => `<!doctype html><html>
 const jobs = [
   {
     file: join(OUT_OG, "default.jpg"),
-    eyebrow: "Growth marketing agency",
+    eyebrow: "Digital marketing agency",
     title: "Your Digital Growth Partner",
     footer: "Trusted by 120+ brands",
   },
@@ -73,10 +73,10 @@ const jobs = [
     title: svc.h1,
     footer: "Trusted by 120+ brands",
   })),
-  ...LANDING_PAGE_ORDER.map((path) => ({
+  ...ALL_LANDING_PATHS.map((path) => ({
     file: join(OUT_OG, `${path.slice(1)}.jpg`),
     eyebrow: LANDING_PAGES[path].serviceName,
-    title: `${LANDING_PAGES[path].serviceName} in Aligarh`,
+    title: landingLabel(LANDING_PAGES[path]),
     footer: LANDING_PAGES[path].pricing.from ? `Plans from ${LANDING_PAGES[path].pricing.from}/month` : "Quoted per project",
   })),
   ...localSeoBlogPosts.map((post, i) => ({

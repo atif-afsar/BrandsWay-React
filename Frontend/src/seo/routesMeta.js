@@ -5,9 +5,9 @@
  */
 export const PAGE_META = {
   home: {
-    title: "The BrandsWay | Your Digital Growth Partner",
+    title: "The BrandsWay | Digital Marketing Agency & Growth Partner",
     description:
-      "Trusted by 120+ brands. Strategy, creative and performance marketing from The BrandsWay, the growth marketing agency for ambitious brands.",
+      "Digital marketing agency trusted by 120+ brands. Social media, SEO, Meta and Google ads, branding, websites and automation, from ₹8,000 a month.",
     canonicalPath: "/",
   },
   services: {
@@ -17,9 +17,9 @@ export const PAGE_META = {
     canonicalPath: "/services",
   },
   about: {
-    title: "About The BrandsWay | Growth Marketing Agency",
+    title: "About The BrandsWay | Digital Marketing Agency",
     description:
-      "Meet the team behind The BrandsWay, the growth marketing agency trusted by 120+ brands. Our story, values and how we work.",
+      "Meet the team behind The BrandsWay, the digital marketing agency trusted by 120+ brands. Our story, values and how we work.",
     canonicalPath: "/about-us",
   },
   contact: {

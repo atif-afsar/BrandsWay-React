@@ -29,7 +29,7 @@ export default function Hero() {
 
       <Container className="relative">
         <div className="load-up">
-          <TagPill dark>Growth marketing agency</TagPill>
+          <TagPill dark>Digital marketing agency</TagPill>
         </div>
         <h1 className="display mt-8 text-[58px] sm:text-[92px] lg:text-[128px]">
           <span className="line-mask">
@@ -44,7 +44,7 @@ export default function Hero() {
         <div className="mt-10 flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-md">
             <p className="load-up text-[17px] leading-relaxed text-white/65" style={{ "--d": "420ms" }}>
-              Strategy, creativity and performance marketing that help ambitious brands grow faster.
+              Social media, SEO, ads, branding and websites that help ambitious brands grow faster.
             </p>
             <div className="load-up mt-8 flex flex-col gap-3 min-[420px]:flex-row" style={{ "--d": "540ms" }}>
               <PillButton href={waHref()} variant="red" className="justify-between">

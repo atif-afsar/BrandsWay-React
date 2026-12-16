@@ -4,7 +4,7 @@ import { useParams, Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Clock, MessageCircle } from "lucide-react";
 import { blogPosts } from "../utils/blogData";
 import { BLOG_AUTHOR, BLOG_CTA } from "../data/blogMeta";
-import { LANDING_PAGES } from "../data/landingPages.data";
+import { LANDING_PAGES, landingLabel } from "../data/landingPages.data";
 import { SEOHead } from "../seo/SEOHead";
 import { SITE_ORIGIN, waHref } from "../seo/business.js";
 import { organizationSchema, websiteSchema, localBusinessSchema, breadcrumbSchema, faqPageSchema, articleSchema } from "../seo/schemaBuilders.js";
@@ -144,7 +144,7 @@ const BlogDetail = () => {
             {services.map(({ path, page }) => (
               <li key={path}>
                 <Link to={path} className="group flex h-full flex-col rounded-2xl border border-line bg-white p-5 hover:border-ink/40">
-                  <span className="font-bold text-ink">{page.serviceName} in Aligarh</span>
+                  <span className="font-bold text-ink">{landingLabel(page)}</span>
                   <span className="mt-1 flex-1 text-sm text-muted">{page.pricing.from ? `Plans from ${page.pricing.from}/month` : "Quoted per project"}</span>
                   <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand">
                     See the service <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />

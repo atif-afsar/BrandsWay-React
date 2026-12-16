@@ -1,4 +1,4 @@
-import { LANDING_PAGE_ORDER } from "../data/landingPages.data";
+import { ALL_LANDING_PATHS } from "../data/landingPages.data";
 import { LANDING_REDIRECTS } from "../data/landingPages.data";
 import { Home, About, Portfolio, Insights, BlogDetail, Contact, Pricing, SeoServiceLanding, Services, ServicePage, NotFound } from "./pages";
 import { GLOBAL_SERVICE_PATHS } from "../data/globalServices";
@@ -18,6 +18,6 @@ export function preloadRoute(pathname) {
   if (path === "/services") return Services.preload();
   if (GLOBAL_SERVICE_PATHS.includes(path)) return ServicePage.preload();
   if (/^\/blog\/[^/]+$/.test(path)) return BlogDetail.preload();
-  if (LANDING_PAGE_ORDER.includes(path)) return SeoServiceLanding.preload();
+  if (ALL_LANDING_PATHS.includes(path)) return SeoServiceLanding.preload();
   return NotFound.preload();
 }

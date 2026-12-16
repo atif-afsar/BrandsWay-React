@@ -13,6 +13,14 @@ DirectorySlash Off
   RewriteEngine On
   RewriteBase /
 
+  # ── One address for the whole site: https://thebrandsway.com (no www, no http) ──
+  # Only our own hostnames, so test domains still work. Certificate-renewal checks are left alone.
+  RewriteCond %{HTTP_HOST} ^(www\.)?thebrandsway\.com(:\d+)?$ [NC]
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteCond %{HTTP_HOST} ^www\. [NC,OR]
+  RewriteCond %{HTTPS}::%{HTTP:X-Forwarded-Proto} !(^on::|::https$) [NC]
+  RewriteRule ^ https://thebrandsway.com%{REQUEST_URI} [R=301,L,NE]
+
   # ── 301 redirects for old URLs ──
   RewriteRule ^home/?$ / [R=301,L]
   RewriteRule ^our-work/?$ /portfolio [R=301,L]
@@ -38,6 +46,10 @@ DirectorySlash Off
   # Clean URL -> prerendered page
   RewriteCond %{REQUEST_FILENAME}.html -f
   RewriteRule ^(.+)$ $1.html [L]
+
+  # Asset folders (/about, /videos, /blog...) are not pages: 404 instead of a file listing
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule .+ - [R=404,L]
 
   # Anything else falls through to ErrorDocument 404
 </IfModule>

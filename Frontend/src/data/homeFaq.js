@@ -3,9 +3,14 @@
  */
 export const homePageFaqData = [
   {
+    question: "How do I choose the best digital marketing agency?",
+    answer:
+      "Compare four things: real work you can look at, a price you can see before you sign, accounts that stay in your name, and a report that shows enquiries instead of only likes. Our work and our prices are both public, and the first audit is free.",
+  },
+  {
     question: "What does The BrandsWay do?",
     answer:
-      "We're a growth marketing agency trusted by 120+ brands. We help with social media marketing (reels, posts and page management), SEO and Google Business Profile, Meta and Google ads, branding and design, and AI and WhatsApp automation. We also build websites.",
+      "We're a digital marketing agency trusted by 120+ brands. We help with social media marketing (reels, posts and page management), SEO and Google Business Profile, Meta and Google ads, branding and design, and AI and WhatsApp automation. We also build websites.",
   },
   {
     question: "How soon will I see results?",

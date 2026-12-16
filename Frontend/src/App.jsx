@@ -1,7 +1,7 @@
 import React from "react";
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import { LazyMotion, MotionConfig, domAnimation } from "framer-motion";
-import { LANDING_PAGE_ORDER, LANDING_REDIRECTS } from "./data/landingPages.data";
+import { ALL_LANDING_PATHS, LANDING_REDIRECTS } from "./data/landingPages.data";
 import Navbar from "./Components/common/Navbar";
 import Footer from "./Components/common/Footer";
 import ScrollToTop from "./Components/common/ScrollToTop";
@@ -15,7 +15,7 @@ import { Home, About, Portfolio, Insights, BlogDetail, Contact, Pricing, SeoServ
 import { GLOBAL_SERVICE_PATHS } from "./data/globalServices";
 
 const App = () => {
-  // The intro loader lives in index.html (outside React) and shows once per visit; content is prerendered underneath it.
+  // The intro loader lives in index.html (outside React) and shows on every full page load; content is prerendered underneath it.
   return (
     <div className="bg-paper min-h-screen">
       <MotionConfig reducedMotion="user">
@@ -43,7 +43,7 @@ const App = () => {
                   {Object.entries(LANDING_REDIRECTS).map(([from, to]) => (
                     <Route key={from} path={from} element={<Navigate to={to} replace />} />
                   ))}
-                  {LANDING_PAGE_ORDER.map((path) => (
+                  {ALL_LANDING_PATHS.map((path) => (
                     <Route key={path} path={path} element={<SeoServiceLanding />} />
                   ))}
                   <Route path="/privacy-policy" element={<PrivacyPolicy />} />

@@ -2,7 +2,7 @@ import React, { useMemo } from "react";
 import { Link, Navigate, useLocation } from "react-router-dom";
 import { ArrowRight, Check, Phone, MapPin, Globe } from "lucide-react";
 import { SEOHead } from "../seo/SEOHead";
-import { LANDING_PAGES } from "../data/landingPages.data";
+import { LANDING_PAGES, landingLabel } from "../data/landingPages.data";
 import { getClient } from "../data/clientsData";
 import { BUSINESS, SITE_ORIGIN, telHref, waHref, addressLine } from "../seo/business.js";
 import {
@@ -17,8 +17,8 @@ import FaqList from "../Components/common/FaqList";
 import ClientWork from "../Components/clients/ClientWork";
 import { PageHero, PillButton, Glow } from "../ui/kit";
 
-const RELATED_LABELS = { "/pricing": "Plans & pricing", "/contact-us": "Contact us" };
-const relatedLabel = (p) => RELATED_LABELS[p] || LANDING_PAGES[p]?.serviceName || p;
+const RELATED_LABELS = { "/pricing": "Plans & pricing", "/contact-us": "Contact us", "/services": "All services", "/portfolio": "Our work" };
+const relatedLabel = (p) => RELATED_LABELS[p] || (LANDING_PAGES[p] ? landingLabel(LANDING_PAGES[p]) : p);
 
 const Section = ({ id, title, children, className = "" }) => (
   <section className={`max-w-5xl mx-auto px-6 mb-20 ${className}`} aria-labelledby={id}>
@@ -59,14 +59,15 @@ const SeoServiceLanding = () => {
         },
         breadcrumbSchema([
           { name: "Home", url: "/" },
-          { name: page.serviceName, url: page.path },
+          { name: landingLabel(page), url: page.path },
         ]),
         serviceSchemaForPage({
-          name: `${page.serviceName} in Aligarh`,
+          name: landingLabel(page),
           serviceType: page.serviceName,
           description: page.metaDescription,
           url: canonical,
           lowPrice,
+          ...(page.place === "India" ? { areaServed: [{ "@type": "Country", name: "India" }] } : {}),
         }),
         faqPageSchema(page.faqs),
       ],
@@ -89,7 +90,7 @@ const SeoServiceLanding = () => {
               <ol className="flex flex-wrap items-center gap-2 text-xs text-white/50">
                 <li><Link to="/" className="inline-block py-2 hover:text-white">Home</Link></li>
                 <li aria-hidden="true">/</li>
-                <li className="text-white/80">{page.serviceName}</li>
+                <li className="text-white/80">{landingLabel(page)}</li>
               </ol>
             </nav>
           }
@@ -143,6 +144,24 @@ const SeoServiceLanding = () => {
                 </p>
               ))}
             </div>
+            {s.points && (
+              <ol className="mt-8 border-t border-line">
+                {s.points.map((pt, n) => (
+                  <li key={pt.title} className="grid gap-2 border-b border-line py-6 sm:grid-cols-[48px_1fr_1.4fr] sm:gap-6">
+                    <span className="text-sm text-muted" aria-hidden>{String(n + 1).padStart(2, "0")}</span>
+                    <h3 className="text-[20px] font-normal tracking-[-0.01em] text-ink">{pt.title}</h3>
+                    <div className="text-sm leading-relaxed text-muted">
+                      <p>{pt.body}</p>
+                      {pt.to && (
+                        <Link to={pt.to} className="mt-2 inline-flex items-center gap-1 py-1 font-semibold text-brand hover:underline">
+                          {pt.linkText} <ArrowRight className="h-4 w-4" aria-hidden />
+                        </Link>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            )}
           </Section>
         ))}
 

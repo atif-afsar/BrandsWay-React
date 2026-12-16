@@ -1,4 +1,4 @@
-import { LANDING_PAGE_ORDER } from "../data/landingPages.data.js";
+import { ALL_LANDING_PATHS } from "../data/landingPages.data.js";
 import { GLOBAL_SERVICE_PATHS } from "../data/globalServices.js";
 
 /**
@@ -16,7 +16,7 @@ export const STATIC_SITEMAP_PATHS = [
   ...GLOBAL_SERVICE_PATHS,
   "/privacy-policy",
   "/terms-and-condition",
-  ...LANDING_PAGE_ORDER,
+  ...ALL_LANDING_PATHS,
 ];
 
 /** Blog post slugs — mirror `slug` field on each entry in blogData.jsx */

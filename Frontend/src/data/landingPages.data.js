@@ -17,6 +17,15 @@ export const LANDING_PAGE_ORDER = [
   "/digital-marketing-agency-aligarh",
 ];
 
+/** Country-wide page (owner request, 16 Dec 2026). Kept out of LANDING_PAGE_ORDER, which means "in Aligarh". */
+export const INDIA_PAGE_PATH = "/digital-marketing-agency-india";
+
+/** Every page that uses the SeoServiceLanding template (routes, preload, sitemap, share images). */
+export const ALL_LANDING_PATHS = [...LANDING_PAGE_ORDER, INDIA_PAGE_PATH];
+
+/** "SEO & Local SEO in Aligarh", "Digital Marketing in India". */
+export const landingLabel = (page) => `${page.serviceName} in ${page.place || "Aligarh"}`;
+
 /** Old URLs → new home (301 in .htaccess, <Navigate> in the app). */
 export const LANDING_REDIRECTS = {
   "/google-ads-agency-aligarh": "/performance-marketing-agency-aligarh",
@@ -154,7 +163,7 @@ export const LANDING_PAGES = {
       { question: "I don't have a website. Can you still help?", answer: "Yes. Many local businesses get most of their calls from the Google Business Profile alone. We can also build a simple website when you're ready." },
       { question: "Will you buy reviews for us?", answer: "No. Fake reviews break Google's rules and can get your profile suspended. We help you collect genuine reviews from real customers." },
       { question: "My profile is suspended or shows wrong details. Can you fix it?", answer: "Usually, yes. We help correct details and go through Google's verification or reinstatement steps." },
-      { question: "Do you work with businesses outside Aligarh?", answer: "Yes, but we know the Aligarh market best and most of our clients are here." },
+      { question: "Do you work with businesses outside Aligarh?", answer: "Yes. We work with brands wherever they are, and plan and report over WhatsApp and video calls." },
     ],
     relatedPaths: ["/website-development-company-aligarh", "/social-media-marketing-aligarh", "/pricing"],
   },
@@ -413,13 +422,13 @@ export const LANDING_PAGES = {
   "/digital-marketing-agency-aligarh": {
     path: "/digital-marketing-agency-aligarh",
     serviceName: "Digital Marketing",
-    metaTitle: "Digital Marketing Agency in Aligarh | All Services",
+    metaTitle: "Digital Marketing Agency in Aligarh | The BrandsWay",
     metaDescription:
-      "Social media, SEO, Meta & Google ads, branding and AI automation for Aligarh businesses, from one local team. Plans from ₹8,000/month.",
-    eyebrow: "Digital Marketing in Aligarh",
-    h1: "Digital marketing in Aligarh, under one roof",
+      "Looking for the best marketing agency in Aligarh? Social media, SEO, ads, branding and websites from one local team. Plans from ₹8,000/month.",
+    eyebrow: "Marketing agency in Aligarh",
+    h1: "The digital marketing agency in Aligarh for brands that want to grow",
     subheading:
-      "Five services that work together: social media, SEO, ads, branding and automation. One local team, one plan, one simple monthly report.",
+      "Social media, SEO, ads, branding, automation and websites, run by one team on Lal Diggi Road. Trusted by 120+ brands, with one plan and one simple monthly report.",
     problem: {
       title: "Too many people, too little joined up",
       paragraphs: [
@@ -428,7 +437,7 @@ export const LANDING_PAGES = {
       ],
     },
     whatWeDo: {
-      title: "Our five core services",
+      title: "Our digital marketing services in Aligarh",
       intro: "Pick one, or combine them in a monthly plan.",
       items: [
         { title: "Social Media Marketing", body: "Reels, posts, shoots and page management for Instagram and Facebook.", to: "/social-media-marketing-aligarh" },
@@ -439,6 +448,35 @@ export const LANDING_PAGES = {
         { title: "Website Development", body: "Fast, mobile-friendly websites, as a project or add-on.", to: "/website-development-company-aligarh" },
       ],
     },
+    extraSections: [
+      {
+        title: "How to choose the best marketing agency in Aligarh",
+        paragraphs: [
+          "The best agency for you is the one that can show its work, tell you its price and explain its results in plain words. Before you sign with anyone, us included, ask these five questions.",
+        ],
+        points: [
+          { title: "Can I see real work?", body: "Ask for reels, websites and creatives made for actual clients, then look at whether those pages are still active.", to: "/portfolio", linkText: "See our work" },
+          { title: "What does it cost, in writing?", body: "You should know the monthly fee, what's included and what's extra before you start. Ad spend should be listed separately.", to: "/pricing", linkText: "See our prices" },
+          { title: "Who owns the accounts?", body: "Your Instagram, ad account, Google profile and domain should stay in your name, so you keep everything if you leave." },
+          { title: "What will the report show?", body: "Likes are not enough. Ask for calls, WhatsApp enquiries, direction requests and cost per lead." },
+          { title: "Do they promise first place on Google?", body: "Walk away if they do. Nobody controls Google's rankings, and guaranteed positions are a warning sign." },
+        ],
+      },
+      {
+        title: "Why a local team makes a difference",
+        paragraphs: [
+          "We're based at Grand Bazaar on Lal Diggi Road, so you can walk in, sit with the people doing the work and plan a shoot at your shop, school or clinic. We know how people here search, what they ask on WhatsApp and which months matter for admissions, festivals and weddings.",
+          "That helps with the small choices: the language your captions use, the areas your ads are shown in, and the searches your Google profile is set up for.",
+        ],
+      },
+      {
+        title: "How much does digital marketing cost in Aligarh?",
+        paragraphs: [
+          "Our monthly plans are Lite at ₹8,000, Starter at ₹12,000, Growth at ₹20,000 and Premium at ₹35,000. Growth is the one most clients choose, because it covers content, ads and local SEO together. Websites and logos are quoted per project.",
+          "Your ad budget is separate and paid directly to Meta or Google from your own account, so you always see exactly where it went.",
+        ],
+      },
+    ],
     deliverables: {
       title: "Every plan includes",
       items: [
@@ -461,12 +499,104 @@ export const LANDING_PAGES = {
     pricing: { from: "₹8,000", note: "Four monthly plans: Lite, Starter, Growth and Premium." },
     caseStudyClient: null,
     faqs: [
+      { question: "Which is the best marketing agency in Aligarh?", answer: "It depends on what you need, so compare on real work, clear prices, account ownership and reporting. The BrandsWay is trusted by 120+ brands, publishes its prices, shows its work and is based on Lal Diggi Road. Ask for our free audit and judge us on that." },
       { question: "Which service should I start with?", answer: "It depends on where your customers find you. For most local businesses we suggest starting with social media and Google Business Profile, then adding ads once the basics look good. The free check-up will tell you." },
-      { question: "Do you work with small businesses?", answer: "Yes. Most of our clients are local schools, coaching institutes, restaurants, clinics and shops in Aligarh." },
+      { question: "Where is your office in Aligarh?", answer: "Grand Bazaar, 1st Floor, Lal Diggi Road, Aligarh 202001. We're open Monday to Saturday, 10 AM to 7 PM. Message us on WhatsApp before you visit so the right person is free." },
+      { question: "Do you work with small businesses?", answer: "Yes. We work with schools, coaching institutes, restaurants, clinics, shops and growing brands of every size." },
       { question: "Is there a long contract?", answer: "We recommend giving any plan at least three months, because the first month is mostly set-up. We'll agree the term with you before we start." },
       { question: "What do you need from me?", answer: "A short kick-off call, access to your pages and ad accounts, quick approvals, and any offers or news you want to share." },
       { question: "How do I know it's working?", answer: "You get a plain monthly report showing reach, enquiries and, for ads, cost per lead, plus a call to discuss it." },
     ],
-    relatedPaths: ["/social-media-marketing-aligarh", "/seo-company-aligarh", "/pricing"],
+    relatedPaths: ["/social-media-marketing-aligarh", "/seo-company-aligarh", "/performance-marketing-agency-aligarh", INDIA_PAGE_PATH, "/pricing"],
+  },
+
+  /* ───────────────────────── COUNTRY PAGE: INDIA ───────────────────────── */
+  [INDIA_PAGE_PATH]: {
+    path: INDIA_PAGE_PATH,
+    place: "India",
+    serviceName: "Digital Marketing",
+    metaTitle: "Digital Marketing Agency in India | The BrandsWay",
+    metaDescription:
+      "Compare before you hire the best digital marketing agency in India: clear prices from ₹8,000/month, real work and one team for social, SEO and ads.",
+    eyebrow: "Digital marketing agency in India",
+    h1: "A digital marketing agency in India with clear prices and real work",
+    subheading:
+      "Social media, SEO, ads, branding, automation and websites for brands across India. Trusted by 120+ brands, planned and reported over WhatsApp and video calls.",
+    problem: {
+      title: "Big-agency fees or a freelancer who disappears?",
+      paragraphs: [
+        "Most growing brands in India get stuck between two options. Large agencies often quote retainers built for much bigger companies. Freelancers cost less, but one person can't shoot, design, write, run ads and fix your website, and work stops when they get busy.",
+        "We sit in between: a full team and a fixed monthly price you can see before you call.",
+      ],
+    },
+    whatWeDo: {
+      title: "Digital marketing services for brands across India",
+      intro: "Start with one service, or let us run them together in a monthly plan.",
+      items: [
+        { title: "Social Media Marketing", body: "Reels, posts and page management planned around what your buyers care about.", to: "/services/social-media-marketing" },
+        { title: "SEO", body: "Technical fixes, content and Google Business Profile work, for one city or many.", to: "/services/seo" },
+        { title: "Performance Marketing", body: "Meta and Google ads measured on cost per lead and sales, not clicks.", to: "/services/performance-marketing" },
+        { title: "Branding & Design", body: "Logo, identity, packaging and templates that stay consistent everywhere.", to: "/services/branding" },
+        { title: "AI & WhatsApp Automation", body: "Instant replies, lead capture and follow-ups at any hour.", to: "/services/ai-automation" },
+        { title: "Website Development", body: "Fast, mobile-first websites that Google can read and customers can use.", to: "/services/website-development" },
+      ],
+    },
+    extraSections: [
+      {
+        title: "How to compare the best digital marketing agencies in India",
+        paragraphs: [
+          "Most \"top agency\" lists are adverts or directories, so use them to build a shortlist and then check each name yourself. These are the things worth comparing.",
+        ],
+        points: [
+          { title: "Price you can see", body: "If an agency won't give a range before a sales call, expect the quote to depend on how big you look.", to: "/pricing", linkText: "See our prices" },
+          { title: "Work in your kind of business", body: "Look for live pages and websites, not only logos on a slide.", to: "/portfolio", linkText: "See our work" },
+          { title: "Who does the work", body: "Ask to meet the people who'll write, design and run the ads, and whether any of it is outsourced." },
+          { title: "Ownership", body: "Ad accounts, pages, domain and design files should belong to you from the first day." },
+          { title: "Honest reporting", body: "A useful report shows leads, cost per lead and what will change next month." },
+        ],
+      },
+      {
+        title: "Working with us from another city",
+        paragraphs: [
+          "Our studio is in Aligarh, Uttar Pradesh, and the work runs remotely. You approve the content calendar on WhatsApp, and we review the numbers together on a video call each month.",
+          "For video, we either plan a shoot at your location or send a simple shot list your team can film on a phone, and then we edit it. Shoot travel is agreed with you in advance.",
+        ],
+      },
+      {
+        title: "How much does a digital marketing agency cost in India?",
+        paragraphs: [
+          "Prices vary a lot with the size of the agency and the scope of work. Ours are fixed and public: Lite at ₹8,000, Starter at ₹12,000, Growth at ₹20,000 and Premium at ₹35,000 a month. Ad spend is separate and paid directly by you to Meta or Google.",
+        ],
+      },
+    ],
+    deliverables: {
+      title: "Every plan includes",
+      items: [
+        "A content calendar shared in advance",
+        "Your approval before anything goes live",
+        "A plain-language monthly report",
+        "WhatsApp support during working hours",
+        "Ad spend paid directly by you, with no hidden mark-up",
+      ],
+    },
+    process: {
+      title: "How we start",
+      steps: [
+        { title: "Free audit", body: "Send us your Instagram or website. We tell you what's working and what we'd fix first." },
+        { title: "Plan", body: "A short call, one plan with a fixed price, and clear goals for 90 days." },
+        { title: "Launch", body: "Accounts, tracking, content and campaigns set up in the first month." },
+        { title: "Improve", body: "We put more behind what works and review it with you every month." },
+      ],
+    },
+    pricing: { from: "₹8,000", note: "The same four monthly plans for every city: Lite, Starter, Growth and Premium." },
+    caseStudyClient: null,
+    faqs: [
+      { question: "Which is the best digital marketing agency in India?", answer: "There's no single best agency for every brand. A national retailer and a growing local brand need different teams. Compare price, real work, account ownership and reporting. The BrandsWay suits brands that want a full team at a clear monthly price." },
+      { question: "Do you work with brands outside Aligarh?", answer: "Yes. We work with brands wherever they are. Planning, approvals and reports run over WhatsApp and video calls." },
+      { question: "Do you work with startups and small businesses?", answer: "Yes. Plans start at ₹8,000 a month, and you can move up or down between plans from the next month." },
+      { question: "Can you run ads in several cities?", answer: "Yes. We can target one area, several cities or the whole country, and report the cost per lead for each so you know where to spend more." },
+      { question: "How soon will I see results?", answer: "Ads can bring enquiries within the first few weeks. Content and SEO build more slowly, usually over three to six months." },
+    ],
+    relatedPaths: ["/services", "/pricing", "/portfolio", "/digital-marketing-agency-aligarh"],
   },
 };

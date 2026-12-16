@@ -9,7 +9,7 @@ export const BUSINESS = {
   alternateName: "BrandsWay",
   legalName: "The BrandsWay",
   description:
-    "The BrandsWay is a growth marketing agency based in Aligarh, India, trusted by 120+ brands: social media marketing, SEO & local SEO, Meta and Google ads, branding & design, and AI automation.",
+    "The BrandsWay is a digital marketing agency based in Aligarh, India, trusted by 120+ brands: social media marketing, SEO & local SEO, Meta and Google ads, branding & design, and AI automation.",
   url: SITE_ORIGIN,
   logo: `${SITE_ORIGIN}/logo/brandsway.png`,
   image: `${SITE_ORIGIN}/og/default.jpg`,

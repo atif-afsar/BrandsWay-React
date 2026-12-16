@@ -7,7 +7,7 @@ import { organizationSchema, websiteSchema, breadcrumbSchema } from "../seo/sche
 import { SITE_ORIGIN } from "../seo/business.js";
 import { CORE_SERVICES, EXTRA_SERVICES } from "../data/services";
 import { getGlobalService } from "../data/globalServices";
-import { LANDING_PAGES, LANDING_PAGE_ORDER } from "../data/landingPages.data";
+import { LANDING_PAGES, LANDING_PAGE_ORDER, INDIA_PAGE_PATH, landingLabel } from "../data/landingPages.data";
 import { Glow, HorizonArc, TagPill, Eyebrow, Container } from "../ui/kit";
 import HomeCta from "../Components/Home/HomeCta";
 
@@ -79,13 +79,13 @@ export default function Services() {
         <Container>
           <Eyebrow>Local</Eyebrow>
           <h2 id="local-pages" className="mt-4 flex items-center gap-2 text-[22px] font-light text-ink">
-            <MapPin className="h-5 w-5 text-brand" aria-hidden /> Services in Aligarh
+            <MapPin className="h-5 w-5 text-brand" aria-hidden /> Aligarh and across India
           </h2>
           <ul className="mt-6 flex flex-wrap gap-2">
-            {LANDING_PAGE_ORDER.map((p) => (
+            {[...LANDING_PAGE_ORDER, INDIA_PAGE_PATH].map((p) => (
               <li key={p}>
                 <Link to={p} className="inline-flex min-h-[44px] items-center rounded-full border border-ink/15 px-4 text-sm text-ink hover:border-ink/50">
-                  {LANDING_PAGES[p].serviceName} in Aligarh
+                  {landingLabel(LANDING_PAGES[p])}
                 </Link>
               </li>
             ))}

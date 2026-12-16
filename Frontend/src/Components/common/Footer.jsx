@@ -4,7 +4,7 @@ import { Wordmark } from "../../ui/kit";
 import { FaXTwitter, FaLinkedin, FaInstagram, FaFacebook } from "react-icons/fa6";
 import { BUSINESS, telHref, waHref, addressLine, mapsLink, HOURS_DISPLAY, COURSES_URL } from "../../seo/business.js";
 import { CORE_SERVICES, EXTRA_SERVICES } from "../../data/services.js";
-import { LANDING_PAGES, LANDING_PAGE_ORDER } from "../../data/landingPages.data.js";
+import { LANDING_PAGES, LANDING_PAGE_ORDER, INDIA_PAGE_PATH } from "../../data/landingPages.data.js";
 
 /**
  * Redesign footer: global services in the main column, the Aligarh SEO pages in their own
@@ -92,6 +92,7 @@ export default function Footer() {
             <Col
               title="More"
               links={[
+                { name: "Digital Marketing in India", href: INDIA_PAGE_PATH },
                 { name: "BrandsWay Skills", href: COURSES_URL },
                 { name: "Terms", href: "/terms-and-condition" },
                 { name: "Privacy", href: "/privacy-policy" },

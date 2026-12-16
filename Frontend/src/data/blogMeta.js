@@ -20,6 +20,7 @@ const PERF = "/performance-marketing-agency-aligarh";
 const BRAND = "/branding-agency-aligarh";
 const AUTO = "/ai-automation-agency-aligarh";
 const DM = "/digital-marketing-agency-aligarh";
+const INDIA = "/digital-marketing-agency-india";
 
 export const BLOG_EXTRAS = {
   "why-digital-marketing-essential-business-growth-2026": {
@@ -44,7 +45,7 @@ export const BLOG_EXTRAS = {
   },
   "guide-hiring-digital-marketing-agency": {
     metaTitle: "How to Hire a Digital Marketing Agency | BrandsWay",
-    services: [DM, PERF],
+    services: [DM, INDIA],
   },
   "seo-tips-local-businesses-aligarh": { services: [SEO, S] },
   "how-grow-business-aligarh-marketing": { services: [DM, S] },
