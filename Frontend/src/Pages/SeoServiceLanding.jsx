@@ -127,7 +127,7 @@ const SeoServiceLanding = () => {
                 <p className="text-muted text-sm leading-relaxed flex-1">{item.body}</p>
                 {item.to && (
                   <Link to={item.to} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline">
-                    Learn more <ArrowRight className="w-4 h-4" aria-hidden />
+                    See {item.title} <ArrowRight className="w-4 h-4" aria-hidden />
                   </Link>
                 )}
               </article>
