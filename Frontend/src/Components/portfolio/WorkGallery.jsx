@@ -4,9 +4,12 @@ import { WORK, WORK_TYPES, INDUSTRIES } from "../../data/work";
 import { reveal } from "../../ui/motionUtils";
 
 const chip = (active) =>
-  `min-h-[44px] rounded-full px-5 text-sm transition-colors ${
+  `min-h-[44px] shrink-0 whitespace-nowrap rounded-full px-5 text-sm transition-colors ${
     active ? "bg-ink text-white" : "border border-ink/15 bg-white text-ink hover:border-ink/50"
   }`;
+
+/* Phones: one swipeable row, edge to edge. Larger screens: wraps normally. */
+const FILTER_ROW = "no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 py-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0";
 
 function Lightbox({ item, onClose }) {
   useEffect(() => {
@@ -107,15 +110,15 @@ export default function WorkGallery() {
         Our work
       </h2>
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-        <div className="sticky top-20 z-20 -mx-2 mb-10 space-y-3 rounded-3xl bg-paper/95 px-2 py-4 backdrop-blur">
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by type">
+        <div className="mb-8 space-y-2 lg:mb-10 lg:flex lg:items-center lg:justify-between lg:gap-6 lg:space-y-0">
+          <div className={FILTER_ROW} role="group" aria-label="Filter by type">
             {WORK_TYPES.map((t) => (
               <button key={t.key} type="button" aria-pressed={type === t.key} onClick={() => setType(t.key)} className={chip(type === t.key)}>
                 {t.label}
               </button>
             ))}
           </div>
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by industry">
+          <div className={FILTER_ROW} role="group" aria-label="Filter by industry">
             {["all", ...usedIndustries].map((i) => (
               <button key={i} type="button" aria-pressed={industry === i} onClick={() => setIndustry(i)} className={`${chip(industry === i)} !min-h-[40px] !px-4 text-xs`}>
                 {i === "all" ? "All industries" : i}
